@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795794284;
-	b=pbTxFEgJ0F3nz2SEKSWW/YRTX/4TJVgh4U3lZcoxKT4me99I1UlUFklFSURN3WpflmuY
-	 AYW6GGkbleoY2nmf85oubPxsSrcQKbgSxWfpVGWiO7y+kyfPYASM5rKOQyDq5RALZEhcH
-	 grn8ZK2oXBznD0QhoqSGErJclsXYxBl3H7pv/gtzka1p4d2MX4Z5g5nq5rNmqzPNUV3yV
-	 I/rmisADYAyAaOmpzoSrbhgLC3GKN/njFeyCUll7cPlxhTlFPJoX2oJwnBxQSymhuowMX
-	 ba92ZLjokcoG0jy4EMXU6/nLjkeIA7eyYXEZFiEv8raVk26jiQaSp/MX2TvMrXsphJQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795794284;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=20hIHl3RLMaTBqS+Fk6fMIAVdz1sONBQQ/8y3gKeNGo=;
-	b=x9JPkTVo+d+OCAQPuzFfEFO+/imdTLFlRXdjRw0DBcFvi58SXUXvmxp7T2EfDfx5d8Jv
-	 dfi+eNxzoGuZld1fdS4b6DsrwVJ+OIIk0TdD9mCAD0LjyzZa7AXjSP1dqXMOsaJDvJP4g
-	 fpAHbeVa/1FuRM8XwSbQgRmM9kV5ss6AdNizswo/uvnr/SYUJ4DU10hBOVXDePzOBhNlM
-	 wT8eTgtsEKLVyC4PVLGQIeToiDJ8lC0ZuLbUBpiTl8g9qDQu/SuYd+D3ubrengb6+I+nN
-	 FXgSO1RYaUd5mCR3Ou639pb3RJmwjZcWn3+I27EYNRh3W/QoOguo9LT2t7+73kreB8g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKJPkaAM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.175
-Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796053903;
+	b=QWAetAj1oeG7x1LGcPIjPk1mxpwjtQmP+FX0FmrCfozKoZzqSkDDQhT9Bo4RtpmSbhaA
+	 BSXRjYHUmw9RCCxlLkhSE8UTwy11wm3nHv5STXZ/nbQYq/R/xPk7kBAZ/mDgBIcMsv6Qv
+	 O8GpRSF92z/ODTkGon3tL/XYD5b11OusiNzw0IDrb4DhL+V3grDQ9VeoBJ5tp/c69ZGsN
+	 inIsllX8KXbGQf4KzPqbyXsY6/btp1pk2VVPaHAG3jQv7CBdBGC5z4W6HHUFX2fF0cFLi
+	 8zHSNT8ISHpRul9F+qdqj+w8lxt6tdFpv5mNwrkqA6hlumA+EyDFAlkWFte+KPNRHgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796053903;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=SeDs2m9haJ7E7OUeh6l90FIX8IXf4He3wQm+lvA2iMw=;
+	b=s/fruGlEaaxePEhy59+srIUIKzmNW/2ojkCz/DHfIwYTKA0lXy4nyhqo+8kHfqVKsj5C
+	 +iyKqAqNUkNlTWiaiIKkP5y7OqxTp3NHa1AVi9vVvxaTiK2kMijZ5H+2zbsJ1mAxFJxnX
+	 6W/RTnU1IihB8KBQImpz6oVKfoM64KEjTLC5xv1LbGQbIF/dwt7v4K0qPS0qgh/j2Yj9L
+	 XKw66aweppogxSnsxkDBpn6fleSKM3RbJOzkT6F4l8/IRUixKQ2LPOqLHiFo21DOfq7eU
+	 NuvrtHAwSnl2tz0Ziz+9YQNAlltx4ADyEumPdbOUaA6dsxyu532JGDptFiVHgQNxTZw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.com;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=JCWub8Ib;
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F5F3606A33A
-	for <printk@lists.linux.dev>; Fri, 27 Nov 2026 15:44:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F5F3606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C65606A320
+	for <printk@lists.linux.dev>; Mon, 30 Nov 2026 15:51:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73C65606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKJPkaAM
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4d6981c67so53549107b3.1
-        for <printk@lists.linux.dev>; Fri, 27 Nov 2026 07:44:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795794283; cv=none;
-        d=google.com; s=arc-20260327;
-        b=fhl53KcLhXh9dB4EAZcOVedCndc2Q/k/YvCc2RrxThB09hl6H8tCdFGzgvkZyQZEI1
-         FnizqdhVWE2Q7K23LyRQasbm4CdUT+q1zhZTsqFUQsBAoZ1VV6ZgR61NlNRwHXaiekZV
-         BGBWhgVlPpBSBWy1JXcBS4aVA+e7+CSBix0IRGdsYD/KrBDPMFIdUlM5UggsVZoODdL7
-         j+w66RTOOUSzutkpUVHnD2+8d5EZh0oVhF9IPG+2onRF1LlJ+5ob8IVmPTmxxatvxS79
-         cQTzcPQfdjNyGCRUnwYEG3ksssqWXhKTN7Mq5lCP2IYlzhUJVsIkPH6nwd8oFwEXGfkN
-         Dw2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=20hIHl3RLMaTBqS+Fk6fMIAVdz1sONBQQ/8y3gKeNGo=;
-        fh=XKwE5kQZ9BNMgFiSHjc8wMyMgTXvJsOCuEmZWd8391E=;
-        b=B12R0LyCGl4cDrEmmoZHJMQYfW6X1mDZuoobVj/H6rnSHtkNly3xJai9QdtgNosZcf
-         bGZWaScQSTKrtaDck0/x/JMLLy4x10SDrTtZbiwvLTQkkeXiASJ+O5zh9fKuAsVNGTPc
-         vwv4kL337CAIu0652y4piwFEoW7zu60IOmMo8kRO5HnDpd9JOCGIqNxHqHCcXyo8Boxp
-         P/m4mMZtIXKV5T4/YqBFsqG1n6c17pBDqgsG69UTqnxf76TXA/GiG1lkITbom8GKWHrK
-         9sferb3TCSPEWcGOSUTHTbPIf0RiaOITnJqm7KFMj7RgjWGvUcfLl2mTOHBXF84m13Ml
-         uBXg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=JCWub8Ib
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795794283; x=1796399083; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=20hIHl3RLMaTBqS+Fk6fMIAVdz1sONBQQ/8y3gKeNGo=;
-        b=mKJPkaAMSl7edwSNJD0RiaOKUwrp7BKHnt55JC7S5k2MUGVuNo61h56k7XGixqjwSk
-         a0Fg9C0RRZk1TapI8Y2zt1SMpXYaMYFgEtmARti+iuKlLS2vl/ZS3Vcm4tR8i5dAtzE0
-         PvT661iByU/SPbaUpN9Dm1OFSMG0wVQYYCh1xXM//nGhh3g3j+byMbeBUY2LPn03Szgi
-         9Wjrwqc6DK9otwr+I/7ia3NfG40bviSNO73z4ZoBZ4nAVHhPxk9xUHwg1c7bRddCZMCe
-         sWwuUX2AfPO5wYJrgukD7XEnXmsZc9beqEhOCJnNZqpXZrmEpTJZDXcbhleD7T8093JP
-         Imtw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795794283; x=1796399083;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=20hIHl3RLMaTBqS+Fk6fMIAVdz1sONBQQ/8y3gKeNGo=;
-        b=rL9cIOQBf5bRfZfS4/stX3jmL3pG4BB+qIN2e+T/hC8pCWx52Aplyy3oRG3QFDJ63U
-         IbmHJ99B6qtU/8RjBEw2Hq1tEOOCd2fU1UTSGxeRqQjqdiT4aGhX/tFQYD0/vzBXyB6j
-         vaSv7Fhu3Sc8YQ+0N4HLeEeXPMSurE7zzS3llhTxtPbBFQaW6/DIXb2jXam/Ycq7cwej
-         IyIdZZFOgriHpEe7olq6+zXzJLWKfRD0VazFgrPl7y3UD+PdykUXhPPANKKfGa7u/SDP
-         bR+7n7wrVymS7aYxkvGIMn0WpFi5CTddke5vhRrF9ovAndRXEAXrhb3PwoX4yy+kN96J
-         tw4g==
-X-Forwarded-Encrypted: i=1; AL+hErGGRBOTWyA03jVhhHMZMfZPSeYBLwjkHzExcjwXlKQwj77Oxqv5IOzZUKl2iRncmsI7YQ5yVHg=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/A8e0eDVX8Vf3bxA8yCdWFSMiDodFTuFYG8AnT3aqzwmgE4ZJi
-	qNBwGLFgDepvSYdaar9Yxr5rWjtZa6IYx7l+JKsJbMcxZgiaE+IavVu3jFlkPF6Xq5OCbaizX6B
-	T8ibbY3w4XuGrsmxefofACUMztrCRNNE=
-X-Gm-Gg: AZFdTZckNjVq47RVwksph43X5lZVyTUTFyX8bmk7G9Z5fk1Ce0XNo9pN/tuBbYxc10l
-	Kadv9vTJ62tapXgzsHbdtdHr7dfIWih6tp3oMXa7kJzfxkEtTuLRfI9R4S/FjYIFgw7PZnt0JpE
-	Ij2Oxi3DRglTMtc1yAOs/hdSJ9P1kXXzCw75GFCPvly9wToFsu9Yy2kzQS7K7uSndM7NsMcS1bb
-	SS/FKNkdRkqA2r4Ob1gyeuWmGPanFsqEQCHzLUKzMRuRecCf/jKAav5gQLv5hup6OsxkRkY45iS
-	6mLRICh8oPqOZJw8Vy846prnDYIRUvRQqeN9emQVdCj5c8tO8kY22Mdkp3Vl9sFX6vfhID3hixQ
-	OiUtXpuYvYJG9oS0mJjr6M8ooNNGUSq70ddr2y4/Bsiu6GDZPxFvmGgPNo0Maf/MEvE2tlthKmM
-	lDLTywwSOOetJeL9LvDBCF25uioJKS0Im7CO7sig==
-X-Received: by 2002:a05:690c:7203:b0:8b3:5b88:a1ff with SMTP id
- 00721157ae682-8b520510d51mr105499077b3.64.1795794282949; Fri, 27 Nov 2026
- 07:44:42 -0800 (PST)
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1796053902; x=1827589902;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=SeDs2m9haJ7E7OUeh6l90FIX8IXf4He3wQm+lvA2iMw=;
+  b=JCWub8Ibme+WoH1kTmOs8bJ3DOgwWorO6sxU791qI20X4ndlkpnu08zC
+   4IFrOC6qZWSj7Ju5Wfam/VJJ3VYuUkrQp36gt9+vh0dfHD6294RcQdehA
+   apVzbGYCtsTAzMFEx5PqUvSxp87Rgm2Tgj85aOIFoYHZcGLVsKx3RhsEI
+   9j2p3j1JnXGEtB0UZLSNuIghPTWk94p8ccFuwI/YF3OqD9geHniJRShyz
+   6yx15f3/vzAy3wiedUYZ9sLfw5OMOYtBslCjh2T3h2oaKKe9oFuFUeN3G
+   +E36sG5hEM7n4kgt8wjOFbUQydFf6qtxbH9zwfMBIA51hTKbKiwaZylpy
+   w==;
+X-CSE-ConnectionGUID: dYj464SjRx+5pIVK98w5Kg==
+X-CSE-MsgGUID: Dc/wIMJRTP2+b19pdbW/EQ==
+X-IronPort-AV: E=Sophos;i="6.27,243,1787011200"; 
+   d="scan'208";a="35404759"
+Received: from ip-10-5-0-115.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.0.115])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 15:51:40 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:1147]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.218:2525] with esmtp (Farcaster)
+ id b2b7f45f-1a2b-4ed5-9545-11d7149d2589; Mon, 30 Nov 2026 15:51:39 +0000 (UTC)
+X-Farcaster-Flow-ID: b2b7f45f-1a2b-4ed5-9545-11d7149d2589
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Mon, 30 Nov 2026 15:51:39 +0000
+Received: from dev-dsk-farbere-1a-46ecabed.eu-west-1.amazon.com
+ (172.19.116.181) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57; Mon, 30 Nov 2026
+ 15:51:37 +0000
+From: Eliav Farber <farbere@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby
+	<jirislaby@kernel.org>
+CC: John Ogness <john.ogness@linutronix.de>, Petr Mladek <pmladek@suse.com>,
+	Steven Rostedt <rostedt@goodmis.org>, Sergey Senozhatsky
+	<senozhatsky@chromium.org>, <printk@lists.linux.dev>,
+	<linux-serial@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Eliav Farber
+	<farbere@amazon.com>
+Subject: [PATCH] serial: core: Don't spin for nbcon ownership with the port lock held
+Date: Mon, 30 Nov 2026 15:51:33 +0000
+Message-ID: <20261130155133.37435-1-farbere@amazon.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -105,54 +87,143 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-pr-fmt-v1-1-3ff6832f5a50@gmail.com> <awhJooa6HkPoKqSH@pathway.suse.cz>
-In-Reply-To: <awhJooa6HkPoKqSH@pathway.suse.cz>
-From: jim.cromie@gmail.com
-Date: Fri, 27 Nov 2026 08:44:16 -0700
-X-Gm-Features: Aa3M54o2jG_Z3yd1uKXpyB79RBB4We_Eb9nyFArcsaHU2GACLzlfr6Wqn0l7ldU
-Message-ID: <CAJfuBxz3epK54DzVNztCzA=x=p=MPM8JbHkssdNjj4-qBHDtqw@mail.gmail.com>
-Subject: Re: [PATCH] printk.h: fix overzealous pr_fmt in pr_debug_ratelimited
-To: Petr Mladek <pmladek@suse.com>
-Cc: John Ogness <john.ogness@linutronix.de>, Steven Rostedt <rostedt@goodmis.org>, 
-	Sergey Senozhatsky <senozhatsky@chromium.org>, Jason Baron <jbaron@akamai.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, printk@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Philipp Hahn <phahn-oss@avm.de>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC002.ant.amazon.com (10.13.139.212) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Thu, Nov 26, 2026 at 8:00=E2=80=AFAM Petr Mladek <pmladek@suse.com> wrot=
-e:
->
-> On Wed 2026-11-25 11:12:53, Jim Cromie via B4 Relay wrote:
-> > From: Jim Cromie <jim.cromie@gmail.com>
-> >
-> > Historically, the CONFIG_DYNAMIC_DEBUG implementation of
-> > pr_debug_ratelimited() passed raw fmt to both metadata and runtime:
-> >
-> >   DEFINE_DYNAMIC_DEBUG_METADATA(descriptor, fmt);
-> >   if (unlikely(...) && __ratelimit(&_rs))
-> >      __dynamic_pr_debug(&descriptor, fmt, ##__VA_ARGS__);
-> >
-> > While descriptor metadata was clean, emitted dmesg records lacked the
-> > pr_fmt prefix present in the !CONFIG_DYNAMIC_DEBUG fallbacks.
-> >
+uart_port_lock() and its variants take the port lock and then spin until
+they own the nbcon console context, which synchronizes port->lock users
+against the write_atomic() callback. The context is requested at
+NBCON_PRIO_NORMAL, and while another CPU is in panic that request is
+always refused, so the spin never ends.
 
-,,,
-> > Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
->
-> Looks reasonable to me:
->
-> Reviewed-by: Petr Mladek <pmladek@suse.com>
->
-> Jim, should I take it via printk tree? Or would it be better to take
-> it via another three to avoid conflicts, please?
->
-> Best Regards,
-> Petr
->
+The CPU is left holding the port lock, and in the _irq and _irqsave
+cases it is left with interrupts disabled, so it stops answering the
+stop IPI from panic(). Triggering a panic from a shell on the serial
+console reproduces this: a CPU enters the wrapper while the tty is
+transmitting and never leaves it. On an 8250 console the panic output
+slows to tens of milliseconds per character and never reaches the
+reboot.
 
-thanks Petr, (and John)
+Fix this by retrying with the port lock released and interrupts
+restored. __uart_port_using_nbcon() is re-tested on each attempt because
+the console can be unregistered while the lock is dropped. A caller that
+already has interrupts disabled still spins, but no longer holds the
+port lock.
 
-Ideally, AKPM will pick it into nonmm-unstable -
-thats the most likely path for my dd-classmaps-fixes series (cooking now)
-which verifies the test-module output, which this patch alters.
+This message and change were written with the help of an AI coding
+assistant. I reviewed everything, corrected a few things, and tested
+the result on arm64 hardware with an 8250 console.
+
+Fixes: 4126f149c48b ("serial: core: Acquire nbcon context in port->lock wrapper")
+Cc: stable@vger.kernel.org
+Signed-off-by: Eliav Farber <farbere@amazon.com>
+---
+
+Not for the commit log:
+
+- The spin is in the shared wrapper, so every nbcon console with a
+  write_atomic() callback is exposed, not only 8250. Tested on 8250. My pl011
+  boards panic normally, and I have no hardware for the other four drivers.
+
+- The IRQs-off caller named in the commit log is not hypothetical:
+  serial8250_handle_irq() takes the port lock through
+  guard(uart_port_lock_check_sysrq_irqsave), in hardirq context.
+
+- This may belong in printk instead. Letting a NORMAL requester give up, or
+  allowing direct acquires during panic, was discussed at
+  https://lore.kernel.org/all/84frgdcgug.fsf@jogness.linutronix.de/
+  Happy to drop this if you prefer that route.
+
+- Tested on arm64 with a 16550A console at 115200. The panic was triggered
+  by sysrq from a shell running on that console, so the tty was transmitting
+  as the panic started. Before, one record took 11.8 s and the board never
+  rebooted. After, 1.5 s from crash to "Rebooting in". A WARN that used to
+  kill the board now prints 1172 characters in 104 ms.
+
+ include/linux/serial_core.h | 38 +++++++++++++++++++++++--------------
+ 1 file changed, 24 insertions(+), 14 deletions(-)
+
+diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+index 4eeb8253752a..24d1e693d836 100644
+--- a/include/linux/serial_core.h
++++ b/include/linux/serial_core.h
+@@ -665,7 +665,15 @@ static inline bool __uart_port_using_nbcon(struct uart_port *up)
+ 	return true;
+ }
+ 
+-/* Only for internal port lock wrapper usage. */
++/*
++ * Only for internal port lock wrapper usage.
++ *
++ * The wrappers must not spin for ownership while holding the port lock. A
++ * request at NBCON_PRIO_NORMAL is refused for as long as another CPU is in
++ * panic, so the wait is unbounded. The wrappers drop the lock between
++ * attempts, so re-test __uart_port_using_nbcon() each time. The console can
++ * be unregistered while the lock is not held.
++ */
+ static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
+ {
+ 	if (!__uart_port_using_nbcon(up))
+@@ -674,16 +682,6 @@ static inline bool __uart_port_nbcon_try_acquire(struct uart_port *up)
+ 	return nbcon_device_try_acquire(up->cons);
+ }
+ 
+-/* Only for internal port lock wrapper usage. */
+-static inline void __uart_port_nbcon_acquire(struct uart_port *up)
+-{
+-	if (!__uart_port_using_nbcon(up))
+-		return;
+-
+-	while (!nbcon_device_try_acquire(up->cons))
+-		cpu_relax();
+-}
+-
+ /* Only for internal port lock wrapper usage. */
+ static inline void __uart_port_nbcon_release(struct uart_port *up)
+ {
+@@ -700,7 +698,11 @@ static inline void __uart_port_nbcon_release(struct uart_port *up)
+ static inline void uart_port_lock(struct uart_port *up)
+ {
+ 	spin_lock(&up->lock);
+-	__uart_port_nbcon_acquire(up);
++	while (!__uart_port_nbcon_try_acquire(up)) {
++		spin_unlock(&up->lock);
++		cpu_relax();
++		spin_lock(&up->lock);
++	}
+ }
+ 
+ /**
+@@ -710,7 +712,11 @@ static inline void uart_port_lock(struct uart_port *up)
+ static inline void uart_port_lock_irq(struct uart_port *up)
+ {
+ 	spin_lock_irq(&up->lock);
+-	__uart_port_nbcon_acquire(up);
++	while (!__uart_port_nbcon_try_acquire(up)) {
++		spin_unlock_irq(&up->lock);
++		cpu_relax();
++		spin_lock_irq(&up->lock);
++	}
+ }
+ 
+ /**
+@@ -721,7 +727,11 @@ static inline void uart_port_lock_irq(struct uart_port *up)
+ static inline void uart_port_lock_irqsave(struct uart_port *up, unsigned long *flags)
+ {
+ 	spin_lock_irqsave(&up->lock, *flags);
+-	__uart_port_nbcon_acquire(up);
++	while (!__uart_port_nbcon_try_acquire(up)) {
++		spin_unlock_irqrestore(&up->lock, *flags);
++		cpu_relax();
++		spin_lock_irqsave(&up->lock, *flags);
++	}
+ }
+ 
+ /**
+
+base-commit: ca20d5a011d35fc25e328fe31ac47f7aae557c5a
+-- 
+2.47.3
+
