@@ -1,107 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414517;
-	b=bGFxZgTh6lkndGEXLxCniL0BVUiPzG5gz7zZg2V/0aqPyWzIolDhsviqwBRN80yGQB38
-	 +ZEaR9iUOgcAGd/b7IUJ1Mjomprf5huyqKnE/WdywezoIik+RblP0XOuSxxdxgaA+o1By
-	 XX65hpwZPogz1I2SPOI0d++G+Q2wThyUL5HSP3U916bx7bvC0FOwCqJ46FWxo40HW3nVy
-	 94cdX+VnoP7sAU6y0SJaDKbOdcxTywLDdokgb1GTVpz69T1tfdz8TM0ynaPW5MeH2U5kn
-	 pV8zcSEugagHxIgMiLL/iN5E/gS/tdUwrSCXOmgkoxlWQpnalWERXRMa1utlnR5ywvQ==
+	t=1796417074;
+	b=qJMmZelynogxDW6R3OlJ+nvw1FQPMxEZpOdtBkHjrvqoJtL3P2zkaJLwED6RojWaQezb
+	 EtkaZ6FvwfaYewAtISUxHDSrKW684WTcQyOlsCs4bceTQ0u6h7wkhyBl6iwpYOJyYvb++
+	 lBxxC/XapWP554bilcqe4n4j8YT9pmeOTB4D83OzCvFd70pFJeU7+9bjhRCH/qjmzA+Dk
+	 R+cqdcGFCGmED3dcn2+xaYQfUZkLJz12ukrzQjYiIWo30o4UdasXT0ezCFttL3O//CpKr
+	 YGGamcy80r1xMfpVVg38/j3NT+v423tfmuPwaFQWQ/rh3ljD4hr6mUo7El2CDrMZ12w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414517;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=L16YMyPRYX9sbsVYPrbJgB9DzHpnOvSQ9jU9Af8dk+g=;
-	b=mzxBILCKjIprXFAGKJEeb3/FjGY6q7qUC6M4zGjKw5DwNoRhDLFVPfQAqddUIjSOfVLL
-	 6BHeN58c++8bI9AXXHojR6zEubLPBlMPitGaiKeSb+GuZTnDPKrVYcBEuPsABykcc5ZY1
-	 VLaH5Y8dUWGENOkMsgW5wDSrIlR8ubzhqvPf3IjgDLG0YKRDs5Z7fTYaMDElZsDLVnFNV
-	 s8Tr6HKKeHzPQOvktJ9LpsIsPDRriKHMsF4lVw63x67V+VYl3gXV+gh8CwsgoNF7sI8T+
-	 coKNB5cgXMt4VYC6dZA9E6vekaYTV+LwmVnbFLGfy+ceXEO0vy2iV0simeLAhA9iZvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796417074;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=NBipODLpjFZmmlLzZbx6bcHCsZNZSz8OmVmtCWkAfhc=;
+	b=Eltaev2MD+HceFQgbJA4Z+rCsgIvTS/obHKFvhBEyDgQCDizcXdFFzK0nTEmyRoFp8Ws
+	 5hXOOuie/KujMHN1foRbEDNrxK6vWMI0ktKGqHuZHdHKAKQ9S9NzdAZmjD6qoO2V9nJ8b
+	 JWD3fi4y3ZfHCkTtCzoalYnR2WFpMTQfqJLY99GBHES8E601hzy07F7NYGZhrlMDkXkrM
+	 Vx0IVgF5xe0yQKOXmZYljPYUrfffK78PO5P7y23iiwamDRaM7f8nA8nqZAdw5xX8td2bV
+	 WNL15RyxZNEByd4GjjdycAZgxfQHpEThel5j9KL2msIn7jdNPSBC82tdt4e9n0HVhSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WD2yO5f1;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98F3606A695
-	for <printk@lists.linux.dev>; Fri,  4 Dec 2026 20:01:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C98F3606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20754606A333
+	for <printk@lists.linux.dev>; Fri,  4 Dec 2026 20:44:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20754606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WD2yO5f1
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4d86f5328so10129147b3.0
-        for <printk@lists.linux.dev>; Fri, 04 Dec 2026 12:01:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796414516; x=1797019316; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=L16YMyPRYX9sbsVYPrbJgB9DzHpnOvSQ9jU9Af8dk+g=;
-        b=WD2yO5f18yOZB91gXz1T2hUy/zifZNDAtztJ2BeeaM1Zj7rQZFEJpu05oXLgFPgSFk
-         lLa2e7SaKfPij8SZ5C7i2mGgShMzikMMbl/rz8GF5U9cL7h6UGV/YuG2SqTi2fChZMb9
-         ZhNI2SmW9Hz3d6tI4uUXgvKmNgUD55csmMEvA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796414516; x=1797019316;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L16YMyPRYX9sbsVYPrbJgB9DzHpnOvSQ9jU9Af8dk+g=;
-        b=FWVrT6FR/7JKf8wfPgOUAXYWvOZ0seBpGKJAq8Pv1pbi4TldrvztLPTRPj0cTtgDxR
-         9LpFjpcVlls0gsB4IksJElFIbe61tj99x2h8zz29yfPwGUZjoVpev93kVrrnaFe+nmPO
-         0XChG3mxSC5phuLBqP8aHugDO6P3enjf9Nufr993+uWQrVjM3raJCKyJli+5i4uSonjx
-         tqbbnmKd8k8YHISj33LdiT662viCQsnlIYF3SZLEQ85Ne4UiJIOrdXQL5sGlta81z9aM
-         JXsTLBRVRvhOc8rhYxcWu7O18AHXT62wP8K9JYNOhXLQ4xyvqXjjwNs2X/qEc0H3rnRY
-         jqVQ==
-X-Forwarded-Encrypted: i=1; AL+hErHMAcPPuYFpFRIVSPG+18QKVsp74d159xuBVRdKXlDZAJToGahF5keXXndQxjjDzA7vhqG237E=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGZ+dgkEClBPeWje/p/qTXTKb+cXIl8jS5q5qypCJtOp3EMLdeg
-	J8HAqyHULpkKdg+sb1B9f8LkFrNPt5eWFIxRUt4ljDv229COIGRxEF5VXdc5Gq2ps2c=
-X-Gm-Gg: AZFdTZdwxiAhOZMa2TfS29XvQXBzuKk+C5MWv6hc7wbTHN7P9JaWyNkr1FI6QuvzsOq
-	lBoWd0YzPHyRWY6FHWW4lHlVlg8MmIyrth3MULVkK1xt8139RlVqwctwc1D3pd56183h3hgtcP/
-	UtbNU4v6SfNXuTupDvMEAtHnqdmiGfQgB0jym6kTSlBT6qZSDn2wcI66umEuslkaoDx2JQv1JnZ
-	mwrOtHwXjA5DpCT6aqKzP+E7fYiOVjfVqTcDgiWCTmspuWVInkc9oJCIJVTjNJbCI+6i4hI02Z7
-	SK2a2EG+PSbY85WwI9QFYNlyToSp38UdsTLvoK9KGe7Za9vlTIVUnds4p/aJzc7aJIRr/ftWzDN
-	abQ9ZBRpRHzq0V67U9el/TY8qXrIfdAKzOqlwTi2u+lWEFxSlRewbvAbtkJhH8YwoyYGy7PNn4M
-	s6y/1jNaP0k5ClrAFD6MX5LlKkmFj5eyj/Rd+115lQ5k++j1hhGCTD4XMT9WMkUFXALOaza9RRv
-	uxDEivTVRPQcyTzUCMwri+4S+TxxOz6hB4ppCzs8dzAebp4ufHXqCoOyg1OOjUl1pQiEPTLV3it
-	E131W2jy6pN3ea0PynjtOq3U2jZ4FbPf+kQX2BZcu6puVxhrYe1BxlLOVga3LEu5fe9y0QAU+xc
-	IJWvAWy04zIzVwRjpbCVYkSGdCQaBOJ7C7PnP55QeUedkg/1ZkaCJ6JKx05b41sjkePUHHnm6gA
-	5K7VJHqUwZnUc7YnzWvNDLZmofn68FhMJbsyek+2hvQRACfWyYlw6OiTHxgk1YUtkt7J6qjpLbZ
-	CeclJeAeCrS/9xQ0EG86w0=
-X-Received: by 2002:a05:690c:3008:b0:8b2:edd2:453c with SMTP id 00721157ae682-8b660d6bde1mr17147787b3.32.1796414515830;
-        Fri, 04 Dec 2026 12:01:55 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d567b0sm14346517b3.20.2026.12.04.12.01.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:01:55 -0800 (PST)
-Date: Fri, 04 Dec 2026 12:01:53 -0800
-Message-ID: <7fd87b4bfe8ce69ba01365405ab9fec80753ad11.1796410817.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796410817.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=S9SRZNOR
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796417074; x=1827953074;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=ZfqkhERz72J/LnPq/KnLivm5pp9FfBMC1LDyOnBU2Ms=;
+  b=S9SRZNORdP3hcHOShzWluAkFJrskkEz7RUlYXbzH8nsOR7p0j4NnBJSD
+   uyrGtGmIZgySlZgaiMUcNuJb1vCJ1BLxuYaogGnBwIv5W6k0ooFLE7vhY
+   CjR2MUWCNoUGQWnEgBvNXBPS0RrJO3krs/WPAdpP8wi9RO28dQ/65PSfh
+   ctzUcYq02UbQEjiVJCTSR4HfQM4aldmqFDrL8QtvdejNUNN10KvPYUY3d
+   YYvM8KUy5xIHvUes1pr4n9OXTjroGjkSfRYEpf1tqntsc84E12gCQAHD1
+   ukNkJgg8m3zHP6IodjQrnJZKdNiv5m1zeWpx7fY8Ns9kpeocKhwe+8U4u
+   Q==;
+X-CSE-ConnectionGUID: jU7yeWmPRu+V4v4d1rOn+A==
+X-CSE-MsgGUID: rqTEMHtITXmFOLLRQe7U9Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11986"; a="160792"
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="160792"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:33 -0800
+X-CSE-ConnectionGUID: KBhiV/sxTviWoWqEGdRCKw==
+X-CSE-MsgGUID: S6HUfg39R/uTxko2sTNJ1A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,79,1794902400"; 
+   d="scan'208";a="15921997"
+Received: from alekseim-mobl.ger.corp.intel.com (HELO localhost) ([10.245.245.10])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 04 Dec 2026 12:44:28 -0800
+Date: Fri, 4 Dec 2026 22:44:26 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, pmladek@suse.com,
+	john.ogness@linutronix.de, printk@lists.linux.dev,
+	kernel-team@meta.com
+Subject: Re: [PATCH 1/2] netconsole: give the console of each target a unique
+ name
+Message-ID: <axMmKtBfzEW00KSR@ashevche-desk.local>
 References: <cover.1796410817.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH 2/2] selftests: netconsole: check that targets get distinct
- console names
-To: Breno Leitao <leitao@debian.org>,
-    Andrew Lunn <andrew+netdev@lunn.ch>,
-    "David S. Miller" <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>,
-    Jakub Kicinski <kuba@kernel.org>,
-    Paolo Abeni <pabeni@redhat.com>
-Cc: Shuah Khan <shuah@kernel.org>,
-    Shuah Khan <skhan@linuxfoundation.org>,
-    Gustavo Luiz Duarte <gustavold@gmail.com>,
-    linux-kselftest@vger.kernel.org,
-    netdev@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    pmladek@suse.com,
-    john.ogness@linutronix.de,
-    printk@lists.linux.dev,
-    kernel-team@meta.com
+ <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -113,115 +91,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+In-Reply-To: <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Add a test which creates two targets whose names start with the same
-seven characters, so that netcons_<target name> is cut to the same
-console name for both, and checks that /proc/consoles lists a
-different console for each of them.
+On Fri, Dec 04, 2026 at 12:01:51PM -0800, Chris Down wrote:
+> Since commit 0d97bae9abbe ("netconsole: register one console per
+> target") the console of a target is called netcons_<target name>. Only
+> 15 characters of that fit in the name of a console and a target made
+> through configfs always has index 0, so targets whose names start with
+> the same seven characters get consoles with the same name and index.
+> For example, with targets called target_alpha and target_beta:
+> 
+>     # grep netcons /proc/consoles
+>     netcons_target_0     -W- (E  N   )
+>     netcons_target_0     -W- (E  N   )
+> 
+> The targets which netcons_torture.sh creates all register as
+> netcons_netcons0 in the same way. A target called cmdline5 which was
+> not set up by netconsole= is cut to netcons_cmdline0 as well, and that
+> is already the console of the first target from the command line.
+> 
+> That commit said that names could collide, and on its own all this
+> means is that /proc/consoles can't tell these consoles apart. It
+> becomes a real problem once something is keyed by the name. The
+> per-console loglevel series [0] adds /sys/class/console/<name><index>
+> for each console, which is also where the replay trigger for
+> netconsole is expected to go [1]. With that series applied on top,
+> enabling target_beta above prints a stack trace with
+> 
+>     sysfs: cannot create duplicate filename '/devices/virtual/console/netcons_target_0'
+> 
+> and the target is left without a directory in /sys/class/console, so
+> there is no way to set its loglevel.
+> 
+> To fix this, let's give a new target the lowest index which no other
+> target with the same console name has. The targets above become
+> netcons_target_0 and netcons_target_1. A console name shorter than 15
+> characters, like netcons_foo, can only belong to one target, so target
+> foo keeps index 0 and is still netcons_foo0.
+> 
+> The index is chosen when the target is created, and not when its
+> console is registered, so that the console keeps its name while the
+> target is disabled and enabled again. Choosing it means looking at
+> every other target. A target is on target_list or
+> target_cleanup_list, except while process_resume_target() has taken it
+> off both, which it does with dynamic_netconsole_mutex held.
+> make_netconsole_target() thus takes that mutex and
+> target_cleanup_list_lock as well as target_list_lock.
+> 
+> Numbering all the consoles from one counter would be simpler, but then
+> target foo is no longer always netcons_foo0, and target a with index
+> 10 would show up under the same name as target a1 with index 0.
+> 
+> I ran into this while testing the per-console loglevel series on top
+> of net-next, with the two targets above. With this patch they get
+> different names in /proc/consoles and, with that series applied, a
+> directory each in /sys/class/console. The netconsole selftests still
+> pass.
 
-It fails without the previous patch:
+> [0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+> [1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+> 
 
-    # ./netcons_console_name.sh
-    FAIL: targets 9gqXFYF_alpha 9gqXFYF_beta share a console name in /proc/consoles:
-    netcons_9gqXFYF0
-    netcons_9gqXFYF0
+Convert them to Link tags in a form of Link: $URL [0] and so on...
+With that, drop the blank line.
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- .../selftests/drivers/net/netconsole/Makefile |  1 +
- .../net/netconsole/netcons_console_name.sh    | 70 +++++++++++++++++++
- 2 files changed, 71 insertions(+)
- create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+> Fixes: 0d97bae9abbe ("netconsole: register one console per target")
+> Signed-off-by: Chris Down <chris@chrisdown.name>
+> ---
 
-diff --git a/tools/testing/selftests/drivers/net/netconsole/Makefile b/tools/testing/selftests/drivers/net/netconsole/Makefile
-index c7972a40babf..0a689d75aed4 100644
---- a/tools/testing/selftests/drivers/net/netconsole/Makefile
-+++ b/tools/testing/selftests/drivers/net/netconsole/Makefile
-@@ -9,6 +9,7 @@ TEST_INCLUDES := \
- TEST_PROGS := \
- 	netcons_basic.sh \
- 	netcons_cmdline.sh \
-+	netcons_console_name.sh \
- 	netcons_fragmented_msg.sh \
- 	netcons_overflow.sh \
- 	netcons_resume.sh \
-diff --git a/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
-new file mode 100755
-index 000000000000..28a3f17f560d
---- /dev/null
-+++ b/tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
-@@ -0,0 +1,70 @@
-+#!/usr/bin/env bash
-+# SPDX-License-Identifier: GPL-2.0
-+
-+# This test creates two netconsole targets whose names start with the same
-+# seven characters. The console of a target is called netcons_<target name>,
-+# cut to the 15 characters that fit in the name of a console, so the consoles
-+# of these two targets get the same name and only the index that follows it
-+# can tell them apart.
-+#
-+# The test checks that /proc/consoles lists a different console for each of
-+# the two targets.
-+#
-+# Author: Chris Down <chris@chrisdown.name>
-+
-+set -euo pipefail
-+
-+SCRIPTDIR=$(dirname "$(readlink -e "${BASH_SOURCE[0]}")")
-+
-+source "${SCRIPTDIR}"/../lib/sh/lib_netcons.sh
-+
-+# The seven characters that both target names start with
-+PREFIX=$(mktemp -u XXXXXXX)
-+CONSOLE="netcons_${PREFIX}"
-+TARGETS=("${PREFIX}_alpha" "${PREFIX}_beta")
-+
-+function cleanup() {
-+	local T
-+
-+	for T in "${TARGETS[@]}"
-+	do
-+		cleanup_netcons "${NETCONS_CONFIGFS}/${T}"
-+	done
-+	do_cleanup
-+}
-+
-+modprobe netdevsim 2> /dev/null || true
-+modprobe netconsole 2> /dev/null || true
-+
-+# Check for basic system dependency and exit if not found
-+check_for_dependencies
-+# Remove the namespace, interfaces and netconsole targets on exit
-+trap cleanup EXIT
-+# Create one namespace and two interfaces
-+set_network
-+
-+for T in "${TARGETS[@]}"
-+do
-+	create_dynamic_target "extended" "${NETCONS_CONFIGFS}/${T}"
-+done
-+
-+# /proc/consoles starts each line with the name and the index of a console
-+NAMES=$(awk -v con="${CONSOLE}" 'index($1, con) == 1 { print $1 }' \
-+	/proc/consoles)
-+NR_CONSOLES=$(echo "${NAMES}" | grep -c . || true)
-+NR_NAMES=$(echo "${NAMES}" | sort -u | grep -c . || true)
-+
-+if [ "${NR_CONSOLES}" -ne "${#TARGETS[@]}" ]
-+then
-+	echo "FAIL: found ${NR_CONSOLES} consoles called ${CONSOLE}<index>, not ${#TARGETS[@]}" >&2
-+	exit "${ksft_fail}"
-+fi
-+
-+if [ "${NR_NAMES}" -ne "${NR_CONSOLES}" ]
-+then
-+	echo "FAIL: targets ${TARGETS[*]} share a console name in /proc/consoles:" >&2
-+	echo "${NAMES}" >&2
-+	exit "${ksft_fail}"
-+fi
-+
-+exit "${ksft_pass}"
+...
+
+> +/* Return the lowest index that no target uses together with the console name
+> + * @name. A target is on target_list or on target_cleanup_list, unless
+> + * process_resume_target() is resuming it under dynamic_netconsole_mutex, so
+> + * the caller holds that mutex and the locks of both lists.
+> + */
+
+You should decide consistently which style (network or usual) of multi-line
+comment should this driver use.
+
+...
+
+> +	lockdep_assert_held(&dynamic_netconsole_mutex);
+> +	lockdep_assert_held(&target_cleanup_list_lock);
+> +	lockdep_assert_held(&target_list_lock);
+
+Would __must_hold() also help compiler to catch some problematic cases at
+compile-time?
+
+...
+
+>  /*
+>   * Group operations and type for netconsole_subsys.
+>   */
+
+You see, this is different style.
+
+...
+
+> +	/* netcons_<name> is cut to fit, so targets can share it. printk shows
+> +	 * the index after the name, which is 0 unless the name is taken.
+> +	 */
+
+Same here.
+
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
