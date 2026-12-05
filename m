@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796500922;
-	b=10f1jj/CkgGxjSnDgNHmmChc6VI3fZaGK1AIJukdVBs7Li7HpHMbIsrmaVZ16Hnd0Nyy
-	 Rb4uOgbS0AM9Km6F57x3K6zzgxPeSVGfz3KNBTdfwzB9esMtyoCqyKWXYH1MbRq5xuCpI
-	 OzoD5EaR+KEArlZrc+gDMa6V6TRRJd8EsdotsbnE88/Ep3S9TlT/gn3jPu2lHqN+P0zmU
-	 lEd7D8PXvs5VqbZGmswkW8DjtFJC2hA7PHS/W5T3wLc/Qs5taYBd288fQMkN+HRcRXzE8
-	 /BWXagaPKBKMkEiajhDEXyqdJT85vtFVNfiOpMbaYY0cQZ+wE6A5ZITx5P7HETXoH2w==
+	t=1796500923;
+	b=ciR/1aqIRzclFALpaX6LrBXFZBvSydqbnFPc77hFsTRM2NEvxwu8bWCAi8umVa47h372
+	 Qx2CAygIPvzbi+fjMzoF24oqigHBWw4SmksUJKh0FyFOf9xIDlD+QXaZgpwG5Pirdly+X
+	 u1HPIPixWB79vudGKU93i+ow62nRRanTIy3IzDQgL8etU1yUBUMG2kktmaczwVm8qHR0O
+	 oEBz1ylGIjczaRgn4E7AHmXcn6qqJB/d9o66l9VnHbAd6DLFpeIKx+vLUSPj5zOWTrcr8
+	 uhSmMLpga+ns8Na43nEdGXxIMSA/fgHs0+3hAw2QuuCtiqmFaJrEjLHr76lZl2G2V4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796500922;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796500923;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=D4uIi76oTixFQwqllNjR8/rNPdDjXCC5sXuXXVMJvow=;
-	b=2/7U8jUtvjtOh3fJN573XSMfNz/817VAi9u+Tpn+2KaLvCbTYGudlqsG7TKUrhY6/zeC
-	 dlP0uq7E/f/j/CMhRa5Sddx5ErJOiI54f8jwDI4Jo5/q4t0aBcI4fv6BrAnl+VfZeAheH
-	 LjGCHYAUk/ZugGRP6DoMLsDMPp1LihvunnjU5iOtPLIcbuPsPtGnYU0+ik/bDM46/kZXr
-	 7CurMPIQBDAppreNjF9JcmDWunFz1JAYC/iWvDaApEE5n7XjlMKA+8ZScQJiHxQHehs0S
-	 1osN/wtxI0XWH9ohf86oYa9yK648bVMzIp4u3XSyl1NelfzURb/mEsiA1A1gwWhYPvQ==
+	bh=IVvMhauYKvtyUMnftMM4DKGjoebHi5hzUnW4vSMZppo=;
+	b=txzKBZ3exsDpATkc9sfbQKntCgrbYklMUCUNEOyt92KKufoHtdPNMerpoBKhIrymZkp7
+	 mN56pl5bq++UFKbgLsH2mFu864IQ3QTwfBI8KlbCxe3j2emBkvcyXauszoUnr7QjrVXdi
+	 R8jDhFFhcdb9pxKo2M3VJWMNdqpUT+Z5GuCzN6IsA0ClydVKRTX8H/zZb4dGqEjnvYCXk
+	 qhtCv7kAP7AtCNzGYPukkRNkJCeye+vdYuv+Q45CkQiCIZ6seLpcRob6pijkvcSXV8fsv
+	 TRjfKofpDaZb89yuTBLoWjiiSsLN9aIjbTK/Ii6gy5X07h85nSDxbjHPZbbbQpRtemg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOToEHOv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJ61twhr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0979606A31F
-	for <printk@lists.linux.dev>; Sat,  5 Dec 2026 20:02:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0ED606A31F
+	for <printk@lists.linux.dev>; Sat,  5 Dec 2026 20:02:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOToEHOv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 371001F00936;
-	Sat,  5 Dec 2026 20:02:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJ61twhr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 171D91F00A07;
+	Sat,  5 Dec 2026 20:02:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796500922;
-	bh=D4uIi76oTixFQwqllNjR8/rNPdDjXCC5sXuXXVMJvow=;
+	s=k20260515; t=1796500923;
+	bh=IVvMhauYKvtyUMnftMM4DKGjoebHi5hzUnW4vSMZppo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bOToEHOvsrq8JFfhGjdbKeWH7zYEWKYr44aJvtzNaMvHKWK2+rtV/u8gfO5vXWsUt
-	 7MqXqBi0qCm9d4kUMvyeNARC2cq/7JtXcYngj5UGK86/o7XFZVll/RTaSMPo5pjPPE
-	 WnSV8kmBQuSiGvTiArn6DgguVdj0eoZTBn8m7yT3MnwNWjzwpa2aO0GjrMljq/OoFt
-	 pjAHyS1qQzNO3XmG/bf8sZCFc962etzdS0hjdRdHGycJiccrIZAWbiEJUrRd9gG7Ck
-	 5Vb6YzZHu5YW5OYV6IuVOPKoWnaoWdRTLXzZy+nXbmn8LAB3viK8W9Fz3kTY/9BrtX
-	 ETNS5D8TrfjWg==
-Message-ID: <sashiko-outbox-251869@kernel.org>
+	b=YJ61twhr5SVhmTFolRDzVUZ+kdYlKS/rvw5sb93hBHGFtvrk+VBTwClRvKnC4/N3X
+	 dpUbESZYZ5z8Z9I9bPM8aZJmOrwziV+6KFlcy1eb0fMPILuFv5lq3IHYsxxgaHEqoo
+	 yqSB8Pjth8jr47z2KlscLF+OgPW8DBCB6VyV/dqfmz62mJejbdNwapp03tjaXxbipm
+	 IPcw6m0WMa/a/k9jJuHxzSKflQ4mT2K4LgQHIB+9V5sa1EIWhpp+37YVYwfLCjAE5n
+	 jztOXLCHH4EEYYeJPxe2qzFQaNK+7iZBO49SLUxYcDK2L2uEl/1aX3TglugpOprDfK
+	 UC8KDv9PH/7lQ==
+Message-ID: <sashiko-outbox-251870@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] netconsole: give the console of each target a
- unique name
+Subject: Re: [PATCH 2/2] selftests: netconsole: check that targets get
+ distinct console names
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Breno Leitao" <leitao@debian.org>, "Andrew
  Lunn" <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, "Eric
@@ -50,12 +50,12 @@ To: "Chris Down" <chris@chrisdown.name>, "Breno Leitao" <leitao@debian.org>, "An
  Abeni" <pabeni@redhat.com>
 Cc: "Shuah Khan" <shuah@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>, "Gustavo
  Luiz Duarte" <gustavold@gmail.com>, pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com
-In-Reply-To: <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
+In-Reply-To: <7fd87b4bfe8ce69ba01365405ab9fec80753ad11.1796410817.git.chris@chrisdown.name>
 References: <cover.1796410817.git.chris@chrisdown.name>
- <17873a1a6af2e6523697df22d83bb0a25b5298bc.1796410817.git.chris@chrisdown.name>
+ <7fd87b4bfe8ce69ba01365405ab9fec80753ad11.1796410817.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 20:02:01 +0000
+Date: Sat, 05 Dec 2026 20:02:02 +0000
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -67,7 +67,7 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] netconsole: index overflow and lockup in
+- [Medium] netconsole: short overflow and infinite loop in
   netconsole_free_console_index()
 --
 
@@ -76,17 +76,18 @@ Author: Chris Down <chris@chrisdown.name>
 
 netconsole: give the console of each target a unique name
 
-This commit assigns each new configfs netconsole target the lowest unused
-console index for its truncated console name, scanning both target_list and
-target_cleanup_list under dynamic_netconsole_mutex, target_cleanup_list_loc=
-k,
-and target_list_lock.
+This commit assigns each dynamic netconsole target the lowest unused console
+index for its truncated console name when the target is created, so targets
+sharing the same 7-character prefix get distinct console names in
+/proc/consoles.
 
 > diff --git a/drivers/net/netconsole.c b/drivers/net/netconsole.c
 > index 4b546194f7179..713f7735b062d 100644
 > --- a/drivers/net/netconsole.c
 > +++ b/drivers/net/netconsole.c
+
 [ ... ]
+
 > +static short netconsole_free_console_index(const char *name)
 > +{
 > +	short index =3D 0;
@@ -101,7 +102,9 @@ and target_list_lock.
 > +
 > +	return index;
 > +}
+
 [ ... ]
+
 > @@ -1879,14 +1913,21 @@ static struct config_group *make_netconsole_targe=
 t(struct config_group *group,
 > =20
@@ -123,24 +126,26 @@ t(struct config_group *group,
 >  	spin_unlock_irqrestore(&target_list_lock, flags);
 > +	mutex_unlock(&target_cleanup_list_lock);
 > +	dynamic_netconsole_mutex_unlock();
+> =20
+>  	return &nt->group;
+>  }
 
 [Severity: Medium]
-Can index overflow in netconsole_free_console_index() or loop forever?
+Can netconsole_free_console_index() overflow index and spin forever?
 
-make_netconsole_target() does not cap the number of targets sharing the same
-7-character prefix.  After 32,768 colliding targets, signed short index
-overflows past SHRT_MAX to negative values, which try_enable_default_consol=
-e()
-resets to 0, reintroducing duplicate console names.
+Neither configfs nor make_netconsole_target() limits the number of dynamic
+targets.  After 32768 targets with the same 7-character prefix, index wraps
+past SHRT_MAX to negative values, which try_enable_default_console() resets
+to 0 when preferred_console < 0, re-introducing duplicate console names.
 
-Once all 65,536 short values are occupied, the next mkdir loops forever in
-netconsole_free_console_index() while holding target_list_lock with IRQs
-disabled, causing a CPU hard lockup.
+Once 65536 targets share that prefix, every short value is in use and the
+while loop never terminates while target_list_lock is held with interrupts
+disabled, causing a hard lockup.  Even before exhaustion, the O(N^2) list
+scan runs under target_list_lock with interrupts disabled.
 
-Tracking the candidate index in an int, returning -ENOSPC above SHRT_MAX, a=
-nd
-unwinding nt in make_netconsole_target() would avoid both.
+Returning an error such as -ENOSPC once index reaches SHRT_MAX and failing
+make_netconsole_target() would prevent both the wrap and the lockup.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796410817.gi=
-t.chris@chrisdown.name?part=3D1
+t.chris@chrisdown.name?part=3D2
