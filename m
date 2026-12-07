@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617510;
-	b=Na6G0h1VLS8VY5W3dxBciN/HNXUYI8icIeHN+6CGRv1upbKLnyWqPoI4Yow+Hjx41OLK
-	 dGViftLaM7+QOvoIwmYozKm/b2aSX7IMeswPzpitwlte5DCoOsgSuKM2J7oFGff8MrBAF
-	 aEDvwUFhh/2C+HNOA4GmfylCfTQ40u8wvo9dzT/H4GDNrS7JZ3cV8+6m9DCdxaKLkoqBH
-	 xJc/ppeZNuOKDxYMzDN+cDaG0W1DsEVR8iI7jaUWr4PIy+n3G+w0xVlhIKn/gzIXlUTin
-	 WY7xbQHTWc0kosfNAqmJQaFNPNA1fgyDCry2sHlM9etEv2eT+/ef0WPF0sPjQw60Ytg==
+	t=1796617513;
+	b=iL6sn3BV7zMG0SUnIQdzyPqjhRNDxDqBcW31ugOzLR+Tb4coRw/oNC99Bl++F0XO7/1T
+	 TdEHw5CV7YGLCiUk0dDFG1vx1mc+n5nPzVtNe+c1W6ZfssOSq5CWJj5/zevONHMwsp49R
+	 YiYBObpg3rDxl1mohHk1qV/gWDot1FEvLtxBRtKoLO9j+Z84d8NAhYXjo2PPHgfozwVAH
+	 2nJm+QKPzgbgJoA6NIyU39QKaeAFEA7xFvG8Fze+OoPUHmPcFCUhJUU+Noob+CXisjS/2
+	 RSOE8E891Nm3ksrtqIXNIKW7gO3Ibcv7HwagUjBeEuHR7qjtMZb7JASzFrisW8fr0bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617513;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=7h3kRPeZ/MMJe9ZBWQIl8hdpRvBeiAR5QPymKnry5r8=;
-	b=lLyRMt9Y/WaSjujciwZgQ0xmJ3E/x0+l8wWJh+4gGPFano3kWk7jnrYEe/Pch8gS0ZN9
-	 p/Ut8M9NpiwUtxpfkVZrnw0Wnyte6hgaZYDCwDDGCFwn3A/CEZsN3TulotVKJy1jApGDi
-	 xN2eaS5HktBTGIEHEQEzy3VQ+1q9FG9PrfHFWnDtGj+/bPb3fJSVi/mYQ2Tc+xTT+QvuE
-	 QIUjv3KNSNc1RxHatFy/2ZQfE9+MmkMOTp8tomdRFJ4NufkzZZplw07jNBfkOUFn87Ejc
-	 C8ZLtSPhsBm/Ucd6HjFazkYUa2T+YtBaCZ+tDlZIoo77rzDpER266LsXQDEX3BC36JA==
+	bh=eK0Il79/tYTzs4LfltFSIbhrun4t+q0FlYdyLGcU4N8=;
+	b=JunF2gJlRCCMPbeD5vamG0qcrj0Cu2zq7GT7TfLRE7KBQKHS13riITmjBgMrENDGNzsH
+	 4BTokdGAM6KwPEZ/wOp+JnKIlvmh0NKfyKVTPGHF8QTEJLg6amDH8wkyAonvzvvbcfnbi
+	 2APnlSzvQyDQXdxvrc/SvmFthDOOmRRqz86M58Wuo0/jznjvt3WEfr1D1vKpbW86ZQv+1
+	 paI9Q2X1ELIGwlDnQH22e6SbdaZEqH/Ikd4pF5IvRgCrFWzi+LMUYUymyGEcOfCGU2yKm
+	 1N5bO7pBDrEAH1Kp2kUH0sn8G1gkkb2JVTPHZbrilmno8kitNt3Pewt3i+M1GS6ri4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=K2KKsjLm;
-	arc=none smtp.remote-ip=209.85.128.178
-Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ChvrXITk;
+	arc=none smtp.remote-ip=209.85.128.180
+Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E75606A326
-	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5E75606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A024606A322
+	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:25:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A024606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=K2KKsjLm
-Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b335eeb340so19865627b3.0
-        for <printk@lists.linux.dev>; Sun, 06 Dec 2026 20:25:09 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ChvrXITk
+Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b60548d721so21883127b3.2
+        for <printk@lists.linux.dev>; Sun, 06 Dec 2026 20:25:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796617509; x=1797222309; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1796617512; x=1797222312; darn=lists.linux.dev;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=7h3kRPeZ/MMJe9ZBWQIl8hdpRvBeiAR5QPymKnry5r8=;
-        b=K2KKsjLma1Y34c2tlw3tO3nh8+NdFxbX/C1Om3sDb0o3GIOr6BtxwQJRYQqVUN8kOc
-         wxS0NDe3CS1qGpZSueKlTZjglzbkcMedO1OjRDv8+SRiIxYtw31HhSAOuxpa0tOXO+gJ
-         UwGTDHXdag5tmaiq24ISFuxhjXaY5DWrOJ7xw=
+        bh=eK0Il79/tYTzs4LfltFSIbhrun4t+q0FlYdyLGcU4N8=;
+        b=ChvrXITkt9GXkamdYSJxPvL36hEF5tCV4gtL95iBxwNn370XFklX09Ac6HeQqiKWST
+         qyiJRECVtvfo/AENN9TJvQL5VeP+1ebVN/5Gg88rK7N+8mcpROit3rU1I37tO3gaqdBO
+         YqWf1sfImtydTgtNR6jfWvveFdyRRgy4sNb8o=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796617509; x=1797222309;
+        d=1e100.net; s=20260707; t=1796617512; x=1797222312;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=7h3kRPeZ/MMJe9ZBWQIl8hdpRvBeiAR5QPymKnry5r8=;
-        b=sINFcw0MLTsffb4YGve3+SJEPPwhJ3tvCNYHe1Scr8PfrlilRffj8cQB6SglXkaynv
-         fnB9crvP1h8Txvx0oXucfjPw0hccuBv50Kx6TDYrXL5dwaqskTaabUECblInSyvobFls
-         MpQ+Idi0ThPmR7PqglscoowlPty/H1SEuxQkikzutBBxZUKNVBKToU/OsKfwDeZlip4U
-         u63PhRzc83+vRkPx2Q2dOOAaDfHllpEWVuVRcbtjfFlIeSA2WSshwAKwfD6Pi8sBoQdE
-         /BJZ73gi9JjgDleNXf0jAEx51riTStuED0y4CrwaljC27fFXDzUjWugFc6cL0/E3gfze
-         xPDQ==
-X-Forwarded-Encrypted: i=1; AL+hErEfrdzwneYOpVZU/npThebTFamU461ss9Zt9WoBeLAaaZTexInZA3LetSssp28o57QibSFSlvM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGFr1LIxW6vXtNjeE3Mbxqx2mQZM+kSa5OQfAK4NBnS+Ss8Bnhm
-	BFSS5BN68HUhAFUJgRrO8Z1Nu+8cI1+rPr8tisUv/lvB0zWc47HAPMkuuPHAKeWSj/0=
-X-Gm-Gg: AZFdTZf/XPRyenm+09EWYbIfvPGwc94uZmlSCnAepR3ZVKf/xAOUTMdzYxedTbAHiwl
-	3MmSXsrl2Tlobn2sGoU+aA4MtKwIj6i16i6om1hQJXwDmrzXVXbhmOlxjO/tIRYdI3ceGs5EihM
-	22ym1yRFWlz3XFgDh4RBKuy9MKv3nX9zCaMtl2AmX5MPx2uKBY1VNQYhHnPO6KzaatWheL+yw7x
-	I1CzqF3fNUiyDV+XRpjk48pfV9BtWjzhc0Lb97P5LsRhQuk4fpm3fh3sPoa6eyuM/eFoSgLjUA3
-	kr+eMtOfPlT0gLIdTq8mNlHTOiu0vo+FgbzdKTWm2/YQM7d988HzOnvxqF0UQ1D1v2L9bl77wPO
-	GtWz9Ea8bT9mBmBPYZHYNXj1zVBpS0IEWJx6G1g157v0BMBm26viZOV7jBJW+is+7PdpETLbPeh
-	sDpylMtChOnlbN/D4DdD5hc6j+r7vU2vVmt9/E8gX/sr4k5crM6IzUbFatue1UlggP3VSSq2XX+
-	uUyccOf5MnAmJsZCXE1AqX2r6s3Ohaxm0nKAmNLWM69QyTFXLgMWPwsG9fYPsL/Rm6/n9wylP7t
-	tHaGFQN0Sbw+Ep6L4LxKguRTHxJOHpFTYLIqnaxoSQsBOi/T7EA3hxC/3bBdWpLJkir19s4JWJq
-	bFoEsEpNNZBksdKO4Vje+ei+Dq7dH8RiA0i9X4qpeWEj8ghKCmG7kRgNweiEyuXY1zgQL0u1YFq
-	3J2eInRNuWAWAacdPphrHkZTunzDx0qPCXZ+apqg7tptliHMe27CVsv/OWDLFcN9TzPwxCa6ZPs
-	z17ouZr1opEDBg7TGvSkj0=
-X-Received: by 2002:a05:690c:6d08:b0:8b1:3707:86a7 with SMTP id 00721157ae682-8b660d7e35emr37138117b3.83.1796617509011;
-        Sun, 06 Dec 2026 20:25:09 -0800 (PST)
+        bh=eK0Il79/tYTzs4LfltFSIbhrun4t+q0FlYdyLGcU4N8=;
+        b=H7KTBhqRTuNXtHPatvcFxOPIwI0zhKNz9VOqw0cPfXNNk6E9X6PUZPprz9+pv84vhh
+         /2h0olihsrGYPa2LfIhv6kkn+tA0sJrrqmsz1Boj6TkMk13MCHo+2Rr6TgqqgD8FRzWE
+         OLO6ioW4BXpJX9ox18f94+6FJlkCG7YlHF6Y0oXiSaxONVO/DDuTli3/6J8HBjm21IJC
+         LwemDaX+uQ2aWon7xZ1Re2jYcFwCQ45BxfmSeokUMCTSHtoYUrV6hY5LlTxltej1UdK/
+         vMY2HKekIAvczmDKbTEcGLFc7r+hY85ITHRTltZxTUvYyiAefYKZ7Juoy0vAL9hpkl5O
+         BYOA==
+X-Forwarded-Encrypted: i=1; AL+hErEDzDwpDOdDm4ShFL/Jo69i8nxbCLQd/2udfJvzJpg+rpIX6lEAQfWC+ais1TC2Sh/dNp64iuo=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGKY6RvFflHBMJFNBsfC0AF1H1Y9h+j5rpp6lrQnufNuRxdnvo7
+	Bk8Wf5lLONRvObpNP8CpE+i1+aNiOgYC8wtcF78+XHXiGt5MZzFzbGepR27OCLG3dzA=
+X-Gm-Gg: AZFdTZd6wO9uz7EVXpqJqwXT9ymU7t6H5THZ9xteP9P6/lBQ4ywUOQ3zHcl7gCHelF9
+	NoECe60HIZoxwKYAE+kQwOdPRZpNx/B4xkhTYmIqhBnQY/2tTukolI+zVN82GHHCfKo5rZzJJuZ
+	KNRqKI26cFjVHxxQ9dACywTE2OcQCzosCpFpBfLqseUDDpHesxHVyeSN7DUoY9bZRGokNp8x7my
+	v2H8LxwUIdTp3SwwqZnFP71Ru3lXgcVQf3TsjtmrVx3xJ4WyteKa1DgflwRpcRkDhDbiBGsnt9A
+	pikDUQqKWvkzElX6dEn1049wJkzcVYRsX7hFz1Z9T3VxrPwRMRc2d89QQ1l+qo5DZzWcYRLYzB0
+	HRnzQcuaH/TcIKEYX2JZsvMhhQxlbBb7U5baF3+wMQ3DgHO/FGsa+6HxdpAVkASOhBEM6GR1CUu
+	w+n800L7MFl0ah1Rm/VDLzVpE6ZdsHngupsrY3ivbWOHxz9cu2xMy6d53SSbjsr99J9TgbjEDwx
+	x5zlbqTXcwc4CW1RIii4Mj5syDu2Pqi5UoxsjaAj9RuKiB+tTYe1EhLf8RyXN3BQRJHONGDDDvk
+	P7vfclvsuIh68HsYnWcWQZxWtLA3uMddMEsJaheZ41CAOnr0oaxFv8Y5Yhfnf7lhe8DnDN15yki
+	xmiQhmAzNfOEEk32+0eZLwjfwDpHgeZ9T5dSVmJIxhHgMGUDdWQcsnOhzELIZe4FGMwK72mlbjh
+	06ZSQlA3r0nULpS2bdhy8JHa7dNkjMO0QnOSjfgsaa9LVtdXiKHyA5HFKbo/FQuVsvjRCNxaP9q
+	W1eSqzDQ6OUolrat9VSu9G6Fjq9U9hp2bxsvE9bEPKo
+X-Received: by 2002:a05:690c:6301:b0:8b4:d9ae:5fda with SMTP id 00721157ae682-8b6606398d3mr28778637b3.12.1796617512050;
+        Sun, 06 Dec 2026 20:25:12 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b658c45ff8sm40807947b3.0.2026.12.06.20.25.06
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d59e7esm40970857b3.19.2026.12.06.20.25.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:25:07 -0800 (PST)
-Date: Sun, 06 Dec 2026 20:25:04 -0800
-Message-ID: <835855888d2a418433150ff3776cc70567f4b241.1796617059.git.chris@chrisdown.name>
+        Sun, 06 Dec 2026 20:25:10 -0800 (PST)
+Date: Sun, 06 Dec 2026 20:25:07 -0800
+Message-ID: <4e07ff0540a4d2ba36549cfd619ec77ba0a44102.1796617059.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v9 03/18] printk: Prioritise user-specified configuration over
- platform defaults
+Subject: [PATCH v9 04/18] printk: Pass the effective loglevel to
+ printk_get_next_message()
 To: Petr Mladek <pmladek@suse.com>
 Cc: linux-kernel@vger.kernel.org,
     Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -113,66 +113,133 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Platform code routinely calls add_preferred_console() before we ever
-look at the kernel command line. Xen and powernv do that for hvc0, for
-example, and some MIPS machines do it for ttyS0 with a fixed baud rate.
-After that first registration we short-circuit on every duplicate
-name/index match, so a subsequent console= parameter for the same
-console never refreshes the options that the platform supplied.
+In preparation for supporting per-console loglevels, modify
+printk_get_next_message() to accept the effective console loglevel
+instead of the may_suppress flag. The caller decides which loglevel
+applies, not printk_get_next_message().
 
-Historically that just meant you couldn't tweak baud/flow control for a
-platform-provided serial console unless you picked a different device
-name, but the per-console loglevel plumbing in this series relies on
-those later console= entries being able to update the stored option
-string. Without that, console=hvc0,115200 simply never takes effect on
-machines where the platform has already added hvc0.
+devkmsg_read() uses CONSOLE_LOGLEVEL_MOTORMOUTH to never suppress
+messages. The consoles pass their effective loglevel (currently
+console_loglevel, will be per-console in later patches).
 
-Teach __add_preferred_console() to update the existing slot when the
-same console is mentioned again on the command line: we keep the
-original slot, but replace its option string so that the command line
-can override what firmware seeded. Braille options given for a console
-which was already added are still ignored, as they were before.
-
-This also changes which entry wins when the command line itself gives
-the same console more than once, as can happen when a bootloader appends
-its own console=. The first entry's options used to be kept. Now the
-last entry which has options replaces them, so console=ttyS0,9600
-console=ttyS0,115200 gives 115200 where it used to give 9600.
-
-Only the command line gets to do this. If the device tree or a platform
-default adds the same console again after the command line was parsed,
-the stored options stay as they were, so that a later default can't undo
-what the user asked for on the command line.
-
+Reviewed-by: Petr Mladek <pmladek@suse.com>
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- kernel/printk/printk.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ kernel/printk/internal.h |  2 +-
+ kernel/printk/nbcon.c    |  2 +-
+ kernel/printk/printk.c   | 23 +++++++++++++----------
+ 3 files changed, 15 insertions(+), 12 deletions(-)
 
+diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
+index 183f237212e6..96524aa2ae69 100644
+--- a/kernel/printk/internal.h
++++ b/kernel/printk/internal.h
+@@ -304,7 +304,7 @@ struct printk_message {
+ };
+ 
+ bool printk_get_next_message(struct printk_message *pmsg, u64 seq,
+-			     bool is_extended, bool may_supress);
++			     bool is_extended, int con_eff_level);
+ 
+ #ifdef CONFIG_PRINTK
+ void console_prepend_dropped(struct printk_message *pmsg, unsigned long dropped);
+diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
+index 5f8afaca8866..a27db513a620 100644
+--- a/kernel/printk/nbcon.c
++++ b/kernel/printk/nbcon.c
+@@ -1014,7 +1014,7 @@ static bool nbcon_emit_next_record(struct nbcon_write_context *wctxt, bool use_a
+ 	if (!nbcon_context_enter_unsafe(ctxt))
+ 		return false;
+ 
+-	ctxt->backlog = printk_get_next_message(&pmsg, ctxt->seq, is_extended, true);
++	ctxt->backlog = printk_get_next_message(&pmsg, ctxt->seq, is_extended, console_loglevel);
+ 	if (!ctxt->backlog)
+ 		return nbcon_context_exit_unsafe(ctxt);
+ 
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-index 05f8ffe11975..06f20858ffab 100644
+index 06f20858ffab..55cbff58cd62 100644
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -2593,6 +2593,19 @@ static int __add_preferred_console(const char *name, const short idx,
- 		    (devname && strcmp(c->devname, devname) == 0)) {
- 			if (!brl_options)
- 				preferred_console = i;
-+
-+			/*
-+			 * Only the command line is allowed to override the
-+			 * options of a console which was already added, so
-+			 * that a default added later can't undo what the
-+			 * user asked for.
-+			 */
-+			if (!user_specified)
-+				return 0;
-+
-+			if (options)
-+				c->options = options;
-+
- 			set_user_specified(c, user_specified);
- 			return 0;
- 		}
+@@ -812,7 +812,8 @@ static ssize_t devkmsg_read(struct file *file, char __user *buf,
+ 	if (ret)
+ 		return ret;
+ 
+-	if (!printk_get_next_message(&pmsg, atomic64_read(&user->seq), true, false)) {
++	if (!printk_get_next_message(&pmsg, atomic64_read(&user->seq), true,
++				     CONSOLE_LOGLEVEL_MOTORMOUTH)) {
+ 		if (file->f_flags & O_NONBLOCK) {
+ 			ret = -EAGAIN;
+ 			goto out;
+@@ -830,7 +831,7 @@ static ssize_t devkmsg_read(struct file *file, char __user *buf,
+ 		 */
+ 		ret = wait_event_interruptible(log_wait,
+ 				printk_get_next_message(&pmsg, atomic64_read(&user->seq), true,
+-							false)); /* LMM(devkmsg_read:A) */
++							CONSOLE_LOGLEVEL_MOTORMOUTH)); /* LMM(devkmsg_read:A) */
+ 		if (ret)
+ 			goto out;
+ 	}
+@@ -1284,9 +1285,9 @@ module_param(ignore_loglevel, bool, S_IRUGO | S_IWUSR);
+ MODULE_PARM_DESC(ignore_loglevel,
+ 		 "ignore loglevel setting (prints all kernel messages to the console)");
+ 
+-static bool suppress_message_printing(int level)
++static bool suppress_message_printing(int level, int con_eff_level)
+ {
+-	return (level >= console_loglevel && !ignore_loglevel);
++	return (level >= con_eff_level && !ignore_loglevel);
+ }
+ 
+ #ifdef CONFIG_BOOT_PRINTK_DELAY
+@@ -2123,7 +2124,7 @@ static inline void printk_delay(int level)
+ 	 * A forced message, such as the sysrq header, is always printed, so
+ 	 * it must be delayed.
+ 	 */
+-	if (!is_printk_force_console() && suppress_message_printing(level))
++	if (!is_printk_force_console() && suppress_message_printing(level, console_loglevel))
+ 		return;
+ 
+ 	boot_delay_msec();
+@@ -3038,14 +3039,15 @@ void console_prepend_replay(struct printk_message *pmsg)
+  * @is_extended specifies if the message should be formatted for extended
+  * console output.
+  *
+- * @may_supress specifies if records may be skipped based on loglevel.
++ * @con_eff_level is the effective console loglevel to use for suppression
++ * checks.
+  *
+  * Returns false if no record is available. Otherwise true and all fields
+  * of @pmsg are valid. (See the documentation of struct printk_message
+  * for information about the @pmsg fields.)
+  */
+ bool printk_get_next_message(struct printk_message *pmsg, u64 seq,
+-			     bool is_extended, bool may_suppress)
++			     bool is_extended, int con_eff_level)
+ {
+ 	struct printk_buffers *pbufs = pmsg->pbufs;
+ 	const size_t scratchbuf_sz = sizeof(pbufs->scratchbuf);
+@@ -3079,9 +3081,9 @@ bool printk_get_next_message(struct printk_message *pmsg, u64 seq,
+ 
+ 	/*
+ 	 * Skip records that are not forced to be printed on consoles and that
+-	 * has level above the console loglevel.
++	 * have a level at or above the caller's effective loglevel.
+ 	 */
+-	if (!force_con && may_suppress && suppress_message_printing(r.info->level))
++	if (!force_con && suppress_message_printing(r.info->level, con_eff_level))
+ 		goto out;
+ 
+ 	if (is_extended) {
+@@ -3154,7 +3156,8 @@ static bool console_emit_next_record(struct console *con, bool *handover, int co
+ 
+ 	*handover = false;
+ 
+-	if (!printk_get_next_message(&pmsg, con->seq, is_extended, true))
++	if (!printk_get_next_message(&pmsg, con->seq, is_extended,
++				     console_loglevel))
+ 		return false;
+ 
+ 	con->dropped += pmsg.dropped;
 -- 
 2.56.1
 
