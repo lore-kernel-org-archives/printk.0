@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796619150;
-	b=TnrbWbgG3ecRlVVon564c40Qw//D1zZShm/g5SbAiuI59fjm4muPIEyUjNxZtWAm8iyZ
-	 B4bzJb70Z8HV3QRh8WizcMcxHmJwbdSBiuVi77oHH6sm8rqP8pSHVQ5yPlYQahYRJ36rp
-	 pqUPILklKfOb0/IUrmlMTsJ/mBd7P+N9PtgcwDBcLytvbAyzasdyGAe66vP4wz8U8uk5o
-	 2/ScgxpmUzGJEZzi5QuEGX2yJOn6BzGZkWXM7zjqmj8hUHPqRULBo3Qq0WqQXUkOMfLIK
-	 liTZ5jqdtL8GIKNbekem4ffissCC9XmZGdEWmiNRAWyJcds9v1i9K6jjDcMxGKzzK5Q==
+	t=1796619300;
+	b=z3tDNCzbnFmxZHS8Yd6Kv0O7kruTCK1ERk1/6qTLKVfPtyQu0nZzGlazrGnDiDIzbzIh
+	 vM/0F7QIRJuJEY8zGHTrY6yygLJWRuceRyFkr7TcJsMOh7jswjm952T1ok9KGkHp9KDMz
+	 PErIL/OnHWh+z24f1HFEU0qU4DF66PZ4vdvMEwMFNMuwHYebIDoTFctId6QovD5mXHB4a
+	 wXPfaJKH/w7YdG0HD1SON7I11qtCbfOYaM+hz68ZOc2WzIiXwLpRpfp1pEu6GWRR37wT4
+	 QtYqoIh1nWnNIvhnjIO5+E0lMO5q7pISojjYRyJU5W8UrSICJtmiAgF+YYqltXnoKWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796619150;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619300;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HpCqCa/IMFhvtXrPUJInz/kc6CC021t1XnSSHp6moR4=;
-	b=m0R8AAsCNA7IiIlr3iow9n6LamJcaMSaxMBpYPDstwRAm4ZfAVNpDiImILqh3vI7gv29
-	 ov/sYGRqw9MZsLa/FhqCh7RdFvbJ7u1qylLRVPGEk0n2qoALg6PK02Q43HnDGug4kaGtO
-	 /+o9Ze2w1blowsjY9YOvoOduECURTlnGBjyyKXsi1EKQK3PwOTYoh5HS5Vrl1J9OLDNsf
-	 O/XhTll1Nh1W3OZ8LADGdVCbwk3I3+TZTLTV7Ajtv3ekCKk4chQtFL1FpUToGJeHQraZS
-	 dOhXbFPqL03KTcPzlb2/jtTGsAeqsRj0zR4beLXPoHyggzIsJv53kNqKVuBozyWtebw==
+	bh=O9yW0GLOJJqkpuTPI+oaTswlPZ+D1mYucey+POv0rcc=;
+	b=jQEKdjZIdb/ozkjb3Kc6/qnve3ZO+ln3cuuUKWd8Sl0AskvyKiAnT5dXy+UIbrR7d12c
+	 SimrrvZPOd7tT+OCx2w++sSyS3N8Eqgjpr+1QqBxUFrpI3X+7JIdAraOST5hsUXHy/e8G
+	 nAd12oXekI8PBSCggEccxh7lIY/WftklhCUOdLp5O2UfJk98aeQdZxncc+exkdd8sYEIk
+	 L/oUIZd7PrpEAysncoZEtJqJq1Ptk37RdXaSBsAZhtZdbhjHtKtensS8v0haxlwbeI+mg
+	 r5TVgvDM3gwJelz1WZ1QbIsftI2ENzptecZDgfM1Kk55WN1RGuK8zpOnTOxFEJWqMFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsW1mhvH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMjRFKB6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E64606A31D
-	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:52:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42147606A321
+	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:55:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsW1mhvH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1B371F00936;
-	Mon,  7 Dec 2026 04:52:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PMjRFKB6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17201F00A1F;
+	Mon,  7 Dec 2026 04:54:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796619150;
-	bh=HpCqCa/IMFhvtXrPUJInz/kc6CC021t1XnSSHp6moR4=;
+	s=k20260515; t=1796619300;
+	bh=O9yW0GLOJJqkpuTPI+oaTswlPZ+D1mYucey+POv0rcc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OsW1mhvHMzEnmK5YUfBOk7eApsamJ7GxPuHnnMVqPqSI+Prgb6K9YRztk3RqQ857y
-	 UAbT6wCWb1op5xxkbtW15BBYQ6OvyRsCZgee1NgqlrgL7wNzPp95jX5oxRrjQpVZ3Z
-	 PAWGIBdtquSWFbibUeyhb3+0xzgq05YN/uyB4hiyHasMMcg9MidbWRoHPJ9WEP+HBr
-	 rQcz3iBFIcZXNeZ1hJVW3/Og4ALNtdh8q0RH3i1WNh0/QsPi5lyLRVuQWtU4Cs2ILo
-	 L7FnY2xQXuI+/P3vlkSuMC6A6JpzhVbKu8bxPO35EGPLKgo1W4+pivIr26LMDDKkdY
-	 lvpu28ZG9RzLA==
-Message-ID: <sashiko-outbox-253307@kernel.org>
+	b=PMjRFKB6ojConeAd4jrPaC3wKEn48XSlivlEZ/ywgOVp/KJyrWXvCIdYJT2lgX6a/
+	 utS8Ku9mIVzFghad7yTlHTGStqfNVxAFqm4nty+itzs5cxELH1s3GK92cjgZj1rf8F
+	 fL2rgTz47wUy8wf6SDEx1tT9db2Pd5dM38qvoePWfvlcDJ2yWom1AOu4tpnTbTSr/d
+	 k+yWsTaiNmyfZfkr/ZKFDkomrLy9GVTcExIXZ/y+CfOy50xNcziERCYI95lmh1VGnO
+	 7yTtHxb8WUjntNzIx2L0XtDAC7iJQVWQujL0PIVtY6V5RVz5Smy8J8M+guyCj2/Apg
+	 2k2OTMqJlbCkg==
+Message-ID: <sashiko-outbox-253309@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 17/18] printk: Deprecate the kernel.printk sysctl
- interface
+Subject: Re: [PATCH v9 15/18] printk: Deconstruct kernel.printk into
+ discrete sysctl controls
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Petr Mladek" <pmladek@suse.com>
 Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Steven
@@ -50,12 +50,12 @@ Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <sen
  Uytterhoeven" <geert@linux-m68k.org>, "Tony Lindgren" <tony.lindgren@linux.intel.com>, kernel-team@fb.com, "Joel
  Granados" <joel.granados@kernel.org>, printk@lists.linux.dev, "Breno Leitao" <leitao@debian.org>, "Xuanqiang
  Luo" <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-In-Reply-To: <7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name>
+In-Reply-To: <553fa6fcb90fbff886bcd1351187d48fdccb8ff7.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <7ab03b2dd9ea37d81c47502b64bbd59c4b6a9eba.1796617059.git.chris@chrisdown.name>
+ <553fa6fcb90fbff886bcd1351187d48fdccb8ff7.1796617059.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:52:29 +0000
+Date: Mon, 07 Dec 2026 04:54:58 +0000
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -65,88 +65,126 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] printk: proc_dointvec_printk_deprecated() warns on sysctl
-  read accesses
-- [Low] printk: docs: Deprecated heading nested under Troubleshooting
-  section
+- [Low] printk: saved_console_loglevel sentinel collision skips override
+  restore
+- [Low] printk: console_loglevel raised before restoring
+  ignore_per_console_loglevel
+- [Low] printk: TOCTOU race on minimum_console_loglevel in
+  console_loglevel_u2k_conv()
 --
 
-commit 306be9ab9ba73b2803f284f840d71711d93f214d
+commit ef945206885c9d871f0002a56af014e29657c9e4
 Author: Chris Down <chris@chrisdown.name>
 
-printk: Deprecate the kernel.printk sysctl interface
+printk: Deconstruct kernel.printk into discrete sysctl controls
 
-This commit deprecates the kernel.printk sysctl in favour of
-kernel.console_loglevel and kernel.default_message_loglevel, adding a
-one-time warning to its proc handler and updating the documentation.
+This commit adds kernel.console_loglevel and
+kernel.default_message_loglevel sysctls and extracts
+syslog_set_console_loglevel() so that writing kernel.console_loglevel
+also clears state saved by SYSLOG_ACTION_CONSOLE_OFF.
 
-Link: https://lore.kernel.org/r/YtarBVizQ0ImCKeP@alley
+> diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+> index 9c554ad16cca3..e66199a562737 100644
+> --- a/kernel/printk/printk.c
+> +++ b/kernel/printk/printk.c
 
-> diff --git a/Documentation/admin-guide/per-console-loglevel.rst b/Documen=
-tation/admin-guide/per-console-loglevel.rst
-> index 03ed232c4661c..733d72e42b552 100644
-> --- a/Documentation/admin-guide/per-console-loglevel.rst
-> +++ b/Documentation/admin-guide/per-console-loglevel.rst
-> @@ -251,4 +251,13 @@ the task dump from ``sysrq-t``, are not filtered by =
-a per-console loglevel
->  below the global loglevel. A console with a quiet loglevel of its own st=
-ill
->  gets them, and a console with a higher loglevel uses that level for them.
-> =20
-> +Deprecated
-> +~~~~~~~~~~
+[ ... ]
+
+> +void syslog_set_console_loglevel(int level)
+> +{
+> +	mutex_lock(&syslog_lock);
+> +	console_loglevel =3D level;
+> +	/*
+> +	 * If SYSLOG_ACTION_CONSOLE_OFF forced ignore_per_console_loglevel,
+> +	 * restore the previous setting so per-console loglevels continue
+> +	 * to work after administrators re-enable logging this way.
+> +	 */
+> +	if (saved_console_loglevel !=3D LOGLEVEL_DEFAULT) {
+> +		if (saved_ignore_per_console_loglevel_forced)
+> +			ignore_per_console_loglevel =3D saved_ignore_per_console_loglevel;
 
 [Severity: Low]
-Should Deprecated use a dashed underline instead of tildes, or be moved
-under Tunables?  In this document tilde underlines denote level-3
-subsections, so Sphinx nests Deprecated under the preceding
-Troubleshooting section.
+Can setting console_loglevel before restoring ignore_per_console_loglevel
+expose a transient state where consoles with a restrictive per-console
+loglevel emit messages at the raised global level?
+
+CPU0                                 CPU1
+syslog_set_console_loglevel()
+  console_loglevel =3D level
+                                     console_effective_loglevel_source()
+                                       ignore_per_console_loglevel =3D=3D t=
+rue
+                                       return LLS_GLOBAL
+                                     console_effective_loglevel()
+                                       return console_loglevel <-- raised
+  ignore_per_console_loglevel =3D
+    saved_ignore_per_console_loglevel
+
+Both console_effective_loglevel_source() and console_effective_loglevel()
+read these variables without syslog_lock, and SYSLOG_ACTION_CONSOLE_ON in
+do_syslog() updates them in the same order.  Restoring
+ignore_per_console_loglevel before raising console_loglevel avoids
+exposing the raised global level while the override is still active.
+
+> +		saved_console_loglevel =3D LOGLEVEL_DEFAULT;
+> +		saved_ignore_per_console_loglevel_forced =3D false;
+> +	}
+
+[Severity: Low]
+Can saved_console_loglevel collide with the LOGLEVEL_DEFAULT (-1) sentinel
+and skip restoring ignore_per_console_loglevel?
+
+Global console_loglevel can be set to -1 via /proc/sys/kernel/printk or
+loglevel=3D-1 on the kernel command line.  If SYSLOG_ACTION_CONSOLE_OFF runs
+with console_loglevel =3D=3D -1, do_syslog() saves -1 into
+saved_console_loglevel while still forcing ignore_per_console_loglevel to
+true.
+
+A subsequent write to kernel.console_loglevel, SYSLOG_ACTION_CONSOLE_LEVEL,
+or SYSLOG_ACTION_CONSOLE_ON then sees saved_console_loglevel =3D=3D
+LOGLEVEL_DEFAULT and skips restoring ignore_per_console_loglevel, leaving
+all per-console loglevels ignored.  Tracking saved state with an explicit
+boolean avoids colliding with LOGLEVEL_DEFAULT.
 
 [ ... ]
 
 > diff --git a/kernel/printk/sysctl.c b/kernel/printk/sysctl.c
-> index 7eee3715d75df..fddbb8187c720 100644
+> index f15732e93c2e9..7eee3715d75df 100644
 > --- a/kernel/printk/sysctl.c
 > +++ b/kernel/printk/sysctl.c
-> @@ -73,13 +73,21 @@ static int proc_dointvec_console_loglevel(const struc=
-t ctl_table *table,
->  				  do_proc_int_conv_console_loglevel);
->  }
-> =20
-> +static int proc_dointvec_printk_deprecated(const struct ctl_table *table=
-, int dir,
-> +					   void *buffer, size_t *lenp, loff_t *ppos)
-> +{
-> +	pr_warn_once("printk: The kernel.printk sysctl is deprecated. Consider =
-using kernel.console_loglevel or kernel.default_message_loglevel instead.\n=
-");
-> +
-> +	return proc_dointvec(table, dir, buffer, lenp, ppos);
-> +}
-> +
->  static const struct ctl_table printk_sysctls[] =3D {
->  	{
->  		.procname	=3D "printk",
->  		.data		=3D &console_loglevel,
->  		.maxlen		=3D 4*sizeof(int),
->  		.mode		=3D 0644,
-> -		.proc_handler	=3D proc_dointvec,
-> +		.proc_handler	=3D proc_dointvec_printk_deprecated,
->  	},
 
-[Severity: Medium]
-Should this warning be guarded with SYSCTL_USER_TO_KERN(dir) so it only
-fires on writes?
+[ ... ]
 
-Because kernel.printk is world-readable, running sysctl -a emits a
-spurious warning on systems that never configure it and consumes the
-one-shot warning before any write occurs.  Other deprecated sysctls such
-as sysctl_panic_print_handler() only warn on writes (see commit
-90f3c123247e ("panic: only warn about deprecated panic_print on write
-access")).
+> +	if (minimum_console_loglevel > CONSOLE_LOGLEVEL_MIN &&
+> +	    level < minimum_console_loglevel)
+> +		level =3D minimum_console_loglevel;
+> +
+> +	syslog_set_console_loglevel(level);
+
+[Severity: Low]
+Can a concurrent write to kernel.printk race with these three plain reads
+of minimum_console_loglevel and bypass console_clamp_loglevel()?
+
+CPU0                                 CPU1
+console_loglevel_u2k_conv(3)
+  minimum_console_loglevel > 1 (5)
+  level < minimum_console_loglevel
+                                     proc_dointvec() (kernel.printk)
+                                       commit_conv_vec()
+                                         minimum_console_loglevel =3D 0
+  level =3D minimum_console_loglevel   <-- reloads 0
+  syslog_set_console_loglevel(0)     <-- bypasses clamp
+
+Because kernel.printk updates console_printk[] locklessly via WRITE_ONCE()
+in commit_conv_vec() without validation, reloading minimum_console_loglevel
+can pass 0 to syslog_set_console_loglevel(), silencing KERN_EMERG messages,
+and is also a data race.
+
+Snapshotting minimum_console_loglevel once into a local variable with
+READ_ONCE() avoids both the data race and the reload.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796617059.gi=
-t.chris@chrisdown.name?part=3D17
+t.chris@chrisdown.name?part=3D15
