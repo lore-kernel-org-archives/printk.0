@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618652;
-	b=V+UeXYgm7u48aFqLKcycRR5hglp81XRxanvHPHYTc8yo5FcQHbjVZMMH1qPRCJzpwk+/
-	 INx2BnurhhGlwy2DjxWDsALd3nyCJnYmI6jD5vjULIeBTbe0CDkX4Alf6qXKPBQEEF0uI
-	 2QBnUSNjlyNtRJBT7K0yiGqoV+bzSgvr+B0KlwyivuOAOsgZ8xFi99nc/Bk8A51nL8J9k
-	 nCaPGp9BmiW9NYpgO7AR0+/qaPTWRBveVckbaNPXJoEK7OkCE4bYP5o6oTxXnISCmmhsj
-	 1lN9rNshRPlfUEQ0PoV2OoztZLQPc8l6+yn9TLNgr58TWr2vt7yyvFS+WT1G4xlGzoQ==
+	t=1796618686;
+	b=h0GuPeZapIOCzmLZh30g5Rk2ToqfB2cjJAZgepyIbQJxB1v4+RT7qIDvxAU/YZaLN3b1
+	 F3FmxVPBdcJNcNeSAsgz9bXUKKuklgHPI1VXs6d9qzcDVLWOCIjKY3y1qjUrX5KFu/+jn
+	 CvtaE8RcjYMxJxBtT8SuNA35Lh0QR8G7lAjFN6j4mJ+67C67NWVPvLXyQzzNSnAb8TCrC
+	 C9p21FKI8505vOt/MY+rAIN0FVofvmlOgK+Vtqnyg36mXu9qaLPfVdmy3jdeMn8qaO1K2
+	 9+5i1Uvryzq9kb46jdKZy9Rk1I67UwT7vle2HKKbSG1Ud6uPUCVyAHWiTm3W24+AB6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618686;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Y1kXrzadWahyXiAgVZUwUZD09QYfQdbTN87uPYhNFCo=;
-	b=UX/ITdowPZeFImRXjhZ8zT8vR4BfY8Y9CHgKg95DAMtqzdQFH2Wa81IZAbDGPJa2By+L
-	 W0Rnsw351hc6hSL/QoZqsHysijZfJhFBaChE05D3cd7YnOtb5PrqfXgraod1rcTT2A+YI
-	 jnjrLYP6GxdZte5P4kOl1fvm+ucFsiorVxH/EYE3Da/KL3FvNHtReDxQbJLgASDI3UaEK
-	 9ZjUPUEmSEfYFry9uHgup5UdLjaaeP7Hs6c/TckaGri9FSGWpkMfQjdx3Y1JCLTb8FSln
-	 E/FTNFR7iOGBCAOVZIaQHU025cprx9Yui3gjq4A5MUm8Pa/uzuDW8Cr9CyNVetZ1hJQ==
+	bh=8pUNuFeu1BTZCqT5NuDjcsbQlJV3b+/Qb7ew2P2EP90=;
+	b=erDUTY1Pj3Tc8vDuyw8dBIp6NUXvqB48maDnIhRtuA19KxfnSOeGA0VTMMyWsOXIXr/Z
+	 +0DCZjgo/4Sje9fT8QECAABtKQJz82oW3hQvC1aPy9cI8Mg4T2tFVIDV9dbk79szfzMUE
+	 uprmrCJLnd59EcsNJ4R2qqf9BeYQPGI76b5Mghqhh6LfwnB2kUtA1is/Ape/V0bfnuASa
+	 rEURXc14URui80nvSrAFwDz/oJKmKL0Dg7W8IVx6dIuw7O3aT9QEPA5CE1RUidQ0RjDTM
+	 pKebhU/nhUbBTOpwterY/DTM5BpGL0NDo1hENemHEijedZSKrepPJHHWI82/eGhpwCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1gGqwb0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRG1HrSa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4722C606A31D
-	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:44:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA75B606A31D
+	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:44:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z1gGqwb0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F28291F00A10;
-	Mon,  7 Dec 2026 04:44:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRG1HrSa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3457D1F00A12;
+	Mon,  7 Dec 2026 04:44:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618652;
-	bh=Y1kXrzadWahyXiAgVZUwUZD09QYfQdbTN87uPYhNFCo=;
+	s=k20260515; t=1796618685;
+	bh=8pUNuFeu1BTZCqT5NuDjcsbQlJV3b+/Qb7ew2P2EP90=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Z1gGqwb0PdkLoImUcLdP+Te+YeqZe30FxkeIY0gF8Pamfd1v46Ak8QVc9QpbQNTJg
-	 gssfgkfJ8g0s3UNSd1I2u11b0q7azkfZLBDlKQBbuo7twZZr7yXMjTjDCmnNj9Pk+p
-	 JD+wJU768kt+jPHOHTgPBlzAHGE2e/6EGK3cUCg+4JuQMnp5ZzG36N654n0AA3aeSS
-	 mDZfQEeIkFbGjsxCBph647h1sEljpa7DNW4pelcwL0rgiy7OT2lWq/Xbmo2GRHWksS
-	 pDmno3amGBD3cfB0950H6YMXyt4QQRO+ZRY/WINdvBhSTW+SLPzmWaNFK2sYpoXvWF
-	 jWeZsOUubghtg==
-Message-ID: <sashiko-outbox-253279@kernel.org>
+	b=nRG1HrSa3cCxpkAXNARcSS1mycJezm9alLAZzXvnWw5EP8KD0QayPWEA3KkMJx14A
+	 pywlai12hXaHtt7tPzsvy1Tu1ActssQmcfdaqjVT6ME6qmhNhH51KyyzZeKgS4h+In
+	 1Fp9/bUxZ4DOuUTIsTUujBsrpAXtgMffVT7R8evAb9qQMbYyFI34kXw48nhW/cMHFZ
+	 9xkajZqfr0mVYNQN6hlPgIMqnv1ZWGt3N+zPhdhUxViksNbPhlp/mbtwb9bSXMpPOM
+	 mLATjVMTyZNxn/KrnETgx4kATxxLayt6JCLN2w7osu7ECPjEmZnrKFNqvI2Ao8BXun
+	 8cPZsC9DVyIYw==
+Message-ID: <sashiko-outbox-253281@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 11/18] printk: Toggle ignore_per_console_loglevel via
- syslog
+Subject: Re: [PATCH v9 06/18] printk: Introduce per-console loglevel support
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Petr Mladek" <pmladek@suse.com>
 Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Steven
@@ -50,12 +49,12 @@ Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <sen
  Uytterhoeven" <geert@linux-m68k.org>, "Tony Lindgren" <tony.lindgren@linux.intel.com>, kernel-team@fb.com, "Joel
  Granados" <joel.granados@kernel.org>, printk@lists.linux.dev, "Breno Leitao" <leitao@debian.org>, "Xuanqiang
  Luo" <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-In-Reply-To: <5e68fdd58a841dea5cff7faa05b052d95dd532cd.1796617059.git.chris@chrisdown.name>
+In-Reply-To: <1ca260445f025f239da5e2991d44bbf5a7aa670b.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <5e68fdd58a841dea5cff7faa05b052d95dd532cd.1796617059.git.chris@chrisdown.name>
+ <1ca260445f025f239da5e2991d44bbf5a7aa670b.1796617059.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:44:10 +0000
+Date: Mon, 07 Dec 2026 04:44:44 +0000
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -65,195 +64,76 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] printk: stale saved_ignore_per_console_loglevel in
-  do_syslog()
-- [Low] printk: misplaced pr_warn_once() check in do_syslog()
-  CONSOLE_LEVEL
-- [Low] printk: console_loglevel raised before restoring
-  ignore_per_console_loglevel
-- [Low] printk: ignore_per_console_loglevel restore gated on
-  saved_console_loglevel
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] printk: per-console loglevel ignores CONSOLE_LOGLEVEL_SILENT
+  in vkdb_printf()
 --
 
-commit 4f6e4e983b459192ad3984b7cf9a0d3a13d91822
+commit a70ec11691b92ea40d85248615569342909c82ec
 Author: Chris Down <chris@chrisdown.name>
 
-printk: Toggle ignore_per_console_loglevel via syslog
+printk: Introduce per-console loglevel support
 
-This commit updates do_syslog() so SYSLOG_ACTION_CONSOLE_OFF forces
-ignore_per_console_loglevel on, and SYSLOG_ACTION_CONSOLE_ON and
-SYSLOG_ACTION_CONSOLE_LEVEL restore it.  It also adds a one-time warning
-to SYSLOG_ACTION_CONSOLE_LEVEL when per-console loglevels are active.
+This commit introduces console_effective_loglevel_source() and
+console_effective_loglevel() to resolve each console's effective loglevel
+between ignore_loglevel, a per-console loglevel, and the global
+console_loglevel, and wires them into console_emit_next_record() and
+nbcon_emit_next_record().
 
 > diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-> index 8437b8b1dbaeb..33549b1216bcf 100644
+> index 87c1962ae8ba1..98d1a0e366060 100644
 > --- a/kernel/printk/printk.c
 > +++ b/kernel/printk/printk.c
-
+> @@ -1285,6 +1285,90 @@ module_param(ignore_loglevel, bool, S_IRUGO | S_IW=
+USR);
+>  MODULE_PARM_DESC(ignore_loglevel,
+>  		 "ignore loglevel setting (prints all kernel messages to the console)"=
+);
+> =20
 [ ... ]
-
-> @@ -1915,9 +1917,24 @@ int do_syslog(int type, char __user *buf, int len,=
- int source)
->  	/* Disable logging to console */
->  	case SYSLOG_ACTION_CONSOLE_OFF:
->  		mutex_lock(&syslog_lock);
-> -		if (saved_console_loglevel =3D=3D LOGLEVEL_DEFAULT)
-> +		if (saved_console_loglevel =3D=3D LOGLEVEL_DEFAULT) {
->  			saved_console_loglevel =3D console_loglevel;
-> +			saved_ignore_per_console_loglevel =3D ignore_per_console_loglevel;
-> +			saved_ignore_per_console_loglevel_forced =3D false;
-> +		}
->  		console_loglevel =3D minimum_console_loglevel;
-> +		if (!ignore_per_console_loglevel) {
-> +			/*
-> +			 * Remember that this path forced the override, so
-> +			 * that the saved value is only put back if it did.
-> +			 * An override which was already set is left alone by
-> +			 * SYSLOG_ACTION_CONSOLE_ON. Module parameter writes
-> +			 * don't take syslog_lock, so one made before the
-> +			 * restore can still be overwritten by it.
-> +			 */
-> +			ignore_per_console_loglevel =3D true;
-> +			saved_ignore_per_console_loglevel_forced =3D true;
-> +		}
->  		mutex_unlock(&syslog_lock);
->  		break;
+> +enum loglevel_source
+> +console_effective_loglevel_source(int con_level)
+> +{
+> +	if (ignore_loglevel)
+> +		return LLS_IGNORE_LOGLEVEL;
+> +
+> +	if (is_valid_per_console_loglevel(con_level))
+> +		return LLS_LOCAL;
+> +
+> +	return LLS_GLOBAL;
+> +}
 
 [Severity: Medium]
-Can saved_ignore_per_console_loglevel hold a stale true value when
-saved_ignore_per_console_loglevel_forced is set?
+Does returning LLS_LOCAL whenever con_level > 0 break callers that set
+console_loglevel to CONSOLE_LOGLEVEL_SILENT to suppress console output?
 
-If ignore_per_console_loglevel is true on a first
-SYSLOG_ACTION_CONSOLE_OFF, saved_ignore_per_console_loglevel stays true.
-Clearing it via sysfs before a second SYSLOG_ACTION_CONSOLE_OFF skips
-the save block and sets the forced flag with the stale true value.
+When kdb logging is enabled, vkdb_printf() writes the message via
+kdb_msg_write() and then calls printk() with console_loglevel set to
+CONSOLE_LOGLEVEL_SILENT to record it only in the ring buffer:
 
-A concurrent sysfs clear between the two reads in one
-SYSLOG_ACTION_CONSOLE_OFF hits the same state.  Later
-SYSLOG_ACTION_CONSOLE_ON or SYSLOG_ACTION_CONSOLE_LEVEL then writes back
-true, leaving per-console loglevels disabled until cleared via sysfs.
+kernel/debug/kdb/kdb_io.c:vkdb_printf() {
+	...
+	if (logging) {
+		saved_loglevel =3D console_loglevel;
+		console_loglevel =3D CONSOLE_LOGLEVEL_SILENT;
+		if (printk_get_level(kdb_buffer) || src =3D=3D KDB_MSGSRC_PRINTK)
+			printk("%s", kdb_buffer);
+		else
+			pr_info("%s", kdb_buffer);
+	}
+	...
+}
 
-Since saved_ignore_per_console_loglevel_forced is only set when forcing
-ignore_per_console_loglevel from false to true, dropping
-saved_ignore_per_console_loglevel and restoring false directly whenever
-the forced flag is set avoids this.
+With a per-console loglevel configured, console_effective_loglevel()
+ignores CONSOLE_LOGLEVEL_SILENT, so console_emit_next_record() and
+nbcon_emit_next_record() emit the message to the console a second time.
 
->  	/* Enable logging to console */
-> @@ -1925,20 +1942,42 @@ int do_syslog(int type, char __user *buf, int len=
-, int source)
->  		mutex_lock(&syslog_lock);
->  		if (saved_console_loglevel !=3D LOGLEVEL_DEFAULT) {
->  			console_loglevel =3D saved_console_loglevel;
-> +			if (saved_ignore_per_console_loglevel_forced)
-> +				ignore_per_console_loglevel =3D saved_ignore_per_console_loglevel;
->  			saved_console_loglevel =3D LOGLEVEL_DEFAULT;
-> +			saved_ignore_per_console_loglevel_forced =3D false;
->  		}
->  		mutex_unlock(&syslog_lock);
->  		break;
-
-[Severity: Low]
-Should ignore_per_console_loglevel be restored before raising
-console_loglevel?
-
-SYSLOG_ACTION_CONSOLE_OFF lowers console_loglevel before setting
-ignore_per_console_loglevel, but both SYSLOG_ACTION_CONSOLE_ON and
-SYSLOG_ACTION_CONSOLE_LEVEL raise console_loglevel first:
-
-CPU0                                CPU1
-do_syslog(SYSLOG_ACTION_CONSOLE_ON)
-  console_loglevel =3D saved_console_loglevel
-                                    nbcon_emit_next_record()
-                                      console_effective_loglevel()
-                                        sees ignore_per_console_loglevel
-                                        uses raised console_loglevel
-                                          <-- bypasses local loglevel
-  ignore_per_console_loglevel =3D ...
-
-Because lockless console emission paths do not hold syslog_lock, a
-console with a quieter per-console loglevel can transiently emit
-messages at the higher global loglevel.  Restoring
-ignore_per_console_loglevel first avoids this window.
-
->  	/* Set level of messages printed to console */
-> -	case SYSLOG_ACTION_CONSOLE_LEVEL:
-> -		if (len < 1 || len > 8)
-> +	case SYSLOG_ACTION_CONSOLE_LEVEL: {
-> +		int new_level =3D len;
-> +
-> +		if (!ignore_per_console_loglevel)
-> +			pr_warn_once(
-> +				"SYSLOG_ACTION_CONSOLE_LEVEL is ignored by consoles with an explicit=
-ly set per-console loglevel, see Documentation/admin-guide/per-console-logl=
-evel.rst\n");
-> +		if (new_level < 1 || new_level > 8)
->  			return -EINVAL;
-
-[Severity: Low]
-Can this pr_warn_once() fire on rejected calls and miss valid ones after
-SYSLOG_ACTION_CONSOLE_OFF?
-
-Because the warning runs before validating new_level, an out-of-range
-call that fails with -EINVAL still emits it and permanently consumes the
-one-shot latch, suppressing the warning on later valid calls.
-
-It also checks ignore_per_console_loglevel before restoring a
-SYSLOG_ACTION_CONSOLE_OFF override under syslog_lock, so a valid call
-after SYSLOG_ACTION_CONSOLE_OFF skips the warning even though
-per-console loglevels are immediately re-enabled.
-
-Reading ignore_per_console_loglevel outside syslog_lock also races with
-concurrent SYSLOG_ACTION_CONSOLE_OFF and SYSLOG_ACTION_CONSOLE_ON calls.
-
-Validating new_level first, checking !ignore_per_console_loglevel under
-syslog_lock after the restore, and calling pr_warn_once() after
-releasing the lock would handle all three cases.
-
-> -		if (len < minimum_console_loglevel)
-> -			len =3D minimum_console_loglevel;
-> -		console_loglevel =3D len;
-> -		/* Implicitly re-enable logging to console */
-> -		saved_console_loglevel =3D LOGLEVEL_DEFAULT;
-> +		if (new_level < minimum_console_loglevel)
-> +			new_level =3D minimum_console_loglevel;
-> +
-> +		mutex_lock(&syslog_lock);
-> +		console_loglevel =3D new_level;
-> +		/*
-> +		 * If SYSLOG_ACTION_CONSOLE_OFF forced ignore_per_console_loglevel,
-> +		 * restore the previous setting so per-console loglevels continue
-> +		 * to work after administrators re-enable logging via syslog().
-> +		 */
-> +		if (saved_console_loglevel !=3D LOGLEVEL_DEFAULT) {
-> +			if (saved_ignore_per_console_loglevel_forced)
-> +				ignore_per_console_loglevel =3D saved_ignore_per_console_loglevel;
-> +			/* Implicitly re-enable logging to console */
-> +			saved_console_loglevel =3D LOGLEVEL_DEFAULT;
-> +			saved_ignore_per_console_loglevel_forced =3D false;
-> +		}
-> +		mutex_unlock(&syslog_lock);
->  		break;
-> +	}
-
-[Severity: Low]
-Can ignore_per_console_loglevel get stuck enabled when console_loglevel
-is -1 (LOGLEVEL_DEFAULT) before SYSLOG_ACTION_CONSOLE_OFF?
-
-/proc/sys/kernel/printk uses proc_dointvec without range checks, so
-console_loglevel can be set to -1.  SYSLOG_ACTION_CONSOLE_OFF then saves
-saved_console_loglevel =3D LOGLEVEL_DEFAULT while still forcing
-ignore_per_console_loglevel and saved_ignore_per_console_loglevel_forced.
-
-Because both SYSLOG_ACTION_CONSOLE_ON and SYSLOG_ACTION_CONSOLE_LEVEL
-gate the restore on saved_console_loglevel !=3D LOGLEVEL_DEFAULT, both
-skip clearing ignore_per_console_loglevel and leave per-console
-loglevels disabled until manually reset.
-
-Handling saved_ignore_per_console_loglevel_forced independently of
-saved_console_loglevel !=3D LOGLEVEL_DEFAULT avoids this.
+On legacy consoles, this also invokes con->write() synchronously from
+inside kdb without oops_in_progress incremented while other CPUs are
+stopped in kgdb_cpu_enter(), which can deadlock if a stopped CPU holds
+the console driver lock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796617059.gi=
-t.chris@chrisdown.name?part=3D11
+t.chris@chrisdown.name?part=3D6
