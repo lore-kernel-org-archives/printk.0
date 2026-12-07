@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618686;
-	b=h0GuPeZapIOCzmLZh30g5Rk2ToqfB2cjJAZgepyIbQJxB1v4+RT7qIDvxAU/YZaLN3b1
-	 F3FmxVPBdcJNcNeSAsgz9bXUKKuklgHPI1VXs6d9qzcDVLWOCIjKY3y1qjUrX5KFu/+jn
-	 CvtaE8RcjYMxJxBtT8SuNA35Lh0QR8G7lAjFN6j4mJ+67C67NWVPvLXyQzzNSnAb8TCrC
-	 C9p21FKI8505vOt/MY+rAIN0FVofvmlOgK+Vtqnyg36mXu9qaLPfVdmy3jdeMn8qaO1K2
-	 9+5i1Uvryzq9kb46jdKZy9Rk1I67UwT7vle2HKKbSG1Ud6uPUCVyAHWiTm3W24+AB6w==
+	t=1796618758;
+	b=zpvaLkPrjQR1tCIiDYrJ9b8LZAczuwF2mWdNObgL7/9yK0rz8YcDozCKRkZzIxyn6U4G
+	 lXcX14FCWWADA7nhDA2uE1tVQ5/JtlADqyTdxTi7t2pFOaTBcAJ/3zszkmPLtxju2KWCl
+	 WL1C6unmqw9fdPWJafAxBvDjRkm7sActl5/CPycq0l8Ahi7Gjlh7U4y5OAS05MuoHaq3J
+	 dI7zqaUmHFlbTfOrNw5V+qVQjX4kVvEqNd3evQ7yJIq6kWPSA37hlqXj4VGnSZZYzmZBG
+	 wy9koO3J5NV2bJ7D5Eh7+AhltkCO8kmuZED/MVonP8fmB4p9c/8osqpej+FeGNS+ooQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618686;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618758;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=8pUNuFeu1BTZCqT5NuDjcsbQlJV3b+/Qb7ew2P2EP90=;
-	b=erDUTY1Pj3Tc8vDuyw8dBIp6NUXvqB48maDnIhRtuA19KxfnSOeGA0VTMMyWsOXIXr/Z
-	 +0DCZjgo/4Sje9fT8QECAABtKQJz82oW3hQvC1aPy9cI8Mg4T2tFVIDV9dbk79szfzMUE
-	 uprmrCJLnd59EcsNJ4R2qqf9BeYQPGI76b5Mghqhh6LfwnB2kUtA1is/Ape/V0bfnuASa
-	 rEURXc14URui80nvSrAFwDz/oJKmKL0Dg7W8IVx6dIuw7O3aT9QEPA5CE1RUidQ0RjDTM
-	 pKebhU/nhUbBTOpwterY/DTM5BpGL0NDo1hENemHEijedZSKrepPJHHWI82/eGhpwCA==
+	bh=QesfPJfbMIr8WbjGr0kyjAVRUpEPvsnA71m6qCOLjcI=;
+	b=l2ZJ0iXlsw/oruxV12Onp3Hs/DT+vRKJV7Zax11R5516ewKwH1MUTW+GcHOPj7WN8vBJ
+	 mkcK+LRs4Cx1eYQ5qRiCSJZ/Bsr+15lS7JNuojAelTnOE9RStvh0l2x/gsrvapefWE/j8
+	 79Yocv4yiQWyj71bfJlWx/hG7yM/UU5KK70G3vLpevWvD0XHpubjFNxZfO708Cv8OtQR3
+	 yVONeF7NKbWlPMK+aaOJIjkkEdknhf6lc2aqNb/TOJAOBtwqEg7u+pV2uPZEkbOfIxjAw
+	 HZb7DNLGORC3vXt88XSNpDmdmhLbVJAcXObq2xcMheEySlx0r87nP33r5ny70myl7zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRG1HrSa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jULgraZo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA75B606A31D
-	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:44:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F4C606A31F
+	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nRG1HrSa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3457D1F00A12;
-	Mon,  7 Dec 2026 04:44:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jULgraZo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1A51F0093B;
+	Mon,  7 Dec 2026 04:45:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618685;
-	bh=8pUNuFeu1BTZCqT5NuDjcsbQlJV3b+/Qb7ew2P2EP90=;
+	s=k20260515; t=1796618758;
+	bh=QesfPJfbMIr8WbjGr0kyjAVRUpEPvsnA71m6qCOLjcI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nRG1HrSa3cCxpkAXNARcSS1mycJezm9alLAZzXvnWw5EP8KD0QayPWEA3KkMJx14A
-	 pywlai12hXaHtt7tPzsvy1Tu1ActssQmcfdaqjVT6ME6qmhNhH51KyyzZeKgS4h+In
-	 1Fp9/bUxZ4DOuUTIsTUujBsrpAXtgMffVT7R8evAb9qQMbYyFI34kXw48nhW/cMHFZ
-	 9xkajZqfr0mVYNQN6hlPgIMqnv1ZWGt3N+zPhdhUxViksNbPhlp/mbtwb9bSXMpPOM
-	 mLATjVMTyZNxn/KrnETgx4kATxxLayt6JCLN2w7osu7ECPjEmZnrKFNqvI2Ao8BXun
-	 8cPZsC9DVyIYw==
-Message-ID: <sashiko-outbox-253281@kernel.org>
+	b=jULgraZoFvY374ERHcHxma0K1JVG3V+qJ7ZrrKJYcb+7nyyKl1heDk8n4RkKRmdGD
+	 csB5yAEIH+ErBTgcb1NBSak1YHM7ArrV0Zpvlprrfb3yboL5/7gJ6Q8uoEoX3V+QVl
+	 kjxk2UXOvR7E2tqAl8pQ0l+db5ZytrF8n82QkUyGVgIFOv/dIwOMy+9+9YjdQwxA6E
+	 MJ3tMaKfT9y1p3nI4HJ3oTxGeK9Ls3ESlYpCg7rC4cZgiILbo5y35NOxdq6EU/d9Yn
+	 z3ayrtURdplUWdgqYPPZv2VPpAlus6jUyjcoghKrAGOqf5k7gog9t1a/SW7V/KeGlT
+	 /2VEHXZcVwP3g==
+Message-ID: <sashiko-outbox-253285@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 06/18] printk: Introduce per-console loglevel support
+Subject: Re: [PATCH v9 03/18] printk: Prioritise user-specified
+ configuration over platform defaults
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Petr Mladek" <pmladek@suse.com>
 Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Steven
@@ -49,12 +50,12 @@ Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <sen
  Uytterhoeven" <geert@linux-m68k.org>, "Tony Lindgren" <tony.lindgren@linux.intel.com>, kernel-team@fb.com, "Joel
  Granados" <joel.granados@kernel.org>, printk@lists.linux.dev, "Breno Leitao" <leitao@debian.org>, "Xuanqiang
  Luo" <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-In-Reply-To: <1ca260445f025f239da5e2991d44bbf5a7aa670b.1796617059.git.chris@chrisdown.name>
+In-Reply-To: <835855888d2a418433150ff3776cc70567f4b241.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <1ca260445f025f239da5e2991d44bbf5a7aa670b.1796617059.git.chris@chrisdown.name>
+ <835855888d2a418433150ff3776cc70567f4b241.1796617059.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:44:44 +0000
+Date: Mon, 07 Dec 2026 04:45:57 +0000
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -66,74 +67,62 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] printk: per-console loglevel ignores CONSOLE_LOGLEVEL_SILENT
-  in vkdb_printf()
+- [Medium] printk: __add_preferred_console() overwrites options across
+  braille entries
 --
 
-commit a70ec11691b92ea40d85248615569342909c82ec
+commit 2e62f60e21e350a4e5957f6054b2fee103aa33ca
 Author: Chris Down <chris@chrisdown.name>
 
-printk: Introduce per-console loglevel support
+printk: Prioritise user-specified configuration over platform defaults
 
-This commit introduces console_effective_loglevel_source() and
-console_effective_loglevel() to resolve each console's effective loglevel
-between ignore_loglevel, a per-console loglevel, and the global
-console_loglevel, and wires them into console_emit_next_record() and
-nbcon_emit_next_record().
+This commit updates __add_preferred_console() so that a later
+user-specified console=3D entry on the kernel command line replaces the
+stored options of an already-registered console slot.
 
 > diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-> index 87c1962ae8ba1..98d1a0e366060 100644
+> index 05f8ffe119754..06f20858ffab4 100644
 > --- a/kernel/printk/printk.c
 > +++ b/kernel/printk/printk.c
-> @@ -1285,6 +1285,90 @@ module_param(ignore_loglevel, bool, S_IRUGO | S_IW=
-USR);
->  MODULE_PARM_DESC(ignore_loglevel,
->  		 "ignore loglevel setting (prints all kernel messages to the console)"=
-);
-> =20
-[ ... ]
-> +enum loglevel_source
-> +console_effective_loglevel_source(int con_level)
-> +{
-> +	if (ignore_loglevel)
-> +		return LLS_IGNORE_LOGLEVEL;
+> @@ -2593,6 +2593,19 @@ static int __add_preferred_console(const char *nam=
+e, const short idx,
+>  		    (devname && strcmp(c->devname, devname) =3D=3D 0)) {
+>  			if (!brl_options)
+>  				preferred_console =3D i;
 > +
-> +	if (is_valid_per_console_loglevel(con_level))
-> +		return LLS_LOCAL;
+> +			/*
+> +			 * Only the command line is allowed to override the
+> +			 * options of a console which was already added, so
+> +			 * that a default added later can't undo what the
+> +			 * user asked for.
+> +			 */
+> +			if (!user_specified)
+> +				return 0;
 > +
-> +	return LLS_GLOBAL;
-> +}
+> +			if (options)
+> +				c->options =3D options;
+> +
+>  			set_user_specified(c, user_specified);
+>  			return 0;
+>  		}
 
 [Severity: Medium]
-Does returning LLS_LOCAL whenever con_level > 0 break callers that set
-console_loglevel to CONSOLE_LOGLEVEL_SILENT to suppress console output?
+Can this overwrite c->options when a braille console entry matches an
+already-added console?
 
-When kdb logging is enabled, vkdb_printf() writes the message via
-kdb_msg_write() and then calls printk() with console_loglevel set to
-CONSOLE_LOGLEVEL_SILENT to record it only in the ring buffer:
+With CONFIG_A11Y_BRAILLE_CONSOLE enabled, _braille_console_setup() sets
+brl_options for console=3Dbrl,ttyS0,57600o8 while leaving "57600o8" in
+options.  console_setup() then passes both with user_specified =3D true to
+__add_preferred_console().
 
-kernel/debug/kdb/kdb_io.c:vkdb_printf() {
-	...
-	if (logging) {
-		saved_loglevel =3D console_loglevel;
-		console_loglevel =3D CONSOLE_LOGLEVEL_SILENT;
-		if (printk_get_level(kdb_buffer) || src =3D=3D KDB_MSGSRC_PRINTK)
-			printk("%s", kdb_buffer);
-		else
-			pr_info("%s", kdb_buffer);
-	}
-	...
-}
+If ttyS0 is already registered (by platform code or an earlier
+console=3DttyS0,115200), c->brl_options remains NULL, yet c->options is
+still replaced with the braille entry's serial settings.  That breaks the
+baud and framing of the regular serial console.
 
-With a per-console loglevel configured, console_effective_loglevel()
-ignores CONSOLE_LOGLEVEL_SILENT, so console_emit_next_record() and
-nbcon_emit_next_record() emit the message to the console a second time.
-
-On legacy consoles, this also invokes con->write() synchronously from
-inside kdb without oops_in_progress incremented while other CPUs are
-stopped in kgdb_cpu_enter(), which can deadlock if a stopped CPU holds
-the console driver lock.
+Should the c->options update be skipped when brl_options or c->brl_options
+is set?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796617059.gi=
-t.chris@chrisdown.name?part=3D6
+t.chris@chrisdown.name?part=3D3
