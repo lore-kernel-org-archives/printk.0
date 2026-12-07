@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618758;
-	b=zpvaLkPrjQR1tCIiDYrJ9b8LZAczuwF2mWdNObgL7/9yK0rz8YcDozCKRkZzIxyn6U4G
-	 lXcX14FCWWADA7nhDA2uE1tVQ5/JtlADqyTdxTi7t2pFOaTBcAJ/3zszkmPLtxju2KWCl
-	 WL1C6unmqw9fdPWJafAxBvDjRkm7sActl5/CPycq0l8Ahi7Gjlh7U4y5OAS05MuoHaq3J
-	 dI7zqaUmHFlbTfOrNw5V+qVQjX4kVvEqNd3evQ7yJIq6kWPSA37hlqXj4VGnSZZYzmZBG
-	 wy9koO3J5NV2bJ7D5Eh7+AhltkCO8kmuZED/MVonP8fmB4p9c/8osqpej+FeGNS+ooQ==
+	t=1796618860;
+	b=UuWN/wQ0FiCnjucGNQfJ9l+nqnEvAUWeJVl04sZOBcPbyIjW4LS14jq9SMZhDi9UBe0g
+	 FfrzC9aISqx9B5uqnkOqqPOIHUJvs5qyYzjRRVJmPJJkWkDCcM6voW8uTXhxb6MKAlwnh
+	 aDTLx34EzFzS+kgzDX/MR/HtAsj2F0xu9cWKgywUlYhEIHQ1wPCt8AxnwF18OQnpGaW8q
+	 nLh0jiykFyJW2xl3jDa/RHSk6DIVjwGg94Kj/9HFV5hXNgodk4wZg07xPPHVLKMZlgjuk
+	 F0VOwhPx+VgrY4B2BlQDgXVC2ZSKPdaLZkak7OoegBR1ceu14ucqaDjx4qJXduBvnhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618758;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618860;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=QesfPJfbMIr8WbjGr0kyjAVRUpEPvsnA71m6qCOLjcI=;
-	b=l2ZJ0iXlsw/oruxV12Onp3Hs/DT+vRKJV7Zax11R5516ewKwH1MUTW+GcHOPj7WN8vBJ
-	 mkcK+LRs4Cx1eYQ5qRiCSJZ/Bsr+15lS7JNuojAelTnOE9RStvh0l2x/gsrvapefWE/j8
-	 79Yocv4yiQWyj71bfJlWx/hG7yM/UU5KK70G3vLpevWvD0XHpubjFNxZfO708Cv8OtQR3
-	 yVONeF7NKbWlPMK+aaOJIjkkEdknhf6lc2aqNb/TOJAOBtwqEg7u+pV2uPZEkbOfIxjAw
-	 HZb7DNLGORC3vXt88XSNpDmdmhLbVJAcXObq2xcMheEySlx0r87nP33r5ny70myl7zQ==
+	bh=pvhN+KLwZf7tr8wjlccrjRGgNfT8UheyckCUL70oiPo=;
+	b=Hj8MJy2cJ598RYYw1g7RRP2kf4JUDzvIT048p4y43bnJ4QR8jPFvUjJ9+Lkf6DKXeENq
+	 aWeu6l5ktQM+sFnPUGALyLTD2N4ayzIsApt0xD5+TRN+Vx9pDZu9kf7El0gBbES8vBNR7
+	 yyaTu0iRPi07SoHiw7IRM7Xa68MO/sJIaIb0aOnw2MrYvyi9eSgnJxaqKKvqRMHXvZcki
+	 GtGk1uC8bPxT1Q3j7ME8hTCitVT+FfS4AtbL3GlwWIc74IBRRta8P4Np89OhjUHN7Mf/p
+	 1/PSfLG0VNx0bDOUgwntqJjtJkGMZ+VXnbK9anWDeFm1/Kx+bOeY2KT5K7p4S8U7xkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jULgraZo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDBFYIgx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6F4C606A31F
-	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36B0606A31D
+	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:47:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jULgraZo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED1A51F0093B;
-	Mon,  7 Dec 2026 04:45:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDBFYIgx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34971F00936;
+	Mon,  7 Dec 2026 04:47:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618758;
-	bh=QesfPJfbMIr8WbjGr0kyjAVRUpEPvsnA71m6qCOLjcI=;
+	s=k20260515; t=1796618860;
+	bh=pvhN+KLwZf7tr8wjlccrjRGgNfT8UheyckCUL70oiPo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jULgraZoFvY374ERHcHxma0K1JVG3V+qJ7ZrrKJYcb+7nyyKl1heDk8n4RkKRmdGD
-	 csB5yAEIH+ErBTgcb1NBSak1YHM7ArrV0Zpvlprrfb3yboL5/7gJ6Q8uoEoX3V+QVl
-	 kjxk2UXOvR7E2tqAl8pQ0l+db5ZytrF8n82QkUyGVgIFOv/dIwOMy+9+9YjdQwxA6E
-	 MJ3tMaKfT9y1p3nI4HJ3oTxGeK9Ls3ESlYpCg7rC4cZgiILbo5y35NOxdq6EU/d9Yn
-	 z3ayrtURdplUWdgqYPPZv2VPpAlus6jUyjcoghKrAGOqf5k7gog9t1a/SW7V/KeGlT
-	 /2VEHXZcVwP3g==
-Message-ID: <sashiko-outbox-253285@kernel.org>
+	b=NDBFYIgxmNm/7DNT9hycSQlxobCHGsbNLqv+AgyRkzcOZ0l8tqY5ve0cWq9dwW5uo
+	 9MP3msRFvPJhL/5yJQFCroUZJw+mMe79Oo2rTxvkuG6JHNxCCaCt8VNFcDNoX+yp/g
+	 M3OccUqweyY3edzG+fncoiwXs3SLBAfkhjtily9ifRp/1A7E88RvjuG7YXmqQfkpRH
+	 aWR+qg1E5+j/Uh1tl9ShaQ4jm9i3wYutzOqgIYKJAlbxsMHS3XvcboI3cNB0mDN9oc
+	 sMln6BQeoxQG2JsZ+4bR7a+ydlEsEmTvlQHkUeajoctApQ+E0Y+oCYVNnaGO8ZtWSE
+	 r1djlYWKV7W6A==
+Message-ID: <sashiko-outbox-253289@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 03/18] printk: Prioritise user-specified
- configuration over platform defaults
+Subject: Re: [PATCH v9 10/18] printk: Don't filter sysrq output below the
+ global loglevel
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Petr Mladek" <pmladek@suse.com>
 Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Steven
@@ -50,12 +50,12 @@ Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <sen
  Uytterhoeven" <geert@linux-m68k.org>, "Tony Lindgren" <tony.lindgren@linux.intel.com>, kernel-team@fb.com, "Joel
  Granados" <joel.granados@kernel.org>, printk@lists.linux.dev, "Breno Leitao" <leitao@debian.org>, "Xuanqiang
  Luo" <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-In-Reply-To: <835855888d2a418433150ff3776cc70567f4b241.1796617059.git.chris@chrisdown.name>
+In-Reply-To: <2a96c255bb6d8f7faf326e03f4c258dc829bde45.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <835855888d2a418433150ff3776cc70567f4b241.1796617059.git.chris@chrisdown.name>
+ <2a96c255bb6d8f7faf326e03f4c258dc829bde45.1796617059.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:45:57 +0000
+Date: Mon, 07 Dec 2026 04:47:39 +0000
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -65,64 +65,100 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] printk: __add_preferred_console() overwrites options across
-  braille entries
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] tty: sysrq: deferred workqueue handlers miss
+  LOG_IGNORE_PER_CON tagging
+- [Low] printk: printk_delay() ignores is_printk_ignore_con_level()
+  override
 --
 
-commit 2e62f60e21e350a4e5957f6054b2fee103aa33ca
+commit 33bfa64ec23fcfdac6574e40473a78c06e33f88e
 Author: Chris Down <chris@chrisdown.name>
 
-printk: Prioritise user-specified configuration over platform defaults
+printk: Don't filter sysrq output below the global loglevel
 
-This commit updates __add_preferred_console() so that a later
-user-specified console=3D entry on the kernel command line replaces the
-stored options of an already-registered console slot.
+This commit adds a LOG_IGNORE_PER_CON record flag and tags records stored
+during __handle_sysrq() so consoles use at least console_loglevel as their
+effective loglevel when printing them.
 
-> diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-> index 05f8ffe119754..06f20858ffab4 100644
-> --- a/kernel/printk/printk.c
-> +++ b/kernel/printk/printk.c
-> @@ -2593,6 +2593,19 @@ static int __add_preferred_console(const char *nam=
-e, const short idx,
->  		    (devname && strcmp(c->devname, devname) =3D=3D 0)) {
->  			if (!brl_options)
->  				preferred_console =3D i;
-> +
-> +			/*
-> +			 * Only the command line is allowed to override the
-> +			 * options of a console which was already added, so
-> +			 * that a default added later can't undo what the
-> +			 * user asked for.
-> +			 */
-> +			if (!user_specified)
-> +				return 0;
-> +
-> +			if (options)
-> +				c->options =3D options;
-> +
->  			set_user_specified(c, user_specified);
->  			return 0;
->  		}
+> diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
+> index c2e4b31b699aa..2632617bc3af0 100644
+> --- a/drivers/tty/sysrq.c
+> +++ b/drivers/tty/sysrq.c
+
+[ ... ]
+
+> @@ -596,7 +597,11 @@ void __handle_sysrq(u8 key, bool check_mask)
+>  	 * provide the user with positive feedback.  We do not simply emit this
+>  	 * at KERN_EMERG as that would change message routing in the consumers
+>  	 * of /proc/kmsg.
+> +	 *
+> +	 * The records stored while the handler runs are also tagged, so that a
+> +	 * per-console loglevel can't filter them below console_loglevel.
+>  	 */
+> +	printk_ignore_con_level_enter();
+>  	printk_force_console_enter();
+> =20
+>  	op_p =3D __sysrq_get_key_op(key);
+> @@ -634,6 +639,7 @@ void __handle_sysrq(u8 key, bool check_mask)
+>  	rcu_read_unlock();
+>  	rcu_sysrq_end();
+> =20
+> +	printk_ignore_con_level_exit();
+>  	suppress_printk =3D orig_suppress_printk;
+>  }
 
 [Severity: Medium]
-Can this overwrite c->options when a braille console entry matches an
-already-added console?
+Do deferred sysrq workqueue handlers miss LOG_IGNORE_PER_CON tagging?
 
-With CONFIG_A11Y_BRAILLE_CONSOLE enabled, _braille_console_setup() sets
-brl_options for console=3Dbrl,ttyS0,57600o8 while leaving "57600o8" in
-options.  console_setup() then passes both with user_specified =3D true to
-__add_preferred_console().
+__handle_sysrq() calls printk_ignore_con_level_exit() as soon as
+op_p->handler() returns.  When sysrq_handle_showallcpus() falls back to
+schedule_work(&sysrq_showallcpus), sysrq_showregs_othercpus() ->
+showacpu() runs after ignore_con_level has returned to 0.
 
-If ttyS0 is already registered (by platform code or an earlier
-console=3DttyS0,115200), c->brl_options remains NULL, yet c->options is
-still replaced with the braille entry's serial settings.  That breaks the
-baud and framing of the regular serial console.
+As a result, the local CPU backtrace is tagged while remote CPU
+backtraces are stored without LOG_IGNORE_PER_CON and dropped on consoles
+with a per-console loglevel quieter than console_loglevel.
 
-Should the c->options update be skipped when brl_options or c->brl_options
-is set?
+[ ... ]
+
+> diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
+> index 0fd263eeb860b..8437b8b1dbaeb 100644
+> --- a/kernel/printk/printk.c
+> +++ b/kernel/printk/printk.c
+
+[ ... ]
+
+> @@ -3217,6 +3223,13 @@ bool printk_get_next_message(struct printk_message=
+ *pmsg, u64 seq,
+>  	force_con =3D r.info->flags & LOG_FORCE_CON;
+>  	pmsg_load_execution_ctx(pmsg, r.info);
+> =20
+> +	/*
+> +	 * Records stored while a sysrq handler runs are not filtered out by a
+> +	 * per-console loglevel below console_loglevel.
+> +	 */
+> +	if (r.info->flags & LOG_IGNORE_PER_CON)
+> +		con_eff_level =3D max(con_eff_level, console_loglevel);
+> +
+>  	/*
+>  	 * Skip records that are not forced to be printed on consoles and that
+>  	 * have a level at or above the caller's effective loglevel.
+
+[Severity: Low]
+Should printk_delay() and suppress_message_printing_everywhere() also
+account for is_printk_ignore_con_level()?
+
+printk_delay() returns early when !is_printk_force_console() and
+suppress_message_printing_everywhere(level) is true, without applying
+the console_loglevel floor used here.
+
+When every console has a quieter per-console loglevel and a caller
+passes an explicit level (such as __dev_printk() -> dev_printk_emit())
+during a sysrq handler, configured printk delays are skipped even though
+the record is printed.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796617059.gi=
-t.chris@chrisdown.name?part=3D3
+t.chris@chrisdown.name?part=3D10
