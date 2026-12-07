@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618931;
-	b=T5DrZWN7jvYHrUc3souNQ2Bpb9YSP6zPhNxIUk2h1FFqLGFzZl0eqD4/B9cwe8l10KkB
-	 FJUpNnJBq+vrNHNN5c7VBfFR0WOyeXSDLw+P22BIBMt9ZCv3LDvjeoYLYYX1yuwQWj/No
-	 f8gVkJRUYl710LkMtfmWJRyMgLQR5QfdxhfCbMJC4l+c+EQj05Ljj71ZnTKV6OYoHf59j
-	 lw8HgMi2S558yCI0hAy7am9h8XuTepaxRKD/8UI1mQQasrDXTB0aYESBhNvA/6czuwAWp
-	 R52iWJpZapNurWXKm/OOpTh12PGRTu9AA1Limns4kG/ooBqihel0WKqY5Bh2TSbu5Uw==
+	t=1796619018;
+	b=wfOz8IV+Jj2XWKkZGupCsy1fUmr7JPTWikydzTjL/rXFzU4raDuJrcR1iSgiJOBcIcUf
+	 MbjFf3TfOJy/dEePuXLlEwNwm3+/qiQ5lUv5k86Lng2p6apLzrkbS/+y2dmhjFJj+pltw
+	 MBnXEjSO1fCNdfI4DAMXImxy+KSn4rxPZyfrjC+UuEuKA9yFCtSKUPniSC/yZWdW7DesZ
+	 LylMLFISl53WP6INIyMi6Him27jw3XnvRfLlhWh1qL4vS9c0HDRLS5gDy5UyQkadZU9Pm
+	 6VEP/WIPvgBePtaZ3Dv1Ki2wZc6tfU7TA0iABsYURBwVTgoVY9k4UNQG64TZutm3HYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618931;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796619018;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zPSb8LcI0v8db6gESiKoITNzYMNq25J0z2yFAdpKPfc=;
-	b=jURzBKYzziMMfzoo+QqV/G6BsJHsVNgiI7xpQvI1E5q/jV29VOw0bxuGq7AKrGcFrh4u
-	 5GSlM4GyF2APe3xORbiV9xPiCE1Q1UmYiBrolgxccYUU/RT9voWDGd52cvdZAGLc+MV2Z
-	 thPINVbXe2EKVcTjNwbsCDgTFW5V3+OkB6h3H9whMR7ftsN8yvFjoxdZPqSRU/OiaPdXs
-	 73B0/uNpYLkVpTz4UFn5IAXWea3EpywSTSMTDeDpPT6vKJSeowG2vMeyd0Q9ixDRy2E44
-	 Avc5MtMOgiymjG7itJv29NbCl29cUlrLcanGJR4uiuz+Q0RrXkDrXf8KCM82/I3qS+g==
+	bh=MkYLytL7GV/366gBsWHgBnZaLV8jgnU3JOsI8q+vVjM=;
+	b=CsUVGmQAiLoBLrt+X2LrOkz7pAxoFb9iYVTksiqG89hRegnRKi527dO2MjFNUmMjixgU
+	 kQzATGjLPKiqv1B1I+a60qz9viMZgkZfCnELIB7NIV66Ib6BCutWsPT3g+yU0k0/s9zXw
+	 o6gJlQ08V7QgVEa/wltX5hbquNchUfD3C3ID3U6vPyb2PfO833JhBTZFbeZirsCYdSET9
+	 KqF8hJAjpVbIUNjTWX+p95gOp/GLqrXOxddx/femNPYE2ncd0k5u/37GmYK2KqnWaMLiq
+	 uPcmtw+xmQvcfbcVNl/R3CCkY9IxAicM6W9NoLJdfEb+P6C4Uqt2NnlekDofEJ5m0vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8g7oi1z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOMf+SAt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95A09606A31D
-	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 246CD606A31D
+	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8g7oi1z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF9341F00936;
-	Mon,  7 Dec 2026 04:48:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOMf+SAt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C11C1F00936;
+	Mon,  7 Dec 2026 04:50:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618931;
-	bh=zPSb8LcI0v8db6gESiKoITNzYMNq25J0z2yFAdpKPfc=;
+	s=k20260515; t=1796619018;
+	bh=MkYLytL7GV/366gBsWHgBnZaLV8jgnU3JOsI8q+vVjM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=F8g7oi1zaD/d0tHsg/TUpP8ehOf+Xy8vkjhNeWNMMg83F4nHeFVsSPXX+1WeB8nop
-	 Ig9XDSRl449DTFRqtvibMsnGdVJNZftUyWUms7c3qM4dbBNpozGRvG2kk67p/kEuZI
-	 /Q2MsaLZIYwD9JHWYZH1hFE76XOXbpxvaO+9jobStSPYbY0MckUtecEezJDLLoM9W/
-	 rLMAuoFACQR9MFoskle5Ra/xf8N75O64U00sXOao6dDfAAw1UsMhUndGBVtRu0C3Rt
-	 yWa3vDzQ8yCN/j0H5hSwR04F9Z4a/oO19CXsXfXbhxIM8uDfwlF50SgAZ7y4kBeGrI
-	 q7PEaVEk2802Q==
-Message-ID: <sashiko-outbox-253293@kernel.org>
+	b=cOMf+SAtZuNt6I5nBsrEVYVChagIuJW1D49806ukcHnTUxSGhkedrCkSyVwpwau2a
+	 DuS1hosiWwaO5Vl5DCgH/aBoDL18fUzb1hZqPEAFHtH/Q0yEFr6f74ERJXzLZXBlAL
+	 KXrqLBGm/+ZY4OF4HNz5I7S3X1aXagrZaFDnu63Y3NY/iZBQ/eEdgMRobYv2VvZxAV
+	 1EazujecR9ul0wWtV0ZgoNg0q8EpMivT4q+jiqG0hYrVvrIMvVxaC5188qxt9Tr+Pn
+	 L+rqvcgnOL1zK3huEj+uf8M1k6vD+yJh+bJZgqUqQCVVYZA4xHdX4j2YVImBfCeSQZ
+	 gTjlXPysZrjPA==
+Message-ID: <sashiko-outbox-253297@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 16/18] printk: docs: Add comprehensive guidance for
+Subject: Re: [PATCH v9 12/18] printk: console: Introduce sysfs interface for
  per-console loglevels
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Petr Mladek" <pmladek@suse.com>
@@ -50,12 +50,12 @@ Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <sen
  Uytterhoeven" <geert@linux-m68k.org>, "Tony Lindgren" <tony.lindgren@linux.intel.com>, kernel-team@fb.com, "Joel
  Granados" <joel.granados@kernel.org>, printk@lists.linux.dev, "Breno Leitao" <leitao@debian.org>, "Xuanqiang
  Luo" <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-In-Reply-To: <3a6cc772dcc5d5fbcc876849a54595c730c41571.1796617059.git.chris@chrisdown.name>
+In-Reply-To: <4fcacd1943ad43804431241c50d816f1596fc8c6.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <3a6cc772dcc5d5fbcc876849a54595c730c41571.1796617059.git.chris@chrisdown.name>
+ <4fcacd1943ad43804431241c50d816f1596fc8c6.1796617059.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:48:50 +0000
+Date: Mon, 07 Dec 2026 04:50:17 +0000
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -67,76 +67,109 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] printk: docs: netconsole examples use nonexistent netcons_foo0
-  sysfs path
-- [Low] printk: docs: inverted ignore_loglevel troubleshooting advice
-  for missing logs
+- [Low] docs: netconsole.rst documents nonexistent per-target console
+  sysfs paths
+- [Low] printk: unmarked read of minimum_console_loglevel in
+  loglevel_store()
 --
 
-commit be4781ce88af13cca35d7368b6ef8281cc31c73e
+commit 7c624372f401dbc6ea1d08244da09a4da17ec5c5
 Author: Chris Down <chris@chrisdown.name>
 
-printk: docs: Add comprehensive guidance for per-console loglevels
+printk: console: Introduce sysfs interface for per-console loglevels
 
-This commit adds Documentation/admin-guide/per-console-loglevel.rst to
-document per-console loglevel tunables, examples, performance impact,
-troubleshooting, and edge cases, and links it from the admin guide index
-and MAINTAINERS.
+This commit adds effective_loglevel, effective_loglevel_source, and
+loglevel sysfs attributes to each console's /sys/class/console/ device,
+normalizes a zero console->level to LOGLEVEL_DEFAULT during
+register_console(), and updates the related documentation.
 
-> diff --git a/Documentation/admin-guide/per-console-loglevel.rst b/Documen=
-tation/admin-guide/per-console-loglevel.rst
-> new file mode 100644
-> index 0000000000000..03ed232c4661c
-> --- /dev/null
-> +++ b/Documentation/admin-guide/per-console-loglevel.rst
+> diff --git a/Documentation/networking/netconsole.rst b/Documentation/netw=
+orking/netconsole.rst
+> index 694bca4803d50..a9187a718e1c4 100644
+> --- a/Documentation/networking/netconsole.rst
+> +++ b/Documentation/networking/netconsole.rst
+> @@ -75,6 +75,21 @@ Built-in netconsole starts immediately after the TCP s=
+tack is
+>  initialized and attempts to bring up the supplied dev at the supplied
+>  address.
+> =20
+> +You can also set a loglevel at runtime. Each netconsole target has its
+> +own console, and its directory in /sys/class/console/ has the same name
+> +as the console in /proc/consoles. For a target called foo which was
+> +created through configfs, that is netcons_foo0::
+> +
+> +  $ ls -l /sys/class/console/netcons_foo0/
+> +  total 0
+> +  lrwxrwxrwx 1 root root    0 May 18 13:28 subsystem -> ../../../../clas=
+s/console/
+> +  -r--r--r-- 1 root root 4096 May 18 13:28 effective_loglevel
+> +  -r--r--r-- 1 root root 4096 May 18 13:28 effective_loglevel_source
+> +  -rw-r--r-- 1 root root 4096 May 18 13:28 loglevel
+> +  -rw-r--r-- 1 root root 4096 May 18 13:28 uevent
+> +
+> +See Documentation/admin-guide/per-console-loglevel.rst for more informat=
+ion.
+
+[Severity: Low]
+Does each netconsole target actually register its own console and sysfs
+directory?
+
+In drivers/net/netconsole.c, netconsole only registers two shared
+consoles: netcon0 for basic targets and netcon_ext0 for extended
+targets.  There is no per-target netcons_foo0 directory, and setting
+loglevel on either affects all targets in that group.
 
 [ ... ]
 
-> +Set a netconsole target called foo to show info and above (level 7)::
-> +
-> +    echo 7 > /sys/class/console/netcons_foo0/loglevel
-
-[Severity: Low]
-Does /sys/class/console/netcons_foo0/loglevel actually exist?
-
-drivers/net/netconsole.c only registers two shared consoles (netcon and
-netcon_ext, both at index 0), not one per target.  Since
-console_register_device() names the sysfs directory from con->name and
-con->index, the paths are netcon0 and netcon_ext0 under /sys/class/console/.
-
-Copying this example (and the same netcons_foo0 path under "Common use
-case - high performance with serial fallback") fails because the path
-does not exist, and implies netconsole supports per-target loglevels.
+> diff --git a/kernel/printk/sysfs.c b/kernel/printk/sysfs.c
+> index f593b9eee830f..87e1f31f3b81a 100644
+> --- a/kernel/printk/sysfs.c
+> +++ b/kernel/printk/sysfs.c
 
 [ ... ]
 
-> +Messages not appearing on console despite setting loglevel
-> +~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+> +static ssize_t loglevel_store(struct device *dev, struct device_attribut=
+e *attr,
+> +			      const char *buf, size_t size)
+> +{
+> +	struct console *con =3D dev_get_drvdata(dev);
+> +	ssize_t ret;
+> +	int level;
 > +
-> +1. Check effective loglevel source::
+> +	ret =3D kstrtoint(buf, 10, &level);
+> +	if (ret < 0)
+> +		return ret;
 > +
-> +       cat /sys/class/console/<name>/effective_loglevel_source
+> +	/* -1 means "use global loglevel" */
+> +	if (level =3D=3D -1)
+> +		goto out;
 > +
-> +   If it shows ``ignore_loglevel``, you have the ``printk.ignore_logleve=
-l``
-> +   kernel parameter set, which overrides all level controls. Remove it f=
-rom
-> +   your kernel command line or set it to N in sysfs::
+> +	if (console_clamp_loglevel(level) !=3D level)
+> +		return -ERANGE;
 > +
-> +       echo N > /sys/module/printk/parameters/ignore_loglevel
+> +	/*
+> +	 * If the minimum console loglevel (the third field of kernel.printk)
+> +	 * was raised, don't accept a per-console loglevel below it. This is
+> +	 * only checked here, so a level which was accepted stays as it is if
+> +	 * the minimum is raised afterwards.
+> +	 */
+> +	if (minimum_console_loglevel > CONSOLE_LOGLEVEL_MIN &&
+> +	    level < minimum_console_loglevel)
+> +		return -ERANGE;
 
 [Severity: Low]
-Is this troubleshooting step inverted?
+Can these plain reads of minimum_console_loglevel race with concurrent
+updates through /proc/sys/kernel/printk?
 
-When ignore_loglevel is enabled, suppress_message_printing() never
-suppresses messages, so ignore_loglevel cannot cause messages to be
-missing from a console.  Disabling it re-enables loglevel filtering,
-which addresses the opposite symptom of too many messages appearing.
+Writes to /proc/sys/kernel/printk update console_printk[] (including
+minimum_console_loglevel) locklessly via proc_dointvec() ->
+commit_conv_vec() using WRITE_ONCE().  Under CONFIG_KCSAN=3Dy, concurrent
+writes to both interfaces trigger a KCSAN data-race report.
 
-When messages fail to appear despite setting a per-console loglevel,
-effective_loglevel_source would show global instead (for instance, when
-ignore_per_console_loglevel is enabled).
+Reading minimum_console_loglevel once with READ_ONCE() into a local
+variable would match commit_conv_vec() and the READ_ONCE()/WRITE_ONCE()
+discipline used for con->level.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796617059.gi=
-t.chris@chrisdown.name?part=3D16
+t.chris@chrisdown.name?part=3D12
