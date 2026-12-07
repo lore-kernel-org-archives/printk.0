@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618289;
-	b=OFjTjYLeAthuXYKaxbY11rgF6QMLtqfRGjTyaTrEnEzunD1Qp9v1i2oU77HuMEUfJx/o
-	 7hovNrT1GUES5qUjS8OfTMUcXISSU3/TUBKcDsd3dQfbVgwFImsEFnzCeS1K7P9xW3EpL
-	 Q8SWFI7CcU8BTN+fRNj7pvmcxiTnEGDCACPt6pPrU9TI0cbYkbddxdr2o1f4swAwELN2p
-	 7qpxOW264g1FnBvD7YwNGYctIrN4Q+uNIyU2xJ0eJuXfKKEpCKBN6U8Fct0CMDo6iUCOQ
-	 +ZpL6T9SKaMDJV4IOgD/2iMKKp0tM1tVl+9Eg/8ElwpTS7EjSCQ157T8iJ8vJHDExpw==
+	t=1796618539;
+	b=fG2YS7GJ5Eoj0h7qSyH3F//9AVYwYhIxPk2zLgUasaYlKXEK7b76StGMXy9T1Wx7zWp1
+	 4T8HQgfhFIrIv4VhphHjt1YCv1wxEZoxuzR8hJB3nqb6Aq9ITw2AXKFwx/xNAPoDcCzXZ
+	 6I90uphLpHtAEFLcuVYcPfYhoboZ28bDbiooqpYujPMUwwQbIqBt4R4hX02kky4M0NnLB
+	 ngpKYGb/J5bsE7eL7UIlt/iHtRsucGQGGnSUAZ/JyJs5ou7+RSIAZ8a1IzdJf3AIkAD8w
+	 i6l0Subb7jo7TT78Tbo1N5EmNBfAjNqh7zE97uCRn6ySY52FB3pbkL2RgKnJp0Bbz3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618539;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zGKcOyhwwhH9GtcYqFKhf5neQcAK8Ek+jg3BHHvr8kM=;
-	b=LDH41KuAT0OAB42XXIcNLzqC72kelE0vDfQYcwNUmQt1VsiKqYUwRETcEMxThELzEmDP
-	 xpw5vU/nMGjKBZJWMYdZSLOhJ4RcHBac0e0TpPIZ2fUVW0WJ3sIO/fQXahvDwKPqr8Ofs
-	 sdFN5HaKccfi/TfNwtgtAydLgYqcNh+msryFqj981IYGp+DcGNqVf+LZVury05PcuLaPe
-	 /uUhKHtjt66uGvirJleSY6YVhfeU1hPM9VBHgdYCnv1GKfmrv1crRk717NtsUP6zvp59G
-	 DJ4Ov+uMdkV4hVbT3O9BXuutJD+LojHtpOQ6+Z654WERG7PM1WCH2Dmo0dHBJ0E0/vw==
+	bh=rQ9kYvcPiWd3H97GkSimR3FW0E03Ok5jkxO1gASjdc0=;
+	b=pSYdokCGfjgBQCBUqgWlIS1NQt7n0bYY82DszSYbLlD+OAflIo1GRm54R+YM1CvsjDj1
+	 vB0BDfnjDKHzNP8isSo8nb++u9JdQ0+IoE1rVDtI322dA1YFzNEQqU6hK8RUbU+1i4A9c
+	 9KPccqIjCjZc8lxys4cOTnALzD6+Y9yL8Cmcsk8dttawtb5POHwsBSjDSS/6wxZnT22uD
+	 xCDnMADMsd6ObHE7flDYmH0b/nAImINPxmAsANz5AZg+Mvhb0gsQPWIfU3hMD/WbfgG2s
+	 SmPh3jHRui3sAgqy8GgMoQRW3IvYL1xrAM+g1gQul374/sPXqLw+5SZUlFmWIiFIx4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKVO06Au;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="MlpnR7O/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE58606A33F
-	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:38:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFF8F60A383B
+	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:42:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GKVO06Au
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C35D1F0093B;
-	Mon,  7 Dec 2026 04:38:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlpnR7O/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E3C21F0093B;
+	Mon,  7 Dec 2026 04:42:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618288;
-	bh=zGKcOyhwwhH9GtcYqFKhf5neQcAK8Ek+jg3BHHvr8kM=;
+	s=k20260515; t=1796618539;
+	bh=rQ9kYvcPiWd3H97GkSimR3FW0E03Ok5jkxO1gASjdc0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GKVO06AusrOS4VHxO74Q2jbxIaZMIRk9bQLjkP+qmjVGySKTrm8Dt7wNykAE8mG4S
-	 1REHXg70pKnXaNp2q2nVWO77ZSGEB2dGmUcwKL6V4HhcNAAQUnbPt1l4ylO9aj2+85
-	 vdi2GW5TQlsUiXNz0aLTcJdtFuSAthPlSLHUP2Bf3goI6n0YQd4Awuynm5Gp4AnCZh
-	 R4rKUnGxiQuKnUz2T+aLvQjaqNfD1DNxdHWrCVfgPwCYLpA6qIr1nYD0WAAruHXmi8
-	 8AM3mkqHdLoHQoVL9xfYdLGKddwkk91x13aVdc9YnsvH0x2hfcx59S5rG31+lOoPMs
-	 pbCGjgBeuNKTw==
-Message-ID: <sashiko-outbox-253273@kernel.org>
+	b=MlpnR7O/4C9ffXrUN9DICErvMoH2MuF33kzOmvkxpa2mPy8dIv45ShukuG+d80K0E
+	 i0y7e22OjzjJfp6k53J/SnfTyuNLF2aa0TmW57Utb6Wre73Sg0a228dV6922TFj5JN
+	 ZwaDod1R/kcVVI/hvtd8c3IvCRnvx/ZbIXMjhrBQzqFGLn+E81yieSd/gY5reQ00PD
+	 ww789EfbbibPEuUtbMXEAROEQ2ePc8ivFNbIOcLAZSF8P6pZ2UQsccdOlWde6j8xUN
+	 aoSlelo73OGG4o2tR5+iO8YBLQg0p9MbX8CSPf9ZfgCJEZZ2L8EEvWTBOktbfIYP9V
+	 ATrGgGisC0KEw==
+Message-ID: <sashiko-outbox-253276@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 08/18] printk: Add synchronisation for concurrent
- console state changes
+Subject: Re: [PATCH v9 04/18] printk: Pass the effective loglevel to
+ printk_get_next_message()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Petr Mladek" <pmladek@suse.com>
 Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Steven
@@ -50,12 +50,12 @@ Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <sen
  Uytterhoeven" <geert@linux-m68k.org>, "Tony Lindgren" <tony.lindgren@linux.intel.com>, kernel-team@fb.com, "Joel
  Granados" <joel.granados@kernel.org>, printk@lists.linux.dev, "Breno Leitao" <leitao@debian.org>, "Xuanqiang
  Luo" <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-In-Reply-To: <94ea2351bc9fef9ac069d6b842f14af4597b627c.1796617059.git.chris@chrisdown.name>
+In-Reply-To: <4e07ff0540a4d2ba36549cfd619ec77ba0a44102.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <94ea2351bc9fef9ac069d6b842f14af4597b627c.1796617059.git.chris@chrisdown.name>
+ <4e07ff0540a4d2ba36549cfd619ec77ba0a44102.1796617059.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:38:07 +0000
+Date: Mon, 07 Dec 2026 04:42:17 +0000
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -65,105 +65,102 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] printk: missing Fixes trailer for do_syslog() race fix
-- [Low] printk: stale locking scope comment above syslog_lock
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] printk: stale console_loglevel read before prb_read_valid()
+  drops messages
 --
 
-commit eaddefcc59f4f3cfb37c34423b9c055e9ba23e07
+commit 587a8aec88adad00a3d0c1c4b5898f693a03dff5
 Author: Chris Down <chris@chrisdown.name>
 
-> printk: Add synchronisation for concurrent console state changes
->
-> The syslog actions SYSLOG_ACTION_CONSOLE_OFF and
-> SYSLOG_ACTION_CONSOLE_ON currently run without any locking. This creates
-> a race condition if two processes attempt to toggle the console state
-> simultaneously.
->
-> This race has existed for donkey's years, and it can already lose the
-> saved loglevel, as shown below. Upcoming changes will introduce a second
-> piece of state (saved_ignore_per_console_loglevel) to be saved and
-> restored, which would be lost in the same way.
->
-> Here is a demonstration:
->
->  CPU 0 (SYSLOG_ACTION_CONSOLE_OFF)        CPU 1 (SYSLOG_ACTION_CONSOLE_ON)
->  ---------------------------------        --------------------------------
->  // saved_console_loglevel is DEFAULT
->  if (saved =3D=3D DEFAULT) (True)
->    saved =3D console_loglevel (7)
->                                           // Race triggers here
->                                           if (saved !=3D DEFAULT) (True)
->                                             loglevel =3D saved (7)
->                                             saved =3D DEFAULT
->    // CPU 0 continues, unaware saved
->    // was just reset by CPU 1
->    loglevel =3D minimum_console_loglevel (1)
->
-> The result is that the console is now set to the minimum loglevel, but
-> saved_console_loglevel is LOGLEVEL_DEFAULT. A subsequent CONSOLE_ON call
-> will see saved =3D=3D LOGLEVEL_DEFAULT and thus refuse to restore the
-> original loglevel. The console is effectively stuck in quiet mode until
-> manually reset via sysctl. Oh dear.
->
-> SYSLOG_ACTION_CONSOLE_LEVEL also writes console_loglevel and resets
-> saved_console_loglevel without the lock, so it can still interleave with
-> CONSOLE_OFF in the same way. It gets the lock in a later patch, which
-> reworks that case to restore ignore_per_console_loglevel as well.
->
-> SYSLOG_ACTION_CONSOLE_OFF and SYSLOG_ACTION_CONSOLE_ON are only reached
-> through the syslog() syscall, so they run in user context. That context
-> is allowed to sleep, so acquiring a mutex there is safe. We also already
-> make use of syslog_lock in SYSLOG_ACTION_SIZE_UNREAD and
-> SYSLOG_ACTION_READ, so this is consistent.
->
-> Reviewed-by: Petr Mladek <pmladek@suse.com>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+printk: Pass the effective loglevel to printk_get_next_message()
 
-[Severity: Low]
-This fixes a concurrency bug in do_syslog() where saved_console_loglevel
-can be lost.  Should this include:
+This commit replaces the may_suppress boolean parameter of
+printk_get_next_message() with an effective console loglevel supplied by
+each caller, and updates suppress_message_printing() to check against it.
 
-  Fixes: 1aaad49e856c ("printk: Restore previous console_loglevel when re-e=
-nabling logging")
-
+> diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
+> index 5f8afaca88665..a27db513a6203 100644
+> --- a/kernel/printk/nbcon.c
+> +++ b/kernel/printk/nbcon.c
+> @@ -1014,7 +1014,7 @@ static bool nbcon_emit_next_record(struct nbcon_wri=
+te_context *wctxt, bool use_a
+>  	if (!nbcon_context_enter_unsafe(ctxt))
+>  		return false;
+> =20
+> -	ctxt->backlog =3D printk_get_next_message(&pmsg, ctxt->seq, is_extended=
+, true);
+> +	ctxt->backlog =3D printk_get_next_message(&pmsg, ctxt->seq, is_extended=
+, console_loglevel);
+>  	if (!ctxt->backlog)
+>  		return nbcon_context_exit_unsafe(ctxt);
+> =20
 > diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-> index b2cbbbe5fa43a..df51a4fbf9c45 100644
+> index 06f20858ffab4..55cbff58cd625 100644
 > --- a/kernel/printk/printk.c
 > +++ b/kernel/printk/printk.c
-> @@ -1900,16 +1900,20 @@ int do_syslog(int type, char __user *buf, int len=
-, int source)
->  		break;
->  	/* Disable logging to console */
->  	case SYSLOG_ACTION_CONSOLE_OFF:
-> +		mutex_lock(&syslog_lock);
->  		if (saved_console_loglevel =3D=3D LOGLEVEL_DEFAULT)
->  			saved_console_loglevel =3D console_loglevel;
->  		console_loglevel =3D minimum_console_loglevel;
-> +		mutex_unlock(&syslog_lock);
->  		break;
->  	/* Enable logging to console */
->  	case SYSLOG_ACTION_CONSOLE_ON:
-> +		mutex_lock(&syslog_lock);
->  		if (saved_console_loglevel !=3D LOGLEVEL_DEFAULT) {
->  			console_loglevel =3D saved_console_loglevel;
->  			saved_console_loglevel =3D LOGLEVEL_DEFAULT;
->  		}
-> +		mutex_unlock(&syslog_lock);
->  		break;
 
-[Severity: Low]
-Should the comment above syslog_lock in kernel/printk/printk.c be updated
-now that it also protects saved_console_loglevel and console loglevel
-state transitions?  It currently reads:
+[ ... ]
 
-/* syslog_lock protects syslog_* variables and write access to clear_seq. */
+> @@ -3079,9 +3081,9 @@ bool printk_get_next_message(struct printk_message =
+*pmsg, u64 seq,
+> =20
+>  	/*
+>  	 * Skip records that are not forced to be printed on consoles and that
+> -	 * has level above the console loglevel.
+> +	 * have a level at or above the caller's effective loglevel.
+>  	 */
+> -	if (!force_con && may_suppress && suppress_message_printing(r.info->lev=
+el))
+> +	if (!force_con && suppress_message_printing(r.info->level, con_eff_leve=
+l))
+>  		goto out;
+> =20
+>  	if (is_extended) {
+> @@ -3154,7 +3156,8 @@ static bool console_emit_next_record(struct console=
+ *con, bool *handover, int co
+> =20
+>  	*handover =3D false;
+> =20
+> -	if (!printk_get_next_message(&pmsg, con->seq, is_extended, true))
+> +	if (!printk_get_next_message(&pmsg, con->seq, is_extended,
+> +				     console_loglevel))
+>  		return false;
+> =20
+>  	con->dropped +=3D pmsg.dropped;
 
-Keeping it in sync avoids misleading readers about what syslog_lock
-serializes, especially as later patches in this series expand its scope
-further without updating that comment.
+[Severity: Medium]
+Can loading console_loglevel before printk_get_next_message() cause
+console_emit_next_record() and nbcon_emit_next_record() to permanently
+drop messages logged right after raising console_loglevel?
+
+Previously, printk_get_next_message() called prb_read_valid() before
+reading console_loglevel, so desc_read()'s smp_rmb() paired with the
+barrier in _prb_commit().  Loading console_loglevel in the callers
+breaks that ordering, and console_emit_next_record() is preemptible:
+
+CPU0                              CPU1
+                                  console_emit_next_record()
+                                    load console_loglevel (4)
+console_verbose()
+  console_loglevel =3D 15
+printk()  /* level 4 */
+  _prb_commit()  /* seq N */
+                                    printk_get_next_message(..., 4)
+                                      prb_read_valid()  /* reads N */
+                                      suppress_message_printing(4, 4)
+                                        <-- suppresses record N
+                                    con->seq =3D N + 1
+
+The same race applies to nbcon_emit_next_record(), which advances
+nbcon_seq past the suppressed record.  Diagnostic messages logged
+right after console_verbose() during an oops or panic can be skipped
+on that console even though they remain in the ringbuffer.
+
+Reading the effective loglevel inside printk_get_next_message() after
+prb_read_valid() would preserve the ordering with _prb_commit().
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796617059.gi=
-t.chris@chrisdown.name?part=3D8
+t.chris@chrisdown.name?part=3D4
