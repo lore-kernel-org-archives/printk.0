@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617527;
-	b=ij3yxn49uQpkP25f6CtjF1rHuagFMgI5zFh7i8je3yHsGayEMRUUWjk+P/RNKaPO1Ije
-	 jvULib7OJTqAbdbBw5rfDW8g2eqxWsgnajOcruJCYiYRhreL9NAk0YXLueff/GYtav1so
-	 npKW9B7axxkkhvm1ZrSJMg0qpzvmkj1Ds+uvnMc/P9K4wmxa+2/IF+UzMHLIm/0xX/DQA
-	 iabYHEQJCepVem0SP2jt29M3TBM3/XJgR2oOHvRK47/S91zNhRepG/i3pzcx0VOAUlTTz
-	 Zo0hLqa10J0XBpPCWSvW5KeEiZ1Q3Y7MNnCwHsx1Z8hXj3r+Z1QubvC0/4srMaIxJ1g==
+	t=1796617530;
+	b=EAJBa35YHwTcpkF9jNgmq5z5HjkbOVuDyBWldzmp2oLpDbjqA/uQnE/0cYbTN0JwIOCB
+	 qbfL4gnwWhBHDTlByzClLYQ17YoTObcAzGGk3xP/Ue9GJCXk7vtyXQnvgz8tMBzPUjnzK
+	 jDVF7UNO3Ok6CaC3d0oRn7QHdtkX4DrrRfee6+QUCjkyJe1cI18te9ZBbc/bHlCGK6qgs
+	 CmPs9zg01Zk0hlFGjMkMKEeTAlM3i5WEWWS8Y5Ph+n6VbVu+ZDGRLNeELP809LCQUkTZu
+	 l+wKQjzNUGgaA7uzT92f/yyRrkI/9mCGjWVw8YJhERQ6yYK6M1hbRqH/vujtTV94SBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617527;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796617530;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=8aF/ohg+Xn3g4fqLT2ZN/pk+eZ/UZqXnGxpMED1jEic=;
-	b=NnAJhLV6xOHBEoTdXrPcWha+FLmm1/F1dt5DvqAgbHj2tseaauaarh0DpjGYJA4gQW+0
-	 71s2AmWSeIWixwiykz9LBVariEK7sABJVjG2QoFCH0IBwgMNNiS4Ia2zO8lQjuUwPEsru
-	 WHP/i0WPkpFHKdVC3zPV/Xw2m8o993R6BiTsauRIApgZyduAqH38i6HaEFhFV9HTNrwyM
-	 n49isVp1wxFRyywfHbp3UbyQARfvQ9ZUNe/eDTjMn1TPxuEv3h1i0BO9hvBNaNqM0rs55
-	 SE6u0QopbpBFqYS1Ccyzd1xuOVlUR256F/phZcw/TI0g6eudUyKBSuPR6+cpfv0xhCw==
+	bh=PJgqNTsRO83srO7tewwhiY1dT1FECllkbe9HEQYGapw=;
+	b=VpMMfFRL1xD7ydfHjAzLP5UE41U1/pCH7kHXZx/yslsJzDJvRh4QUtLAzIEVkRIMjQv5
+	 nHDKS3hEaitZ2Y6miQieqoNPXE4fmeYxtEWz80M+a8WWPF1k/FUh5tTy6r99nmWqwYp30
+	 9jPoeIQlKwhQRUVoe/PSwdfKUf8l7kEyAyiF1xcwZXd3XvLXlIAZdNGUcZdBB/5+X9a3m
+	 1itR+vS1cw/S0+AZAfTcFFBu78bGATGuE4g+eS5f+NU/PaTYuNJhPSXXPqCaiBlHzuQFp
+	 SlnY6d2WIT/9lSb8q14OW6v39bbzN2XrWn693iMY92zpoT9uTV4sydUG7XqKrnQ+8Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZZh3BLIq;
-	arc=none smtp.remote-ip=74.125.224.135
-Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=IWFilytT;
+	arc=none smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55F4D606A33B
-	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:25:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55F4D606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0D5C606A68D
+	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:25:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0D5C606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZZh3BLIq
-Received: by mail-yx2-f7.google.com with SMTP id 956f58d0204a3-67a3d39e406so1308623d50.1
-        for <printk@lists.linux.dev>; Sun, 06 Dec 2026 20:25:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=IWFilytT
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67ea52372f7so3279679d50.1
+        for <printk@lists.linux.dev>; Sun, 06 Dec 2026 20:25:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796617526; x=1797222326; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1796617529; x=1797222329; darn=lists.linux.dev;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=8aF/ohg+Xn3g4fqLT2ZN/pk+eZ/UZqXnGxpMED1jEic=;
-        b=ZZh3BLIqyl+N4zJGnpCPhoz//MiqUB1I9l3AkKbNj7vRiQXONApgv5BMtBBmfEe2pN
-         hbCTmJy+ryaHR3u3mqOdb6jkh70BBe+/bieF4dIWkOu3tAMLZ16kJIdrd9x7j+50C8ll
-         9yFJW3JxgA5O3wVz8vLgNQcjT/M9lWmsEqkSE=
+        bh=PJgqNTsRO83srO7tewwhiY1dT1FECllkbe9HEQYGapw=;
+        b=IWFilytTlUnw0Ub+V7JkCxEqXyVYYlNWjIj9/0zFDcSTqw2dbJT5gN3RQhIWIJdIhk
+         usQ7Sxa9Ef/gWk/xtKbehpZD6WIdIqjCaGeLoDHT+zrjOYTBNK3iMW+OZv2eakSigv3Y
+         GQoeyWzBf80nHBnC9u+QYrccbFoyPXghnxzEE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796617526; x=1797222326;
+        d=1e100.net; s=20260707; t=1796617529; x=1797222329;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8aF/ohg+Xn3g4fqLT2ZN/pk+eZ/UZqXnGxpMED1jEic=;
-        b=hpRBpg2J3TFmJtpzroQOX6m2jJR8NWj64udlASfB14j+/+QwkNDzXE9jyHKBqzH3Rk
-         Ft14nFgA6iJqunCu9deisuECrLe/+4wJW4/9iNRZzA2fzTppQIhB0wtoGVRRjxWlgxf7
-         TNALaXfD5Adj8QxGI0eGXl8Sva9XXWRXoYPELgqSWl9yPNeisoS568POB/8Pdfqi57hB
-         g76ID11LjpiONm2yPUHpNwIlqTxv1j8Cl2w/MYCC7LmRe/vLoUU7wf66fY4v/xdRoZiQ
-         vpnU6H3SFnDypcwv0NMqAuHuQ9ciyZXdYZcpflvPLHCyI1PQWg09lsdIHyAV6P5VPn1E
-         WHDg==
-X-Forwarded-Encrypted: i=1; AL+hErGUlka5oRQsVd9eEZC7VB6LH2AtOhBrmotCgLalRNkSUPi7X7Y5Ej3e7UFK/S/MgayUFjqZs+U=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEIQiynyu18k6yrxEA7CIwrtdvzWHbf3p0B/oSwiA4+zp7Dh2+f
-	SydukwqIGKggPNICwNXR6QQlDot9nPftxACFyXX+UViQ2h+bezwlqmmSyOovs1PP6+o=
-X-Gm-Gg: AZFdTZflAnHD063nrBonuF4HA4GH9AAp2IaEhVG5JgkeY+Usq0m1miJJUqbTdKVxk5F
-	d1jxJIkivyW42CCT/KsZxcoNyH32PjO2sjhuPu4e2twaZ694Ai6oDiC8EqzouKcFSVybzVoFp5g
-	EB/BrIXJFkvBGjEOUkc89JpKfQL5dl/dIhRTEps3cI3vWE4UHNq4rW2MdhcG21g7UV5sNcCHZVE
-	HtwKrWNWzcCR7ISYtD17GZc/ELsYhimK9leXPnpMY3YAdKmYmoIfYCrt0MuWP0XMOh3aKCECFyn
-	RwoUX0G7+8dcu3Yupr4Z8+cDLU0+G2nqgRTywm0HcbAf8Akq/HeQXL2dnadaAER2/tqCTLnUeAM
-	zoGaUlwR7CKBuji7XnmoqL2iFU4wyvVXWtQCdWP3oanQi85PH18dCzkp5xt/tKWPke9Ac/Avsq/
-	JOk8PcqNONqTbvvQ1pyVmcesp7K1l9tzalHYPjslpvhYbmlHzQbpvn/k323eR5iIpEUCrzfdm72
-	4l+B8RzHyRBzi0/Y2gi9A8bnU+CIR+g2kKZq3QQEuk9CbgWuyclQXnSPYSQeerN63akqdyU+BDY
-	RhmPaurv7XqB/f5cSrAK4rlhkZpwvcv2wtygQDVd1SL8wNswNPMRlaU1NsH6PN5Awl5gTjJmZnY
-	7wNuW7npgcZVGOM8BpAQAsoeTv7S9f+ijmgbGkZvj/8j7d7d7Y68/w0tGm77X2+sXAh+AuTBu3K
-	QBAyOGsRbeh2/clQnR47GKr/5KbPEaqF0VrvK0pxpYT4bx9dr0Ro+T0yuX12hhfFe2ARhB9Xmmr
-	+ywzqsxlN7Nl3LwGRKSjlE=
-X-Received: by 2002:a05:690e:12c3:b0:67d:ba77:6ef8 with SMTP id 956f58d0204a3-67f6ec9d71cmr5066250d50.43.1796617526459;
-        Sun, 06 Dec 2026 20:25:26 -0800 (PST)
+        bh=PJgqNTsRO83srO7tewwhiY1dT1FECllkbe9HEQYGapw=;
+        b=arY4A8K7Bk3ZeEXVzdyInJBhzivz2h6ya7gB4RywUUAHllf/OCVVJbgQVje0vqdo83
+         2ziwBxA7P8ySgAKnrmt1x7DLOXVpuK+9cJFNPmy3Y4L4n22pfxXAQTHpVq+qgm16LsLF
+         rx4NKTiVMCk/nWnZRK7iDbz4zKexlCzzmrv7KeeTxFKfOQofNCusqWx6j64gb1YZOGqa
+         R0J/NJ5lPbGFQbrEWekBGPXyvfPSTnPcA8HsOxeK44uo5Wac0ZuyLjLn5NukyMGoYgqh
+         jilhOqCn40x+d4M2GTpJcKFAEv7yRDQpn4fu697qGwOu2LBkDqtaVamc7bbnWD2fMTt1
+         f0HQ==
+X-Forwarded-Encrypted: i=1; AL+hErGicCX4r4nC+PGJq2k+fE0t6CzLwLFP61e+oGQC2H+Nb4CwMqaVgc5C/LYVdkJNUHJFW/YOvuc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF5QtwgvKOFZAX7x5Q2+D3Ju2I2RFk5w6ItyyYQr6CREi4WXNMf
+	GWtlGTkqrrj4bFZuFoQlP9oZ7wTzJVj/7xuc+Ue2lI95C/rCmuV9PZJgYboIUlmeAL0=
+X-Gm-Gg: AZFdTZc0oZPBSJxNfPuI2kOInCF6DKZmjPRjdNTDa0cJx1NvaqkLnPpPJFJVendznmZ
+	XPf8NSV1svHdEr/5rp3Cz6vcjwP13NyT2FfvEK18XQfoXs5QttxNAYTvTjZf7txzK9aivXV6pDM
+	AsZC/8/syktOPn2LEe9W7nuNt7oGixBWzH7sSx9TJnG0YyNOnAwQ02R/aV2gSOkCNLtceJ489YJ
+	6hJVPXU6lDZ2kvqbyiDg6zdkDOxHyNzdnTDvgyj3un4EECWk+rK4WklMCyPjmaVxjrCsUCSGbsH
+	JtWybpQeHw2r+CJeD8IJtpX3rE5neEqS1w20EJM0N0DP5mpCW0lkLerRJmLQj9lBDuqJ/XRgTSe
+	28RgAIPYvq9SKSIYR3Ps+YVKLEeEedJJmWWNWb2yc1xM3lT2l78FW4g9piigqWVPuSI8j+wknSi
+	njiQ9M+X9OBnznU6/5/XjbBWv90hVe0WiHdK1x40ZmbZ78BhUMn43mFZEltyahLksdgfBXnb6GF
+	UnLNH9BTNT9P9+DUpPXX10RxbmcanaYZAHUDyykbOz1WvelhaJgYG3OdQxdpeZYeA9LNJfFyhFD
+	41NdLvHUWR2jHx7gwMFgC6wfbcedwcT/UxH3b99CkFcZEKUjRK17zNFsc1cKOdj0kLisbiJdAk2
+	BnGt+WbGu+Z/Qohn4I44X3d8yrmiArWCfNsX046UWnFE0ieUE9d7Xw0EOcxaQRM0WR9zcgOXC5o
+	wcVrjt8x6Mm62q5EGjaiiSYZGNoWB5jVGAx7h6suH/Rov8FmCNbB+bs0HTcJiscRszp/7te1JFw
+	7T4Y4vx/Ft8cywAL+1u2s4=
+X-Received: by 2002:a05:690e:b8e:b0:67d:ab84:3bc9 with SMTP id 956f58d0204a3-67f6a3a0db8mr3867586d50.5.1796617528714;
+        Sun, 06 Dec 2026 20:25:28 -0800 (PST)
 Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd2afc5sm4089367d50.19.2026.12.06.20.25.25
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0be01771sm4030788d50.2.2026.12.06.20.25.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 20:25:25 -0800 (PST)
-Date: Sun, 06 Dec 2026 20:25:23 -0800
-Message-ID: <2a96c255bb6d8f7faf326e03f4c258dc829bde45.1796617059.git.chris@chrisdown.name>
+        Sun, 06 Dec 2026 20:25:27 -0800 (PST)
+Date: Sun, 06 Dec 2026 20:25:25 -0800
+Message-ID: <5e68fdd58a841dea5cff7faa05b052d95dd532cd.1796617059.git.chris@chrisdown.name>
 In-Reply-To: <cover.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v9 10/18] printk: Don't filter sysrq output below the global
- loglevel
+Subject: [PATCH v9 11/18] printk: Toggle ignore_per_console_loglevel via
+ syslog
 To: Petr Mladek <pmladek@suse.com>
 Cc: linux-kernel@vger.kernel.org,
     Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -113,182 +113,138 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Sysrq is often used in dire circumstances, when access to
-/sys/class/console may not be easy, so all diagnostic output needs to
-reach the operator regardless of per-console filtering. Without this, a
-console with a quiet loglevel of its own would drop the sysrq output,
-such as the task dump from sysrq-t.
+The syslog() system call provides SYSLOG_ACTION_CONSOLE_OFF and
+SYSLOG_ACTION_CONSOLE_ON to disable and re-enable console logging.
+These actions save and restore the global console_loglevel.
 
-Let's tag each record that is stored while the handler runs with
-LOG_IGNORE_PER_CON. A console which prints a tagged record uses at least
-the global loglevel for it, so a quiet per-console loglevel can't hide
-the record. A console with a higher loglevel of its own still uses that
-level.
+With per-console loglevels, simply setting console_loglevel to
+minimum_console_loglevel during CONSOLE_OFF is insufficient - consoles
+with explicit per-console loglevels would continue printing based on
+their local settings.
 
-The tag is set when the record is stored, not when it is printed. This
-matters for nbcon consoles, which print from a kthread that can run
-after the handler has returned. Saving and restoring
-ignore_per_console_loglevel around the handler does not work for them,
-since such a console sees the restored value and filters the record
-again.
+Augment these actions to also save and restore the state of
+ignore_per_console_loglevel. When console logging is disabled via
+syslog(), ignore_per_console_loglevel is set to true so that the
+minimum_console_loglevel applies to all consoles. When logging is
+re-enabled, the previous ignore_per_console_loglevel state is restored.
 
+A forced flag tracks whether this code path actually set
+ignore_per_console_loglevel, and the saved state is only restored if it
+did. An override which the administrator had already set when
+CONSOLE_OFF ran is thus left alone by CONSOLE_ON. Module parameter
+writes don't take syslog_lock, though, so a write made between
+CONSOLE_OFF and CONSOLE_ON can still be overwritten by the restore.
+
+SYSLOG_ACTION_CONSOLE_LEVEL now emits a one-time warning the first time
+it is called while ignore_per_console_loglevel is off, informing
+administrators that their level change only affects consoles using the
+global loglevel. The level change also properly restores
+ignore_per_console_loglevel state if it was forced by a previous
+CONSOLE_OFF. It tests and resets the same saved state as CONSOLE_OFF and
+CONSOLE_ON, so it now does that under syslog_lock as well. Without the
+lock, a concurrent CONSOLE_OFF could force the override in the middle of
+that reset, which would then clear the forced flag and leave
+ignore_per_console_loglevel stuck on.
+
+These changes let dmesg --console-off and --console-on silence and
+restore every console even in the presence of per-console loglevels.
+dmesg --console-level still only sets the global loglevel.
+
+Reviewed-by: Petr Mladek <pmladek@suse.com>
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- drivers/tty/sysrq.c         |  6 ++++++
- include/linux/printk.h      | 10 ++++++++++
- kernel/printk/internal.h    |  3 +++
- kernel/printk/printk.c      | 13 +++++++++++++
- kernel/printk/printk_safe.c | 18 ++++++++++++++++++
- 5 files changed, 50 insertions(+)
+ kernel/printk/printk.c | 55 ++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 47 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
-index c2e4b31b699a..2632617bc3af 100644
---- a/drivers/tty/sysrq.c
-+++ b/drivers/tty/sysrq.c
-@@ -51,6 +51,7 @@
- #include <linux/syscalls.h>
- #include <linux/of.h>
- #include <linux/rcupdate.h>
-+#include <linux/printk.h>
- 
- #include <asm/ptrace.h>
- #include <asm/irq_regs.h>
-@@ -596,7 +597,11 @@ void __handle_sysrq(u8 key, bool check_mask)
- 	 * provide the user with positive feedback.  We do not simply emit this
- 	 * at KERN_EMERG as that would change message routing in the consumers
- 	 * of /proc/kmsg.
-+	 *
-+	 * The records stored while the handler runs are also tagged, so that a
-+	 * per-console loglevel can't filter them below console_loglevel.
- 	 */
-+	printk_ignore_con_level_enter();
- 	printk_force_console_enter();
- 
- 	op_p = __sysrq_get_key_op(key);
-@@ -634,6 +639,7 @@ void __handle_sysrq(u8 key, bool check_mask)
- 	rcu_read_unlock();
- 	rcu_sysrq_end();
- 
-+	printk_ignore_con_level_exit();
- 	suppress_printk = orig_suppress_printk;
- }
- 
-diff --git a/include/linux/printk.h b/include/linux/printk.h
-index f594c1266bfd..d345d3a34acf 100644
---- a/include/linux/printk.h
-+++ b/include/linux/printk.h
-@@ -169,6 +169,8 @@ extern void __printk_deferred_exit(void);
- 
- extern void printk_force_console_enter(void);
- extern void printk_force_console_exit(void);
-+void printk_ignore_con_level_enter(void);
-+void printk_ignore_con_level_exit(void);
- 
- /*
-  * The printk_deferred_enter/exit macros are available only as a hack for
-@@ -247,6 +249,14 @@ static inline void printk_force_console_exit(void)
- {
- }
- 
-+static inline void printk_ignore_con_level_enter(void)
-+{
-+}
-+
-+static inline void printk_ignore_con_level_exit(void)
-+{
-+}
-+
- static inline int printk_ratelimit(void)
- {
- 	return 0;
-diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
-index 9e26a9b9b121..aa840e2521c0 100644
---- a/kernel/printk/internal.h
-+++ b/kernel/printk/internal.h
-@@ -68,6 +68,8 @@ enum printk_info_flags {
- 	/* always show on console, ignore console_loglevel */
- 	LOG_FORCE_CON	= 1,
- 	LOG_NEWLINE	= 2,	/* text ended with a newline */
-+	/* per-console loglevels don't filter below console_loglevel */
-+	LOG_IGNORE_PER_CON	= 4,
- 	LOG_CONT	= 8,	/* text is a fragment of a continuation line */
- };
- 
-@@ -106,6 +108,7 @@ bool printk_percpu_data_ready(void);
- void defer_console_output(void);
- bool is_printk_legacy_deferred(void);
- bool is_printk_force_console(void);
-+bool is_printk_ignore_con_level(void);
- 
- u16 printk_parse_prefix(const char *text, int *level,
- 			enum printk_info_flags *flags);
 diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-index 0fd263eeb860..8437b8b1dbae 100644
+index 8437b8b1dbae..33549b1216bc 100644
 --- a/kernel/printk/printk.c
 +++ b/kernel/printk/printk.c
-@@ -2467,6 +2467,9 @@ int vprintk_store(int facility, int level,
- 	if (is_printk_force_console())
- 		flags |= LOG_FORCE_CON;
+@@ -1874,6 +1874,8 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ 	struct printk_info info;
+ 	bool clear = false;
+ 	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
++	static bool saved_ignore_per_console_loglevel;
++	static bool saved_ignore_per_console_loglevel_forced;
+ 	int error;
  
-+	if (is_printk_ignore_con_level())
-+		flags |= LOG_IGNORE_PER_CON;
+ 	error = check_syslog_permissions(type, source);
+@@ -1915,9 +1917,24 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ 	/* Disable logging to console */
+ 	case SYSLOG_ACTION_CONSOLE_OFF:
+ 		mutex_lock(&syslog_lock);
+-		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
++		if (saved_console_loglevel == LOGLEVEL_DEFAULT) {
+ 			saved_console_loglevel = console_loglevel;
++			saved_ignore_per_console_loglevel = ignore_per_console_loglevel;
++			saved_ignore_per_console_loglevel_forced = false;
++		}
+ 		console_loglevel = minimum_console_loglevel;
++		if (!ignore_per_console_loglevel) {
++			/*
++			 * Remember that this path forced the override, so
++			 * that the saved value is only put back if it did.
++			 * An override which was already set is left alone by
++			 * SYSLOG_ACTION_CONSOLE_ON. Module parameter writes
++			 * don't take syslog_lock, so one made before the
++			 * restore can still be overwritten by it.
++			 */
++			ignore_per_console_loglevel = true;
++			saved_ignore_per_console_loglevel_forced = true;
++		}
+ 		mutex_unlock(&syslog_lock);
+ 		break;
+ 	/* Enable logging to console */
+@@ -1925,20 +1942,42 @@ int do_syslog(int type, char __user *buf, int len, int source)
+ 		mutex_lock(&syslog_lock);
+ 		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
+ 			console_loglevel = saved_console_loglevel;
++			if (saved_ignore_per_console_loglevel_forced)
++				ignore_per_console_loglevel = saved_ignore_per_console_loglevel;
+ 			saved_console_loglevel = LOGLEVEL_DEFAULT;
++			saved_ignore_per_console_loglevel_forced = false;
+ 		}
+ 		mutex_unlock(&syslog_lock);
+ 		break;
+ 	/* Set level of messages printed to console */
+-	case SYSLOG_ACTION_CONSOLE_LEVEL:
+-		if (len < 1 || len > 8)
++	case SYSLOG_ACTION_CONSOLE_LEVEL: {
++		int new_level = len;
 +
- 	if (flags & LOG_CONT) {
- 		prb_rec_init_wr(&r, reserve_size);
- 		if (prb_reserve_in_last(&e, prb, &r, caller_id, PRINTKRB_RECORD_MAX)) {
-@@ -2477,6 +2480,9 @@ int vprintk_store(int facility, int level,
- 			if (flags & LOG_FORCE_CON)
- 				r.info->flags |= LOG_FORCE_CON;
- 
-+			if (flags & LOG_IGNORE_PER_CON)
-+				r.info->flags |= LOG_IGNORE_PER_CON;
++		if (!ignore_per_console_loglevel)
++			pr_warn_once(
++				"SYSLOG_ACTION_CONSOLE_LEVEL is ignored by consoles with an explicitly set per-console loglevel, see Documentation/admin-guide/per-console-loglevel.rst\n");
++		if (new_level < 1 || new_level > 8)
+ 			return -EINVAL;
+-		if (len < minimum_console_loglevel)
+-			len = minimum_console_loglevel;
+-		console_loglevel = len;
+-		/* Implicitly re-enable logging to console */
+-		saved_console_loglevel = LOGLEVEL_DEFAULT;
++		if (new_level < minimum_console_loglevel)
++			new_level = minimum_console_loglevel;
 +
- 			if (flags & LOG_NEWLINE) {
- 				r.info->flags |= LOG_NEWLINE;
- 				prb_final_commit(&e);
-@@ -3217,6 +3223,13 @@ bool printk_get_next_message(struct printk_message *pmsg, u64 seq,
- 	force_con = r.info->flags & LOG_FORCE_CON;
- 	pmsg_load_execution_ctx(pmsg, r.info);
- 
-+	/*
-+	 * Records stored while a sysrq handler runs are not filtered out by a
-+	 * per-console loglevel below console_loglevel.
-+	 */
-+	if (r.info->flags & LOG_IGNORE_PER_CON)
-+		con_eff_level = max(con_eff_level, console_loglevel);
-+
- 	/*
- 	 * Skip records that are not forced to be printed on consoles and that
- 	 * have a level at or above the caller's effective loglevel.
-diff --git a/kernel/printk/printk_safe.c b/kernel/printk/printk_safe.c
-index 32a28f563b13..74726bbd890f 100644
---- a/kernel/printk/printk_safe.c
-+++ b/kernel/printk/printk_safe.c
-@@ -30,6 +30,24 @@ bool is_printk_force_console(void)
- 	return atomic_read(&force_con);
- }
- 
-+/* Context where a per-console loglevel can't filter below the global one */
-+static atomic_t ignore_con_level;
-+
-+void printk_ignore_con_level_enter(void)
-+{
-+	atomic_inc(&ignore_con_level);
-+}
-+
-+void printk_ignore_con_level_exit(void)
-+{
-+	atomic_dec(&ignore_con_level);
-+}
-+
-+bool is_printk_ignore_con_level(void)
-+{
-+	return atomic_read(&ignore_con_level);
-+}
-+
- static DEFINE_PER_CPU(int, printk_context);
- 
- /* Can be preempted by NMI. */
++		mutex_lock(&syslog_lock);
++		console_loglevel = new_level;
++		/*
++		 * If SYSLOG_ACTION_CONSOLE_OFF forced ignore_per_console_loglevel,
++		 * restore the previous setting so per-console loglevels continue
++		 * to work after administrators re-enable logging via syslog().
++		 */
++		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
++			if (saved_ignore_per_console_loglevel_forced)
++				ignore_per_console_loglevel = saved_ignore_per_console_loglevel;
++			/* Implicitly re-enable logging to console */
++			saved_console_loglevel = LOGLEVEL_DEFAULT;
++			saved_ignore_per_console_loglevel_forced = false;
++		}
++		mutex_unlock(&syslog_lock);
+ 		break;
++	}
+ 	/* Number of chars in the log buffer */
+ 	case SYSLOG_ACTION_SIZE_UNREAD:
+ 		mutex_lock(&syslog_lock);
 -- 
 2.56.1
 
