@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796618860;
-	b=UuWN/wQ0FiCnjucGNQfJ9l+nqnEvAUWeJVl04sZOBcPbyIjW4LS14jq9SMZhDi9UBe0g
-	 FfrzC9aISqx9B5uqnkOqqPOIHUJvs5qyYzjRRVJmPJJkWkDCcM6voW8uTXhxb6MKAlwnh
-	 aDTLx34EzFzS+kgzDX/MR/HtAsj2F0xu9cWKgywUlYhEIHQ1wPCt8AxnwF18OQnpGaW8q
-	 nLh0jiykFyJW2xl3jDa/RHSk6DIVjwGg94Kj/9HFV5hXNgodk4wZg07xPPHVLKMZlgjuk
-	 F0VOwhPx+VgrY4B2BlQDgXVC2ZSKPdaLZkak7OoegBR1ceu14ucqaDjx4qJXduBvnhQ==
+	t=1796618893;
+	b=UHh0bxJBMWlHtfnVFPZKg3teYgaAc5Vq/FXKJ6e87JOr6PRAM/0GWoOrcPi8K2Q5Ir4+
+	 x8L++c1MbdPrFnVuH1GTXcIqIIH9ayJHDIjz09TdSjTpWD0OALI9u8kgewL83ze+jSFsL
+	 K/wBf3vfVT2Y5+c0XZ7nd3soK2895YFSh5Xw1zWk4jNxB4cEqdfW9WWXFuDVPBgci3+uJ
+	 h+bH5yn9m2RwWJ21wu7NB3tigZJqdMIkkx0N7+6B7ll4ipfpScefWrgLeGGYWJhShrZAQ
+	 ij5yWNTgSTSOuQmHDHrTP3JBne5WLiMrgRXUDsL70wH7KL13cy2fsM03Yqz76vdwYOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796618860;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796618893;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=pvhN+KLwZf7tr8wjlccrjRGgNfT8UheyckCUL70oiPo=;
-	b=Hj8MJy2cJ598RYYw1g7RRP2kf4JUDzvIT048p4y43bnJ4QR8jPFvUjJ9+Lkf6DKXeENq
-	 aWeu6l5ktQM+sFnPUGALyLTD2N4ayzIsApt0xD5+TRN+Vx9pDZu9kf7El0gBbES8vBNR7
-	 yyaTu0iRPi07SoHiw7IRM7Xa68MO/sJIaIb0aOnw2MrYvyi9eSgnJxaqKKvqRMHXvZcki
-	 GtGk1uC8bPxT1Q3j7ME8hTCitVT+FfS4AtbL3GlwWIc74IBRRta8P4Np89OhjUHN7Mf/p
-	 1/PSfLG0VNx0bDOUgwntqJjtJkGMZ+VXnbK9anWDeFm1/Kx+bOeY2KT5K7p4S8U7xkQ==
+	bh=v2LoRQ6DUe5/rUo9waGdqyKLg7YOPbnAUmKNdzH5OfE=;
+	b=msaQTFvrlWe6p+a/+qi+Do/MJBol4Na16AIzEwy7/rSN3wFu9fzrVE86frCE2I2xSp6y
+	 pWcHuD7Bdvd9KoszVIcfDzsoSrZ2qOtqkRFk3pXN46Mtxg+pn+ev8saQjJIeZbHx9Oq0C
+	 8Cr1yAK/SkfrwbLlcNqUD1+OIl5LVjbRA+yVahqUVRgm+t5EoN6QnK74vlXt1+xj4aKpW
+	 dro1kbaTVZRZz8GZaMAa7VgyaoqRqwqHupCoFieoEAOBx4ocfOLdkO+5MvQKTr3HOW5CX
+	 sMORwfTRJwt2eu2DtxvWd0qdZNkRyQaqBUO/+/g0BiReq4SiG2wvbHmva1fHxUiC+DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDBFYIgx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmDcI4xV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B36B0606A31D
-	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58D1D606A31F
+	for <printk@lists.linux.dev>; Mon,  7 Dec 2026 04:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NDBFYIgx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E34971F00936;
-	Mon,  7 Dec 2026 04:47:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmDcI4xV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6835B1F00936;
+	Mon,  7 Dec 2026 04:48:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796618860;
-	bh=pvhN+KLwZf7tr8wjlccrjRGgNfT8UheyckCUL70oiPo=;
+	s=k20260515; t=1796618893;
+	bh=v2LoRQ6DUe5/rUo9waGdqyKLg7YOPbnAUmKNdzH5OfE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NDBFYIgxmNm/7DNT9hycSQlxobCHGsbNLqv+AgyRkzcOZ0l8tqY5ve0cWq9dwW5uo
-	 9MP3msRFvPJhL/5yJQFCroUZJw+mMe79Oo2rTxvkuG6JHNxCCaCt8VNFcDNoX+yp/g
-	 M3OccUqweyY3edzG+fncoiwXs3SLBAfkhjtily9ifRp/1A7E88RvjuG7YXmqQfkpRH
-	 aWR+qg1E5+j/Uh1tl9ShaQ4jm9i3wYutzOqgIYKJAlbxsMHS3XvcboI3cNB0mDN9oc
-	 sMln6BQeoxQG2JsZ+4bR7a+ydlEsEmTvlQHkUeajoctApQ+E0Y+oCYVNnaGO8ZtWSE
-	 r1djlYWKV7W6A==
-Message-ID: <sashiko-outbox-253289@kernel.org>
+	b=TmDcI4xVB8V+f3q/LWM1B4q7dgI6XGPhqjhVRQLWK5srXXeQzZ9zvUVK8R/QzFr4z
+	 aKGDzlQAnORr1TSDfad7w6vJPT9lRxYJnGPF9+FTm4IIhdAMs8Bc/bkWiXLw1uucmj
+	 vYJFnEwgJ1QwuTojJmTT+V6k+WR51KoTMxggfzXAm6WYwcwGhlO453yb/sIrOWRZXa
+	 Cpl2f8sJ821FiKcTFCT3IGSxZyEOiYRgPogk+mJ15ZYKXNDKTocLZ/alkVKY1PUQe3
+	 7eVevZyXDzWXR5GHB18X9wpvcd1DVaYTesJFe72iLOz0hApcwrWLfzWUcW0Sg1xle/
+	 IHgfGctJyjymA==
+Message-ID: <sashiko-outbox-253291@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 10/18] printk: Don't filter sysrq output below the
- global loglevel
+Subject: Re: [PATCH v9 01/18] printk: console: Add a sysfs class device for
+ each console
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Chris Down" <chris@chrisdown.name>, "Petr Mladek" <pmladek@suse.com>
 Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Steven
@@ -50,12 +50,12 @@ Cc: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Sergey Senozhatsky" <sen
  Uytterhoeven" <geert@linux-m68k.org>, "Tony Lindgren" <tony.lindgren@linux.intel.com>, kernel-team@fb.com, "Joel
  Granados" <joel.granados@kernel.org>, printk@lists.linux.dev, "Breno Leitao" <leitao@debian.org>, "Xuanqiang
  Luo" <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-In-Reply-To: <2a96c255bb6d8f7faf326e03f4c258dc829bde45.1796617059.git.chris@chrisdown.name>
+In-Reply-To: <51e3446f4d697c455d311aecf3aebd456db621fe.1796617059.git.chris@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <2a96c255bb6d8f7faf326e03f4c258dc829bde45.1796617059.git.chris@chrisdown.name>
+ <51e3446f4d697c455d311aecf3aebd456db621fe.1796617059.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 04:47:39 +0000
+Date: Mon, 07 Dec 2026 04:48:12 +0000
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -65,100 +65,169 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] tty: sysrq: deferred workqueue handlers miss
-  LOG_IGNORE_PER_CON tagging
-- [Low] printk: printk_delay() ignores is_printk_ignore_con_level()
-  override
+- [Medium] printk: register_console() creates classdev before removing
+  bootconsoles
+- [Medium] printk: sysfs device name collision for duplicate console
+  name and index
+- [Low] printk: unnecessary device.h include in console.h and open-coded
+  teardown
+- [Low] printk: missing lockdep assert and locking doc in
+  console_register_device()
+- [Low] printk: redundant console_srcu_read_lock() in
+  console_setup_class()
 --
 
-commit 33bfa64ec23fcfdac6574e40473a78c06e33f88e
+commit 3fcd59497701d20f6277eb51b847aecf6b7116ce
 Author: Chris Down <chris@chrisdown.name>
 
-printk: Don't filter sysrq output below the global loglevel
+printk: console: Add a sysfs class device for each console
 
-This commit adds a LOG_IGNORE_PER_CON record flag and tags records stored
-during __handle_sysrq() so consoles use at least console_loglevel as their
-effective loglevel when printing them.
+This commit adds a "console" sysfs class and registers a class device at
+/sys/class/console/<name><index>/ for each registered console, creating
+devices for early consoles during printk_late_init().
 
-> diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
-> index c2e4b31b699aa..2632617bc3af0 100644
-> --- a/drivers/tty/sysrq.c
-> +++ b/drivers/tty/sysrq.c
+Link: https://lore.kernel.org/r/87fqxskdpl.fsf@jogness.linutronix.de
 
-[ ... ]
-
-> @@ -596,7 +597,11 @@ void __handle_sysrq(u8 key, bool check_mask)
->  	 * provide the user with positive feedback.  We do not simply emit this
->  	 * at KERN_EMERG as that would change message routing in the consumers
->  	 * of /proc/kmsg.
-> +	 *
-> +	 * The records stored while the handler runs are also tagged, so that a
-> +	 * per-console loglevel can't filter them below console_loglevel.
->  	 */
-> +	printk_ignore_con_level_enter();
->  	printk_force_console_enter();
+> diff --git a/include/linux/console.h b/include/linux/console.h
+> index df23148987eeb..20b431e66cdd7 100644
+> --- a/include/linux/console.h
+> +++ b/include/linux/console.h
+> @@ -16,6 +16,7 @@
 > =20
->  	op_p =3D __sysrq_get_key_op(key);
-> @@ -634,6 +639,7 @@ void __handle_sysrq(u8 key, bool check_mask)
->  	rcu_read_unlock();
->  	rcu_sysrq_end();
-> =20
-> +	printk_ignore_con_level_exit();
->  	suppress_printk =3D orig_suppress_printk;
->  }
+>  #include <linux/atomic.h>
+>  #include <linux/bits.h>
+> +#include <linux/device.h>
+>  #include <linux/irq_work.h>
+>  #include <linux/rculist.h>
+>  #include <linux/rcuwait.h>
 
-[Severity: Medium]
-Do deferred sysrq workqueue handlers miss LOG_IGNORE_PER_CON tagging?
+[Severity: Low]
+Can this use a forward declaration of struct device instead of pulling
+linux/device.h into every user of linux/console.h?
 
-__handle_sysrq() calls printk_ignore_con_level_exit() as soon as
-op_p->handler() returns.  When sysrq_handle_showallcpus() falls back to
-schedule_work(&sysrq_showallcpus), sysrq_showregs_othercpus() ->
-showacpu() runs after ignore_con_level has returned to 0.
-
-As a result, the local CPU backtrace is tagged while remote CPU
-backtraces are stored without LOG_IGNORE_PER_CON and dropped on consoles
-with a per-console loglevel quieter than console_loglevel.
+struct console only adds a struct device *classdev pointer, and
+console.h already forward-declares other pointer-only types.  Moving the
+device_unregister() teardown in unregister_console_locked() into a
+console_unregister_device() helper in kernel/printk/sysfs.c (with a
+!CONFIG_PRINTK stub in internal.h) would also avoid compiling that
+unreachable teardown path into printk.c when CONFIG_PRINTK is disabled.
 
 [ ... ]
 
 > diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-> index 0fd263eeb860b..8437b8b1dbaeb 100644
+> index 5dbcf8a9909bb..284c1824db228 100644
 > --- a/kernel/printk/printk.c
 > +++ b/kernel/printk/printk.c
+> @@ -4209,6 +4209,7 @@ void register_console(struct console *newcon)
+>  	if (use_device_lock)
+>  		newcon->device_unlock(newcon, flags);
+> =20
+> +	console_register_device(newcon);
+>  	console_sysfs_notify();
+> =20
+>  	/*
+
+[Severity: Medium]
+Can calling console_register_device(newcon) before the bootconsole
+unregistration loop leave a real console without a sysfs class device?
+
+When a real console's probe is deferred past printk_late_init(), a
+non-__init bootconsole such as early_con for liteuart stays registered
+and receives /sys/class/console/liteuart0 in console_setup_class().
+
+When the real liteuart_console then registers, console_register_device()
+calls device_add() before unregister_console_locked() removes the
+bootconsole.  device_add() fails with -EEXIST and clears
+newcon->classdev right before the bootconsole's class device is deleted.
+
+Calling console_register_device(newcon) after the bootconsole
+unregistration loop under console_list_lock() would avoid this collision.
 
 [ ... ]
 
-> @@ -3217,6 +3223,13 @@ bool printk_get_next_message(struct printk_message=
- *pmsg, u64 seq,
->  	force_con =3D r.info->flags & LOG_FORCE_CON;
->  	pmsg_load_execution_ctx(pmsg, r.info);
-> =20
+> diff --git a/kernel/printk/sysfs.c b/kernel/printk/sysfs.c
+> new file mode 100644
+> index 0000000000000..f593b9eee830f
+> --- /dev/null
+> +++ b/kernel/printk/sysfs.c
+
+[ ... ]
+
+> +void console_register_device(struct console *con)
+> +{
 > +	/*
-> +	 * Records stored while a sysrq handler runs are not filtered out by a
-> +	 * per-console loglevel below console_loglevel.
+> +	 * We might be called from register_console() before the class is
+> +	 * registered. If that happens, we'll take care of it in
+> +	 * printk_late_init.
 > +	 */
-> +	if (r.info->flags & LOG_IGNORE_PER_CON)
-> +		con_eff_level =3D max(con_eff_level, console_loglevel);
-> +
->  	/*
->  	 * Skip records that are not forced to be printed on consoles and that
->  	 * have a level at or above the caller's effective loglevel.
+> +	if (!console_class_registered)
+> +		return;
 
 [Severity: Low]
-Should printk_delay() and suppress_message_printing_everywhere() also
-account for is_printk_ignore_con_level()?
+Should console_register_device() assert
+lockdep_assert_console_list_lock_held() and document the
+console_list_lock() requirement in its kernel-doc?
 
-printk_delay() returns early when !is_printk_force_console() and
-suppress_message_printing_everywhere(level) is true, without applying
-the console_loglevel floor used here.
+Other console_list_lock()-protected helpers in printk.c and nbcon.c
+assert the lock, and this function relies on it to serialize
+console_class_registered and con->classdev updates.
 
-When every console has a quieter per-console loglevel and a caller
-passes an explicit level (such as __dev_printk() -> dev_printk_emit())
-during a sysrq handler, configured printk delays are skipped even though
-the record is printed.
+[ ... ]
+
+> +	if (dev_set_name(con->classdev, "%s%d", con->name, con->index)) {
+> +		put_device(con->classdev);
+> +		con->classdev =3D NULL;
+> +		return;
+> +	}
+> +
+> +	/*
+> +	 * This class device exists solely to expose attributes and does not
+> +	 * control physical power states. Power is managed by the
+> +	 * underlying hardware device. Disable PM entirely to prevent the
+> +	 * creation of confusing and unused power sysfs attributes.
+> +	 */
+> +	device_set_pm_not_required(con->classdev);
+> +
+> +	if (device_add(con->classdev)) {
+> +		put_device(con->classdev);
+> +		con->classdev =3D NULL;
+> +	}
+
+[Severity: Medium]
+What happens here when two distinct registered consoles share the same
+name and index?
+
+register_console() only checks for duplicate struct console pointers.
+drm_log_register_console() allocates one struct console per DRM device
+with name "drm_log" and index -1 (resolved to 0), so multi-GPU systems
+register multiple drm_log0 consoles.
+
+On the second console, device_add() -> sysfs_create_dir_ns() hits
+sysfs_warn_dup() and returns -EEXIST, leaving classdev =3D NULL.  If the
+first console later unregisters, /sys/class/console/drm_log0 disappears
+while the second console remains active.
+
+[ ... ]
+
+> +	console_list_lock();
+> +	console_class_registered =3D true;
+> +	cookie =3D console_srcu_read_lock();
+> +	for_each_console_srcu(con)
+> +		console_register_device(con);
+> +	console_srcu_read_unlock(cookie);
+> +	console_list_unlock();
+
+[Severity: Low]
+Is console_srcu_read_lock() needed here when console_list_lock() is
+already held?
+
+console_list cannot change under console_list_lock(), and
+for_each_console(con) is used for the other console_list_lock()-protected
+walks.  Using for_each_console(con) drops cookie and avoids holding an
+SRCU read-side critical section across sleeping device_add() calls.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796617059.gi=
-t.chris@chrisdown.name?part=3D10
+t.chris@chrisdown.name?part=3D1
