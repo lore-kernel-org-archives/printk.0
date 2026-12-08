@@ -1,95 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796754705;
-	b=l8ceKf4rszMpXsVg30kZZJPji5jD0d9BMa/8lDb4QXOWCpL3Eanc4oMJl5C3QPCWBPF/
-	 HQPDMpFD9C3QTDBK6NqwD4VZ3Y3RNWxd8xu1onEsfl5CE6NBKma5PLSbV7GE9URAemKyM
-	 eiCnPSGrr3BTXSkF6zuQzOVDWaB1OFUs6NKb7pHz+3v/afA39eSS60kEf5NbYYUNpTnie
-	 q1nHtyNJy7pbZu51QRRPf2dYeMNgUm5QN7AC7ypnNVA5aEA820heS42zOqgidb18/T/A5
-	 98wUpgDsgQQR79hQT0N1pH2EgXKvwGtyzQuhbXYTOk/vl+DsCSaYCo00/SQu4/YZsCQ==
+	t=1796763349;
+	b=fuYldp7INvDwI7RPP4VxXe4hvcTiT++lw2eaPfVHR7t0PivN+oFbt0sKQegQskoCrQUj
+	 iucgKbEHt8qwx0cRvdtL4RPW6q+CM7TRli0F1ykrA/uDCYJOyi1fvBI3Foy9TOzIL8z9r
+	 Rfe+7x4NkVFUmcOQJxpRamJwzFETdpLmU3aANl78iQb+Y2/EndszEJ7gw42kXtMebA0UX
+	 aEKUw/zQG3UZXmrVOO+a8+BxczNaUcAH/89+aMqv9x5rTLYbkvatDsRQf6nAQAvW7ZJoL
+	 Ji9z6MVm28EEhAhSe8Mq0FegpxoBA2tBe2Ls3u5ZUmoJ6ZxM4BWgW7hDBO/cnTLdJOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796754705;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796763349;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4WWx8ukpt8KUMdcqfwTsfMrH10nr/n0VfNdfQcah9Uc=;
-	b=ZHnj4jV1KOLoJrGUGF19Yj1d0/RmJT2YPodO6mB5nONID5aNDBT6qedjAaDEjyAlaEXR
-	 10GX5H6bTvEp3uWRCy/aHBTw0lXtDqtpF+tQoa9ffRapjHwbSdx9KHDqCHXBqojwI8b/4
-	 lpope2FuYTbgiFV09JCZDcDHEvYq8ikp0LmmoN6i7AVriszEfEJrXYJuvQiCVzxta3kGa
-	 4tMa0N55h5cIbcRcdKshkjvLg97VeyTID+MFjq5l6wVlyE0fu6mE993ra/1vRyjjy1Jcs
-	 RiEvvt7mVtQL3xa72FwMhNb0Lmv5s0+4MTH2nQ1ZOE6DxjKYsb2t6qZmWLPrQiwEGjw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=rOKaFzJUhm3CNr300i52DIOVz/1ODwF9nP+N8eZJPSY=;
+	b=NKBB6eqesZz/nWMcEBKhIo9dmKazOJfaeN6DpUSCM17f0lKAdrWiGnvZJJHMEmyxIS4V
+	 fhfl6n3haIZRbKuhYUpOBD7I96UVkTc25eLqP3eDyBIXYB4CJj5UWjql9iAil6EXq9er+
+	 9uct1vFELbUXMhgbRlizAq7NScKJum2Qu2WNwavHrqsKUkZTejbv8DMyGnpnWOaeZ3vmQ
+	 k6G9K0YhKy3cbdd3C8ZF+29iDD0U5ifndXol5tW6SqApsNh+NrmRK7P0J6G06lNlxaegf
+	 rCeqUAUoo4IPEyESgjTO3sdLNqi/mKgi+9Y0xBmrcr/+Dvd/1oi8rntqhchnMA0OfwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YDQv3yfJ;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=cAbtaGDu;
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465F4606A334
-	for <printk@lists.linux.dev>; Tue,  8 Dec 2026 18:31:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 465F4606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC4A606A32F
+	for <printk@lists.linux.dev>; Tue,  8 Dec 2026 20:55:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CC4A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YDQv3yfJ
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so965015e9.1
-        for <printk@lists.linux.dev>; Tue, 08 Dec 2026 10:31:44 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=cAbtaGDu
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b360828905so2951927b3.2
+        for <printk@lists.linux.dev>; Tue, 08 Dec 2026 12:55:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796754703; x=1797359503; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=chrisdown.name; s=google; t=1796763348; x=1797368148; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=4WWx8ukpt8KUMdcqfwTsfMrH10nr/n0VfNdfQcah9Uc=;
-        b=YDQv3yfJB7yLleBnBBOmEv66ZO/nMPyh+6BwsB1hdSt11Qim8Z46aG0x2FONwQycd0
-         mE2zukY3TxvggIOCraiM9KxV06Q1EDp4uYZYtFw0a0WqG1MH9PuobwagwUkfj0ZBiTO8
-         VakJZFyCkSdHSGfQ1C8TPbn3CBqTZQPlbXxKLD9gBTeFD2ZXYI9lQkP6Y4XJvbgxtQh8
-         wwBNMkClaIztkCmWWzmFNobmrs2n6EBAGEmMZDjgmTzD9j0uc7HJ96qi+NTOF3DrZwlU
-         7lXVjgToDE4muVKx56A/CKGMGW6gn0j3oNAqlwUFPW1wOopuVXDHhwrFSxguBDsOO9n1
-         dkPw==
+        bh=rOKaFzJUhm3CNr300i52DIOVz/1ODwF9nP+N8eZJPSY=;
+        b=cAbtaGDutASWQVQ3/njyyPSnRn8hlfmhewOFqYesnS259hhX5xajlq3qJdHa+J7zkh
+         O3gtp/rckbCl1VLJcKShLGlh2F8GjeRWvOHi0s2rJIENRxBlWKl3ASwRJn4/pgIWHB6r
+         Gl9s/gc/AuXKowai5p1huF5nla4guqGfnfsQY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796754703; x=1797359503;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796763348; x=1797368148;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4WWx8ukpt8KUMdcqfwTsfMrH10nr/n0VfNdfQcah9Uc=;
-        b=Qz+rlU8DIc0ITsUZOl8Q+g7P3eMyGFhNkUQoQzJYbBEyJoc68IVOCcz1fYsd1mD5JR
-         gnAB1F0z7G/Qt0Ycpg/SgYhJ+MXHiz3sDYBTH8TdPsqShsi2AimNkaoTSpo5J30ASm3j
-         fs8E5XfP76ul8BA0w41Hlcw4mY8lVEokr+ttko55Qp/SZAdKt7DZj71hjxwozUo5d3IB
-         iV//No3tCYVAILiZHiDr2ony/LwwuPMrNOCv32jiuVxV7WooaXnnHInZhoKQnDnBlcmU
-         DGryfT64Qe2xiKkX9KoZdIH9QEybR2LuDpPbpfCoCQxqBDqkzPRVW+EBi4ftQee7higt
-         Zaxg==
-X-Gm-Message-State: APuU4Z874CrX0u7ZNT071cAUzj/q58hEn3xcDFN3cwc2lG02+lASLU5J
-	pp1kcGHuPT2c37AwRPu7FAcUQF793tL5LA1bUSROMzPb10xV81qjJsVZKLnwDngzCJE=
-X-Gm-Gg: AZFdTZfRIi9KHtskyYU8pbDoDpvfBI3Dns48BRSmlHvtkQWDqio5XnjwhmAQkJ9+Tn8
-	bUvyUD3+f36yovNFR6bby7Nu/fmTsuKP0eyow1D/7CCkDcWpEApzHorXvnAZ7PKNkAj9RWWBEsH
-	VgY68VTS/eDXvF7NLYdhbW5H9xHmhxLmKSgl6Ym4x5e8lYUJjLizTdQRhclbChc7197ANdeE4Nj
-	0ll/D6dRkQTvF7lQHywM33heBbiLPNgW6XzP8Xb/KsVIOPRs+BboeVi9DJQ3RowqjAfbXuWt5G+
-	2HPU/Q5aNZ0dP35kPiuOoN59olaMsart+U6z//H9W4P9FArAMSVFfyuvUMqvbWYnkxLxnRw5tL2
-	qWHwkPNjg6oXAHN+xzpVghCQlnAmaycLNJOmKItwLRP6+6s3vd1xMeP2EzbmX6QXGgf7ygyQPku
-	Ug48BtfATlLRWblD7WhR9twm4attuo8Ug7vNIaJv9YbbCb20PW3321CPBwLz1f8ylvcsCoAOvYF
-	FxD/pG+fc7Q0xgenwp+MPS+4LbNuCFyWJG9uXuJXhjD1lfLWhlYUDUuqmhIJaLfgzxCAPCR65Io
-	sIJZA71xWJLYib+17qUM+nhsS/tgC9tAp+O68xpvs2G+m9AhSwU=
-X-Received: by 2002:a05:600c:5022:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bc0ed33184mr4581185e9.15.1796754702588;
-        Tue, 08 Dec 2026 10:31:42 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0ecb0116sm4280075e9.9.2026.12.08.10.31.41
+        bh=rOKaFzJUhm3CNr300i52DIOVz/1ODwF9nP+N8eZJPSY=;
+        b=JbnbGyluKWUPOLX8KyJpDczngUqYei7ipNb0VdquFNXl0pPMnm39t3uSDCw3qzvbPn
+         D6UY5Dv0JbbrleV//g1uPD8LOdIlfk105EgqNgdtRbLQn34CSBP5MDrZ199/fcBoEF0v
+         eP+yQtqHPcB0Ckfn9Mpoc5iY4ibKOYO1cSpCPh+JVJ4XO0qsJhEPn7hzpXNJNG0Mdy77
+         23lmZIb0ZdQ+Je3iF0hdQ+aZofPSFrC4CyM9vSPYx38bsGQCd9QJq09/5KY0UBonLHG6
+         CGINvPXnwQVZnhzObuUmjlmHSfO2rI8p2XJmUprpG8x3He6hqo7SxyjEwIaQBaaZYpiX
+         s9Mw==
+X-Forwarded-Encrypted: i=1; AL+hErGLrspQAMItSyT23ZrAEVrnIHCZ5g+D5Q37OOkeSjJ1dOpMUlxD35uxVkhq0dFeodCNBTHo6UY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFN00y2/pi45gBfKhWvSySRy3G8imKaZh/8F3Zt+oTUxyeErexy
+	MVkU6TgpEPeUwrkm8aFQERDqDl7MRLs63ALaOD3TsCKAlLZnc5lGClmqCTC3V3YKftU=
+X-Gm-Gg: AZFdTZeTIEFBa9VQ5pn4Q5WRdP+7YTbQGEJCyXDPKuZ7MLUQed1t9TTLjAdgilRbsyG
+	T7fShz087dcs3X+g1Trw2WkjwEN8ERO3WdkaIVBAU1XqE6yFOyjiRUVNhIpNODzBJVbF1s0sBQ2
+	WWe/EQZL7PrCwQM75h1FFNqPADkN/TSes0piGSDrjNra5LBnqwDP5imI92+i0b8jmSDetoIF+Db
+	O23tSHvwiIDBTmssZq2+NA9hSO9KMfg/t9qPv1AsrokvxrCTvRA5ANGLLidlr49zronwnI9IFHE
+	IcY6UzDCZNFDvL/++w02t9H5YFb+KrOB/+QTRwqbJMyl/HKIHRwGt2HJRW63eMIdPu0fqvMhfRv
+	Pi7qOn7PDDKdq63KTglQA7JYcImAK2iMffT/lcRbRX9ikfWC/hioDL/QU+chzZIMu1+OAQGFV4e
+	GsTAq8UGq3ccNumoKCHNaNZ8wNGebQ1JGAQOi7C9IdtV0+bEzM2spbUnUwLCItGodklq5/92ciJ
+	7QvZlUUN9seFiPngUNeCJNQNaWPg/nouHHzI1kso013dWu3AoZiLF3M4+FESWQx7fqi/LG3yYiM
+	onYBfjxbK58cKI98VFLmEd5a/M5U1JNKB/oh81R3tDQ1caybAwO7MZ62y2qqaFI7M6Rhweoh7Mp
+	ReKdLIKrgYdHyI4B4Q4fH0axraK5wxJld8335qlB/WKf4FV2wgX8jdD5fA5CFMYSrYxZPdiM8qD
+	yGM0vvPO1FKDe8/UJleRn3HWTYZHs2JgvVLRQqBFvDf5psLT3043GgwGCNbaaBcIYeoMls24YDS
+	enyUm/avE9w5JrXywWk5n5uOomobNnOOBWnIkeg
+X-Received: by 2002:a05:690c:dc8:b0:8b0:a957:80d4 with SMTP id 00721157ae682-8b735a974b6mr2154437b3.20.1796763348410;
+        Tue, 08 Dec 2026 12:55:48 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7366dec83sm1078207b3.36.2026.12.08.12.55.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 10:31:41 -0800 (PST)
-Date: Tue, 8 Dec 2026 19:31:39 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-Cc: printk@lists.linux.dev, John Ogness <john.ogness@linutronix.de>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	linux-kernel@vger.kernel.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>, stable@vger.kernel.org
-Subject: Re: [PATCH v1] printk: clear saved_console_loglevel on
- /proc/sys/kernel/printk writes
-Message-ID: <axhNCyVB6UzOxJe9@pathway.suse.cz>
-References: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
+        Tue, 08 Dec 2026 12:55:47 -0800 (PST)
+Date: Tue, 08 Dec 2026 15:55:45 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
+Cc: pmladek@suse.com, john.ogness@linutronix.de, rostedt@goodmis.org,
+ senozhatsky@chromium.org, printk@lists.linux.dev, leitao@debian.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] proc: consoles: Stop repeating the last console when the
+ list changes between reads
+In-Reply-To: <axgt7TJnJyaQZnia@ashevche-desk.local>
+References: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
+ <axe8fqVW2WhYbG2V@ashevche-desk.local> <axgodAGroPsmHVpK@chrisdown.name>
+ <axgt7TJnJyaQZnia@ashevche-desk.local>
+Message-ID: <axhu0ddLI5b_Xtn3@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -101,227 +103,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127071548.333115-1-xuanqiang.luo@linux.dev>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Fri 2026-11-27 16:15:48, Xuanqiang Luo wrote:
-> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> 
-> When console logging is temporarily disabled via syslog(2)
-> SYSLOG_ACTION_CONSOLE_OFF (e.g., "dmesg -D" or Plymouth during boot),
-> do_syslog() stores console_loglevel in saved_console_loglevel and later
-> restores it on SYSLOG_ACTION_CONSOLE_ON (e.g., "dmesg -E" or
-> plymouth-quit).
->
-> Commit 1aaad49e856c ("printk: Restore previous console_loglevel when
-> re-enabling logging") clears saved_console_loglevel on
-> SYSLOG_ACTION_CONSOLE_LEVEL ("dmesg -n") so an explicit loglevel update
-> implicitly re-enables console logging. However, /proc/sys/kernel/printk
-> uses proc_dointvec() directly and leaves saved_console_loglevel stale.
-> If systemd-sysctl sets kernel.printk (e.g., "4 4 1 7") while console
-> logging is disabled during boot, a later SYSLOG_ACTION_CONSOLE_ON
-> silently overwrites console_loglevel back to the old saved value (e.g.,
-> 7), flooding slow serial consoles with notice/info messages.
->
-> Move saved_console_loglevel to file scope and wrap proc_dointvec() in
-> printk_sysctl_set_loglvl() to reset saved_console_loglevel to
-> LOGLEVEL_DEFAULT on successful writes
+Andy Shevchenko writes:
+>I refer to this case 00ee22c28915 ("PM / wakeup: Use seq_open() to show wakeup
+>stats"). Yes, I see that here we use procfs and it has some differences, but
+>the question still stands: Are we sure the same condition may not happen here?
 
-This is good.
+Aha, so your concern is that with seq_read_iter() allocation under
+fragmentation could be very slow right?
 
-> , while leaving it intact on reads,
-> empty/invalid writes, and non-zero-offset writes ignored under
-> SYSCTL_WRITES_STRICT. Because /proc/sys/kernel/printk always writes
-> starting at console_loglevel, valid offset-0 writes clear
-> saved_console_loglevel even when re-writing the current loglevel (e.g.,
-> kernel.printk = "1 4 1 7"), matching SYSLOG_ACTION_CONSOLE_LEVEL
-> semantics (at the cost of also clearing it if a caller rewrites
-> console_loglevel solely to adjust later fields).
+If so yes, it does look like that is possible. Ok then, in v2 I will keep
+the seq_operations so a read only ever needs one page. Although we should
+avoid how they did it there, since that brings back the same problem :-)
 
-This is a lot of words which are hard to follow. It might be enough to
-say that the saved value is cleared only when a new one is set.
+I guess I will have c_start() find its place again from the last console it
+showed rather than counting entries from the head of the list.
 
-> Serialize saved_console_loglevel and console_printk[] updates across
-> do_syslog() and /proc/sys/kernel/printk with a dedicated
-> console_loglevel_lock mutex
+Thanks!
 
-Using mutex for synchronizing few assigments look like an overkill.
-Sleeping locks are typically used to synchronize non-trivial
-operations.
-
-Simple spink_lock would be better.
-
-> (using READ_ONCE/WRITE_ONCE for console_loglevel to match proc_dointvec())
-
-This does not explain why READ_ONCE/WRITE_ONCE is there. On the 1st
-look, using READ_ONCE/WRITE_ONCE in a code synchronized by mutex
-does not make much sense.
-
-On the 2nd look, the READ_ONCE/WRITE_ONCE actualy make sense
-because console_loglevel is read without taking any
-locks in several other code paths, especially in
-suppress_message_printing(). So, this is the reason and this is
-also why proc_dointvec() uses the READ_ONCE/WRITE_ONCE.
-
-> , keeping syslog_lock scoped
-> to ringbuffer reader state and avoiding contention or lock-ordering
-> dependencies with syslog readers and console registration.
-
-> --- a/kernel/printk/printk.c
-> +++ b/kernel/printk/printk.c
-> @@ -1737,11 +1737,17 @@ static void syslog_clear(void)
->  	mutex_unlock(&syslog_lock);
->  }
->  
-> +/*
-> + * Protects @saved_console_loglevel and serializes syslog(2) and
-> + * /proc/sys/kernel/printk updates to console_printk[].
-> + */
-> +static DEFINE_MUTEX(console_loglevel_lock);
-> +static int saved_console_loglevel = LOGLEVEL_DEFAULT;
-> +
->  int do_syslog(int type, char __user *buf, int len, int source)
->  {
->  	struct printk_info info;
->  	bool clear = false;
-> -	static int saved_console_loglevel = LOGLEVEL_DEFAULT;
->  	int error;
->  
->  	error = check_syslog_permissions(type, source);
-> @@ -1782,26 +1788,32 @@ int do_syslog(int type, char __user *buf, int len, int source)
->  		break;
->  	/* Disable logging to console */
->  	case SYSLOG_ACTION_CONSOLE_OFF:
-> +		mutex_lock(&console_loglevel_lock);
->  		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
-> -			saved_console_loglevel = console_loglevel;
-> -		console_loglevel = minimum_console_loglevel;
-> +			saved_console_loglevel = READ_ONCE(console_loglevel);
-> +		WRITE_ONCE(console_loglevel, minimum_console_loglevel);
-> +		mutex_unlock(&console_loglevel_lock);
-
-Sigh, this is rather complicated. An easier solution might be to
-introduce a variable similar to "ignore_loglevel", e.g.
-
-static bool __read_mostly force_minimum_loglevel;
-
-Then this code can be as simple as:
-
-	case SYSLOG_ACTION_CONSOLE_OFF:
-		force_minimum_loglevel = true;
-		break;
-
-
->  		break;
->  	/* Enable logging to console */
->  	case SYSLOG_ACTION_CONSOLE_ON:
-> +		mutex_lock(&console_loglevel_lock);
->  		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
-> -			console_loglevel = saved_console_loglevel;
-> +			WRITE_ONCE(console_loglevel, saved_console_loglevel);
->  			saved_console_loglevel = LOGLEVEL_DEFAULT;
->  		}
-> +		mutex_unlock(&console_loglevel_lock);
->  		break;
-
-This could be:
-
-	case SYSLOG_ACTION_CONSOLE_ON:
-		force_minimum_loglevel = false;
-		break;
-
-
->  	/* Set level of messages printed to console */
->  	case SYSLOG_ACTION_CONSOLE_LEVEL:
->  		if (len < 1 || len > 8)
->  			return -EINVAL;
-> +		mutex_lock(&console_loglevel_lock);
->  		if (len < minimum_console_loglevel)
->  			len = minimum_console_loglevel;
-> -		console_loglevel = len;
-> +		WRITE_ONCE(console_loglevel, len);
-
-The WRITE_ONCE is good. But it is should be added in a separate patch.
-
->  		/* Implicitly re-enable logging to console */
->  		saved_console_loglevel = LOGLEVEL_DEFAULT;
-
-The variable saved_console_loglevel won't be needed anymore.
-
-> +		mutex_unlock(&console_loglevel_lock);
->  		break;
->  	/* Number of chars in the log buffer */
->  	case SYSLOG_ACTION_SIZE_UNREAD:
-
-Then we could update
-
-static bool suppress_message_printing(int level)
-{
-	int check_console_loglevel;
-
-	/* ignore_loglevel has historically the highest priority */
-	if ((unlikely)ignore_loglevel)
-		return false;
-
-	if ((unlikely)force_minimum_loglevel)
-		check_console_loglevel = minimum_console_loglevel;
-	else
-		check_console_loglevel = READ_ONCE(console_loglevel);
-
-	return level >= use_console_loglevel;
-}
-
-> @@ -1855,6 +1867,34 @@ SYSCALL_DEFINE3(syslog, int, type, char __user *, buf, int, len)
->  	return do_syslog(type, buf, len, SYSLOG_FROM_READER);
->  }
->  
-> +#ifdef CONFIG_SYSCTL
-> +int printk_sysctl_set_loglvl(const struct ctl_table *table, int write,
-> +			     void *buffer, size_t *lenp, loff_t *ppos)
-> +{
-> +	loff_t pos = *ppos;
-> +	int old_loglevel;
-> +	int err;
-> +
-> +	if (!write)
-> +		return proc_dointvec(table, write, buffer, lenp, ppos);
-> +
-> +	mutex_lock(&console_loglevel_lock);
-> +	old_loglevel = READ_ONCE(console_loglevel);
-> +	err = proc_dointvec(table, write, buffer, lenp, ppos);
-> +	/*
-> +	 * Implicitly re-enable logging to console. Under SYSCTL_WRITES_STRICT,
-> +	 * non-zero-offset writes return 0 without updating table->data, so
-> +	 * require either offset 0 or an observed console_loglevel change.
-> +	 */
-> +	if (!err && *lenp &&
-> +	    (!pos || READ_ONCE(console_loglevel) != old_loglevel))
-
-Why "!pos"? IMHO, the handler is allowed to skip spaces when
-SYSCTL_WRITES_LEGACY is used. I think that ("!err" && "*lenp") check
-should be enough to make sure that some values were updated.
-
-Also I would skip the comparison of old_loglevel value.
-I would assume that a successful write disables the forced minimum_loglevel.
-
-> +		saved_console_loglevel = LOGLEVEL_DEFAULT;
-> +	mutex_unlock(&console_loglevel_lock);
-
-We will still need this helper function. But I would just do something like:
-
-	err = proc_dointvec(table, write, buffer, lenp, ppos);
-
-	/*
-	 * Successful write implicitly re-enables logging to the console.
-	 * Under SYSCTL_WRITES_STRICT, non-zero-offset writes return 0
-	 * without updating table->data, so require some read lenght.
-	 */
-	if (!err && *lenp)
-		force_minimum_loglevel = false;
-
-> +
-> +	return err;
-> +}
-> +#endif /* CONFIG_SYSCTL */
-
-Best Regards,
-Petr
+Chris
