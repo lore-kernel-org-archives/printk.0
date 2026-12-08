@@ -1,76 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796717701;
-	b=PJskdjrVZAxuuAnhc4JxMcNtG1h2zQFRO1qd8irNzOk87taXvJnRhP1H8YekZFaDPTtq
-	 QcAs6ttnEJZJhd+/5huYHpjiQEdCkhQeU/UOFNpFqfmuRPg0zuPzYx+8/XCBYRXN8ggNy
-	 pi1+1aHhD9UkMOYau4hxWwIDQt59u9TtcwSVQOYV7jrPmdrAMCPN49CVyujWN4AHJxy+a
-	 CcPT8ivm95PZX3X4pQ4fbegyvKvFNBOYQY78fAz13AhLoNg0kocyE85V0MNstY4k+ilFI
-	 i6nBIjEXH+0kRNQXg5nDFUoyab/eeKr1RepQIW2AgoonbQexZbTqLxzp3iPQnttHMtQ==
+	t=1796745335;
+	b=yVrVY1shdd6I8Fqa5+rmQMXJ2saLzmqmPBDHBQmoWl84TnNuapqXBVUPyTefmIfuYYVa
+	 JfFJo9npVNQawD+Q3/EQfxkEfLZQPtTe05RXX1NTDN62zRWKUieGwU8Xm1EzwyAOOiykk
+	 HlJrr2721qjtjiJki7IuLs75hNnzMKvVG0mhGbe19IKN7VOR9SA4D9w5+Y2JegEyjq9cS
+	 eWeDp6yrTpkoqEIXH+VhVPtIeQhAXDjA6wm511HcbmC7yYS5ED06XpxtHieB7cUnBPfyK
+	 JvX2qA7zuMBKMJPs6elLO4yX2bKE9MmnvU7SzXH1GlaaB+qloItGdN1cbPsd5HKRsYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796717701;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=bw/mQj0wnqixcAETnb7ZX43f8VZ+5qKH9cNGepgjwrI=;
-	b=O0PVF0pQrpH8j/N4UcX9ToTEPImyPMzGK+5ct2SlV5xG8049/7ULQ8sDnJXgp8/w/q3S
-	 yRG2iR9aPWdsCVsAbPL8qxEEq2ec1LM1L1tNWAQkw72OCFPNE5lU6fKu9cbg16dOfX2wW
-	 5pno3yK+1dK4OJOs6TdZj8oQYGcnxbphjRa3ejYF9Er71t6+ynEvU26xZPSeMyVqBX1cj
-	 U03HqE/lBgK8KwyHrN62miRijuQw6Czo2ECHPOi0IcFelRTI4QSgf6wUoZWEWmwGVq+O6
-	 ZNDB5Ebf535tQsKgRqNpXhefm4d2AmGl+MzsofVueRJYs/KrC9FY358jqeXzqT9EOwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796745335;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=CSV+xKz+QHs4RWd7FDdrFUxSo0Vd86amxjI+7yLr9vc=;
+	b=p7zCX0CmYNa558MHn2myBkGnGKaet3LQrwlt9bagPZDnvnbxsVi7Zrakzl3cl9eTZ7/T
+	 /ohZKid4YoHI4WcJKcSyWkbHSTCApAeNke3jP3PPnmHwgVQDV6DZMsHQhuxj2MyPVA4x2
+	 uTUZ+VH/7u+cjxd3q8xzDL/Zff/tFcWdiLarkrVGeWh/4ua665CdpMNSn2Za91EDKQ+5y
+	 gisqeArwikwNec6F8wbb+zu0BgPrHPK/grHjomuG9IcwDD+uEddHs2nNZblhajbzXStNj
+	 45myOzcLNR3510EVMHQ3KX6G2pdD2MoV8w8+cXSUSuSF6SQD+mH7zsHwxyvTKtFGPlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="U/SLv98k";
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WKItLHrF;
+	arc=none smtp.remote-ip=209.85.128.170
+Received: from mail-yw1-f170.google.com (mail-yw1-f170.google.com [209.85.128.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CAA606A32D
-	for <printk@lists.linux.dev>; Tue,  8 Dec 2026 08:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38CAA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65054606A6B3
+	for <printk@lists.linux.dev>; Tue,  8 Dec 2026 15:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65054606A6B3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U/SLv98k
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=WKItLHrF
+Received: by mail-yw1-f170.google.com with SMTP id 00721157ae682-8b4d07494b0so10958537b3.0
+        for <printk@lists.linux.dev>; Tue, 08 Dec 2026 07:55:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796717702; x=1828253702;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=bw/mQj0wnqixcAETnb7ZX43f8VZ+5qKH9cNGepgjwrI=;
-  b=U/SLv98keTjSMidhfkKroG5M8NWiJqni4IEDJSufJdH8vtWWeqc5UZUa
-   3DsbEjiVuEJahYcooy3TzYByWz/TSEumzpTqpGR2EySOdcr0OzPxH/Xmq
-   zDZDr61XXOn//exRKc+vYLGWetd2d11jOGXl33QmspZZwNqK7RCiDD7gZ
-   QKq7KIXw0XJAfaR7towHSoraSgGBTtEb6J5N1MXp+ZA+4HYmXFLv1Dxla
-   iOdPeKW83l1P4FmNKSbg+EwGZW+CQx6yiB1m2uuLtkzFWatekWxaeH3oR
-   7eFPjnOqoyr6aFZsI9WEY4BUHyj9vZDQpJm2e9UzjFOVvS3BynEvOHffa
-   g==;
-X-CSE-ConnectionGUID: TqtcBufXT8WzWYJlEExevw==
-X-CSE-MsgGUID: UeKTfYl5SuCiIaXQdBL/sQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5655189"
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="5655189"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:14:59 -0800
-X-CSE-ConnectionGUID: 15sAO1HLTNKm2gWKrRticQ==
-X-CSE-MsgGUID: 3PAMC4L1TW2NzIpTrAmYMg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
-   d="scan'208";a="15172905"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:14:56 -0800
-Date: Tue, 8 Dec 2026 10:14:54 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chris Down <chris@chrisdown.name>
+        d=chrisdown.name; s=google; t=1796745334; x=1797350134; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CSV+xKz+QHs4RWd7FDdrFUxSo0Vd86amxjI+7yLr9vc=;
+        b=WKItLHrF2Ko13bVPJTKBnhbJs45QsAXXwkest3OAKtauUHsCEjebvV5GKtWr66cKWk
+         Irt+bDlBJzZSi0XDBFTeSbQGxsQJWwCT4p9AURVGfzKDLMh5oWNmuQElR1yygfWTHUQf
+         66tPUbJuVxGrRRdzYVQVO8rmrn6UkC46FIbYc=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796745334; x=1797350134;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CSV+xKz+QHs4RWd7FDdrFUxSo0Vd86amxjI+7yLr9vc=;
+        b=SkgDUsFmYAQHu4oZ3gmqCFPlCGYvEXJCy6JzOlVXVwZvbhlXMSkUbZ9TSQidgmG/M+
+         +pFRZFzlj4ZqL0HYZzws3mDBTPmFqyzaviRUGdHUPdrkgvBsmROPFE4IEJzkL93PsaNk
+         XvSDjhNHNONVol+llU2aMaEzM0NjI/9bJwJAmfcNQvR4hQNBWhI2ZHsZePN/WopFoO36
+         A+1uj4Jw1o72KNOcxv6jmSq89NOosgKzy4SFAP1PqFwwU/7WTm9xU0eMU4VDVRQ2A/Qn
+         F10vjlfR+J0xAtldgQG+xTpG0C4MMJiGnBTW8s8BweH8FfccSsTnfFMzwranTvb1xayH
+         CcIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGwouDlXqPQUDMymmi4tX8vHzAUyLz9NjeignuOQ5nwLReh98p9YJ20qsfvFXLq587zzYybe8M=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHH3HWnm/un38M1SVJK02EBaCgqZ/jJ3zKEQ0URMBB1oSBwjcyq
+	rI6+rsOrEn8zILgAq+Ygr1EzOZBoMHz/Z3L/pnLcNPh3bB/6hukbHK1iV3oroSNycJw=
+X-Gm-Gg: AZFdTZfLzS6gs44PB37pCnWCBUH1Kelku6VRmFQHYOas/V4oFjtNdHBbRIuVK7d6yHq
+	WMv2FXkSRf8fHcNW2Ns768XRcH6Z28fpTRYc6KqxVgRu/LA9syXpRyAfo2dUqNanjy7ODln2uml
+	LBA4akrJCOFvkDWVG8n8FmK+FWUWpoFTLyrBqW262T16lchojYhmuP5E91ftkHBm1qbDSDh47A/
+	iU2e3CooQ+iPeJRsFsuEbgNhMRtXSJHBArEOTxVvFZy+87f+cc+za9DImU944rx7ysS2AkwSEyb
+	J/FiUakwIi1kCSybsFbhoufy0PFtfsU/8dhDpA/fkJHrRkzLAMVanQrP6TA0Cu1dYndpHr9KPSg
+	d1DOsj3Vs8h9h4+uw7iKvP7wFLN0OPKQKuiv2xaqQs+2zvBIibjvd/CagIw5qYd2vq/Eu6x5DTb
+	/qgXXELf0LPn2IZtx2UEQhtMDoVfjJwHl81faD/alcwqmqybIfcdlwAPU9zLubIP0ft2lCUw2EI
+	mR7Q/ZfCZ2HZPVUwQZrK85UwbubOGBoIZIb08jEV5lYKs5WubvMEJdXO58W66hvw5TFS+C1mF8L
+	vHNmvBjT4iITjjzDaQsRKTUUdBb0Lp+sALvV3NUq15hDLUykGW3mIA1QpZpIzE+lkGV6QSYCWP3
+	TEeVyq6lPTHJzmOvp9Q2+qev2QWSH4LOQUQ8qOf/gJY90HpOTMXsS5BSkUUXCPj5l4b6T1Bvciq
+	SwX9glADxd3yqllNLyA6iv2MVPL+xZFE5EFg7IdMI6qW9ElLXlMMHQHWaBB6RmoxTGPiO/nv7J7
+	mVr/GmtISqsMtYR6h4=
+X-Received: by 2002:a05:690c:9d:b0:8b0:e13c:2852 with SMTP id 00721157ae682-8b724d8af55mr14513817b3.7.1796745334301;
+        Tue, 08 Dec 2026 07:55:34 -0800 (PST)
+Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6604050e5sm61079057b3.1.2026.12.08.07.55.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 07:55:33 -0800 (PST)
+Date: Tue, 08 Dec 2026 10:55:32 -0500
+From: Chris Down <chris@chrisdown.name>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>
 Cc: pmladek@suse.com, john.ogness@linutronix.de, rostedt@goodmis.org,
-	senozhatsky@chromium.org, printk@lists.linux.dev, leitao@debian.org,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
+ senozhatsky@chromium.org, printk@lists.linux.dev, leitao@debian.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
 Subject: Re: [PATCH] proc: consoles: Stop repeating the last console when the
  list changes between reads
-Message-ID: <axe8fqVW2WhYbG2V@ashevche-desk.local>
+In-Reply-To: <axe8fqVW2WhYbG2V@ashevche-desk.local>
 References: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
+ <axe8fqVW2WhYbG2V@ashevche-desk.local>
+Message-ID: <axgodAGroPsmHVpK@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -82,46 +102,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Mon, Dec 07, 2026 at 09:35:13PM -0800, Chris Down wrote:
-> Since commit 0d97bae9abbe ("netconsole: register one console per
-> target") in net-next, a console is registered or unregistered every time
-> a netconsole target is enabled or disabled through configfs. But this
-> can cause inconsistent behaviour like this;
-> 
->     ttyS0                -W- (EC N  a)    4:64
->     netcons_1churn10     -W- (E  N   )
->     netcons_base0        -W- (E  N   )
->     netcons_base0        -W- (E  N   )
-> 
-> The reason is that when a read() needs more of the list, seq_read_iter()
-> calls c_start() with the number of consoles it has shown so far.
-> c_start() then counts that many entries from the head of console_list to
-> find the next one. However, this only finds the right console if the
-> list hasn't changed.
-> 
-> In mainline with one netconsole target enabled this doesn't actually
-> even really need a race:
-> 
->     # cd /sys/kernel/config/netconsole
->     # { cat; echo 1 > t1/enabled; cat; } < /proc/consoles
->     ttyS0                -W- (EC N  a)    4:64
->     netcon0              -W- (E  N   )
->     netcon0              -W- (E  N   )
-> 
-> To fix this, let's show the whole list from a single show() callback, as
-> /proc/filesystems does.
+Hi Andy,
 
-This might be problematic when the list goes over 1 page. In such a case show
-simply may not give all the data. Also, if there are sleeping functions the
-output can take ages and produce stalls. I believe you need synchronisation
-of seq ops with other netconsole and/or console code.
+Andy Shevchenko writes:
+>This might be problematic when the list goes over 1 page. In such a case show
+>simply may not give all the data. Also, if there are sleeping functions the
+>output can take ages and produce stalls. I believe you need synchronisation
+>of seq ops with other netconsole and/or console code.
 
--- 
-With Best Regards,
-Andy Shevchenko
+I think that might be a bit outdated, perhaps? seq_read_iter() takes care
+of that.
 
+I also manually tested with 152 consoles which gives 5328 bytes, and
+reading one byte at a time still gaves the right results.
 
+But let me know if I missed something.
+
+Thanks!
+
+Chris
