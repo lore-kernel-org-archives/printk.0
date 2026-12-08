@@ -1,63 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796685343;
-	b=NT8gPV3uNx+uRCNmDzjKzCENcvMBQloNkXQLRXKee6+B0/7Akqwrvi7OtNGmILE2PEQd
-	 nlaZhdsWOe+KYRH4DDabAodozUhXDAGXSZyY9cOFkyaTPkfwhBgWOg/p+EETyD1/dgVfx
-	 lnRAyXGxRM8nXT5/gFB4jCFFruUb3dAuK+YTsBT6mcvnxTHAHUlae8j2l9vfZDRV+RfXN
-	 JI2UiHeWXOWNCJdxGteNtKAd5OiSZBmzkjgrsmbDgVDPGN+YmdtEUwSSjtx81kpA61/Bb
-	 jOYT/uIhwhY3B+P0Xuo64W6yyR0558qYWmcMlL3/GJLfxN1LDL0C7KWt+oYCVgPwSYQ==
+	t=1796708119;
+	b=3rTG4R822YdkRudvS9Qbu2oQMnpTJWHIs/qhwKu/zvR2VUW3mq3V78XtCeIgcX3gCcx7
+	 8dG0gmP7l5hpPDSFVhRe2po3vV0fMuSv7FuTNpz+lp2f5HBLYkMvaybpWA9jqGtT0l/DJ
+	 kygwVhjNZ1V0ZDZKwDRgP43WASHlAEyhUzkgxR0Hc3YxLBa7qAnTpMciCKtyUF+zqChZf
+	 c06oFEllvk7NTmBLaYHQpSJMQCKpmI24N9usNBv8LvCiJjthgkVHvGDGbe1HtrWTAUzCU
+	 GoH6N2BSBO9Jzb8sDjHg3+pmfadoJPrXloBpnrX3m+eUiZkK0dtHekwS65NdhA2BoVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796685343;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=NoeeyWYZ2O3bl9N5QMuv3aSyr/W7xZ/BAFLB2QcyWi8=;
-	b=Ol28PtPHt/PwnNfsyTll1Jc/LgHd6EYqwe1Rxn3NG2ErQxx+qiEQWntcglvmJOq///5L
-	 7oXvXI9butoNibmA0lhuIxKmqtl4pEfVptad1wuuB4ybXmYnOLauYl44CnW80jMz2jw/5
-	 +o2E/ANR8DwsJxyQXni+zO0HOnVWjTwEv2m5OmywLnl3n8ngrHYeOPamzK8lj2vrfaBBy
-	 LIYXyaLouZEgKncNULJHfhOrjYz7OnGpfjQOXpekmdzJ9xro2/HhtfY4gMM54tiBpWJUo
-	 hWrgCrVJF/l76ftInyXOzw8hBHq1aUDzylgkDB7dyFnNmuQBHKACA2vW4b/AhuZW8Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796708119;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=65JrBNODLC8FD6tXqI/pmp17SJm43W0bcwYTAfekQGs=;
+	b=cZTB9GtWEOQ1EY4X3h5ALXqmZuDCfZ7VXvuL2tyaNlQbu9jyd65dTiE4Jj3oRN+Ppfu1
+	 B57guY8xHhzWH60MiO81H23Ix4VAZMtBKwe891d4aRenahW1bErLyuJpfncpvBnQVVk9s
+	 jVRBAa+qriXeEsXcRHuAgo7OCgSUCfUMUMlZ31+1gGq+zSdDgCF7zYdAiFFUuZF4lCPVY
+	 KSSfFk+fFzhGsp/+LhMv5hcs9P3a1uAuGnqA1ngjMrsPbo9Zz5JmQpBLgGXkFzvt/Axvh
+	 FYTwGEJeC2nLo4OZCpMfbFjlTib2ziaAwoP6oliKjqH7lpHdOfb1pYYy0FodolwSbzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0OkK3Ys;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=OUmsp7Qc;
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33578606A31D;
-	Mon,  7 Dec 2026 23:15:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 234EF606A32D
+	for <printk@lists.linux.dev>; Tue,  8 Dec 2026 05:35:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 234EF606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m0OkK3Ys
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D59211F00936;
-	Mon,  7 Dec 2026 23:15:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796685342;
-	bh=NoeeyWYZ2O3bl9N5QMuv3aSyr/W7xZ/BAFLB2QcyWi8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=m0OkK3YsLe8To0m9902MBA5e9Q64gms0UIZMOisIT/Hmx49AKMJRD38gJoYojOLKD
-	 D+/7lgjbNFZG32aDfXWj5tToxRhnRNixQs0ZJlJ+IOkMOUM0ADbpsUpGx0tUjS8twI
-	 uTU6v+8KKPAwMLWxg6HCF1My/IvTn33sks4zb9u+bNN+L1zAhz7q6Hgz4D6+/rAfZS
-	 ZBICwVdkkXJAYpqUE9VnWJJA8EaqdZEdZdoUye6w3xW8Qw3dp/6Z7PjO8sJUUhOprD
-	 aw2FALQhsoabjIsWnlYjhcqUkF/dBKxVgpTqjM8REZ37QnC4XytcMdcgmkgr/IqOW2
-	 VjhG0MZEbO6HA==
-Subject:
- Re: [PATCH v2 1/2] netconsole: give the console of each target a unique name
-From: netdev-bot+sashiko@kernel.org
-To: chris@chrisdown.name
-Cc: leitao@debian.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, shuah@kernel.org,
- skhan@linuxfoundation.org, gustavold@gmail.com,
- linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, pmladek@suse.com, john.ogness@linutronix.de,
- printk@lists.linux.dev, kernel-team@meta.com, andriy.shevchenko@intel.com,
- sashiko-bot@kernel.org
-Date: Mon, 07 Dec 2026 23:15:41 +0000
-Message-ID: <179668534141.3148.14317893941174293446@kernel.org>
-In-Reply-To: <01b287b3d295e2589cd47fb59c814fa3dd870866.1796594604.git.chris@chrisdown.name>
-References: <01b287b3d295e2589cd47fb59c814fa3dd870866.1796594604.git.chris@chrisdown.name>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=OUmsp7Qc
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b6fc6923f7so32774807b3.3
+        for <printk@lists.linux.dev>; Mon, 07 Dec 2026 21:35:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1796708117; x=1797312917; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=65JrBNODLC8FD6tXqI/pmp17SJm43W0bcwYTAfekQGs=;
+        b=OUmsp7QcGnqKxeIkHZYd8d6H4WogrK6BckE7XnNEvJMaoOqoX0HjQRcPPrwj/tGZHc
+         MH6Qmh5qDYMCINlR/ZGQdrsVhq6FDBphvOE8sluuoTogkH0MYngc1iYuNFsmkqs9shpA
+         CkDmKGkAcz5NvZj1qcGNtL/EladZtek5bq/cA=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796708117; x=1797312917;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=65JrBNODLC8FD6tXqI/pmp17SJm43W0bcwYTAfekQGs=;
+        b=dobiXNwFZcWRs5cvNDFAXzRMfdJfZ8IfU6+eHJZ0F/9QRckCgWlmNeq6vZRs/dPmQe
+         HFwxG4qzzjO8uIr8sifGss56IP+1xspTSpvWCPTEQkoVqGq06Kfyr0In8bsDDDgc8YC9
+         1ttAaoDu7BtlWso73M+Ha4zidvLep2gBBqyu7drgy7aIKc9z1oWtzYsIe1UDFRc2YhN4
+         hpTCd2fnkpfUazrZOCLE30xflE3rK/PUsvtSq50UFHEdK1fASs8dqIYHaCigB+fwk/oy
+         jMF825Qr4udvXrIZ/2YlxLBRuuzZcluURUau0Bg9Ed3GSTDSX5DznLNmrksHVaJgGzP1
+         JDNQ==
+X-Forwarded-Encrypted: i=1; AL+hErFpuUOlp8vgMiEf8qrb9+Hvs98JqNxhG4818bvh0HF3IMY1YjYdEFZjgJv2PP1jeLCS9BcIA1M=@lists.linux.dev
+X-Gm-Message-State: AB4q+uG8AQNBorP2SE9AUVQ/5f89UR+Byr+ZIJFUaeQLJ/WjHpcRKGDX
+	HjsBQcpJQt2ZKVGevUFgqDI/d2RxdlfnDeVVrPvU0yNtnZx/avlxiUZb9ab8QO6yZIQ=
+X-Gm-Gg: AZFdTZdsJDgfUqqx9JfE9HuVpH5nbLC0ZND+mvW5sw8Tg0DeNJQB+aGv0lPtOAJ+SRa
+	JLbpew+R4g1BS3pWKK+9w4EpWgw26ATVFDK3VmjWRPRMcPnx92Ei8y13AB+4E+xQ4kFsYR3/xHU
+	flGw5SCP2oQW3VOJ5HFuB8+K9Z5i6zapZLukfFJHk8pzdads1m84/kv572HgQsa6WRLUHOwcHi6
+	8Xa/GkdpOLfaEWzbCLfJk+cFQcWTnlBmrlTmy63aPCQSXOP0UD7Aaix2n5e4sYOHNbHJcO53Fpc
+	g+ZZkShlv6jCMhZtX0Jfw/X4Tix1R+aKSpL7yQyHShM4W1HD9ywhazV5RiWMvAM986+HNuAQ3q3
+	9ACRHRZLpCVrrTHDyOdoYG/YXXcmQXqo0gC4RGgQ/AA5kMzPGF367rkFV9An+zHoUPRWZUo2Rmn
+	+9bZrBfxRh/XwCYxCuM62zNudjypV7IJhVefQiDuaRAsDb7SooR7yYuXxSPpQA91TrzpvqV5+2a
+	jJEaP6XmkP1xbN53knkEYwrUmasdh5yQv0nlXwBPEswKgq6ISnXr0x5Of7sCg8mdGMbYOL/6IAm
+	Cwji5PcMjtep0VlyldFZTMCRAYQAb8guJUJECaa1xRmnAs/xvxVqTtoO2p6uiyv41nnLIFZStBG
+	+3ybeGKP6qOz8jA+Cq/x8GCMlnCBbpy9kAb79RDHJ13Wv73QH0KJ07IPVneMyRUN8osjUbS6i/u
+	0wyFvMR0fMb2rEruLL47ulq5d/ljyygCPIb/MjXm9Kxb3s2AHM0tEdIQ/RJHn3JRokafn1UFVVu
+	AG5LbjZczkt6ufuZAvxHNQ=
+X-Received: by 2002:a05:690c:660e:b0:8b4:cba5:fd6d with SMTP id 00721157ae682-8b660e16282mr50574577b3.66.1796708117086;
+        Mon, 07 Dec 2026 21:35:17 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d846besm56081187b3.25.2026.12.07.21.35.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 07 Dec 2026 21:35:16 -0800 (PST)
+Date: Mon, 07 Dec 2026 21:35:13 -0800
+Message-ID: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH] proc: consoles: Stop repeating the last console when the list
+ changes between reads
+To: pmladek@suse.com,
+    john.ogness@linutronix.de
+Cc: rostedt@goodmis.org,
+    senozhatsky@chromium.org,
+    printk@lists.linux.dev,
+    leitao@debian.org,
+    linux-kernel@vger.kernel.org,
+    linux-fsdevel@vger.kernel.org
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -67,96 +100,129 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Since commit 0d97bae9abbe ("netconsole: register one console per
+target") in net-next, a console is registered or unregistered every time
+a netconsole target is enabled or disabled through configfs. But this
+can cause inconsistent behaviour like this;
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+    ttyS0                -W- (EC N  a)    4:64
+    netcons_1churn10     -W- (E  N   )
+    netcons_base0        -W- (E  N   )
+    netcons_base0        -W- (E  N   )
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+The reason is that when a read() needs more of the list, seq_read_iter()
+calls c_start() with the number of consoles it has shown so far.
+c_start() then counts that many entries from the head of console_list to
+find the next one. However, this only finds the right console if the
+list hasn't changed.
 
-- [Medium] netconsole: target_list_lock held across O(N) scan in
-  make_netconsole_target()
+In mainline with one netconsole target enabled this doesn't actually
+even really need a race:
 
---
+    # cd /sys/kernel/config/netconsole
+    # { cat; echo 1 > t1/enabled; cat; } < /proc/consoles
+    ttyS0                -W- (EC N  a)    4:64
+    netcon0              -W- (E  N   )
+    netcon0              -W- (E  N   )
 
-> diff --git a/drivers/net/netconsole.c b/drivers/net/netconsole.c
-> --- a/drivers/net/netconsole.c
-> +++ b/drivers/net/netconsole.c
-> @@ -1877,16 +1919,35 @@ static struct config_group *make_netconsole_target(struct config_group *group,
->  	if (!nt)
->  		return ERR_PTR(-ENOMEM);
->  
-> +	in_use = bitmap_zalloc(MAX_CONSOLE_INDEXES, GFP_KERNEL);
-> +	if (!in_use) {
-> +		kfree(nt);
-> +		return ERR_PTR(-ENOMEM);
-> +	}
-> +
->  	/* Initialize the config_group member */
->  	init_target_config_group(nt, name);
-> -	/* The index stays 0, printk shows the console as netcons_<name>0 */
->  	snprintf(nt->console.name, sizeof(nt->console.name), "netcons_%s",
->  		 name);
->  
->  	/* Adding, but it is disabled */
-> +	dynamic_netconsole_mutex_lock();
-> +	mutex_lock(&target_cleanup_list_lock);
->  	spin_lock_irqsave(&target_list_lock, flags);
-> -	list_add(&nt->list, &target_list);
-> +	index = netconsole_free_console_index(nt->console.name, in_use);
-> +	if (index >= 0) {
-> +		nt->console.index = index;
-> +		list_add(&nt->list, &target_list);
-> +	}
->  	spin_unlock_irqrestore(&target_list_lock, flags);
-> +	mutex_unlock(&target_cleanup_list_lock);
-> +	dynamic_netconsole_mutex_unlock();
-> +	bitmap_free(in_use);
-> +
-> +	if (index < 0) {
-> +		config_group_put(&nt->group);
-> +		return ERR_PTR(index);
-> +	}
->  
->  	return &nt->group;
->  }
+To fix this, let's show the whole list from a single show() callback, as
+/proc/filesystems does.
 
-[Severity: Medium]
-This keeps target_list_lock held, with interrupts off, for the whole
-walk of target_list and target_cleanup_list in
-console_indexes_in_use(). It also covers the find_first_zero_bit()
-over the 4 KB in_use bitmap. Before this patch the lock only covered
-the list_add().
+Signed-off-by: Chris Down <chris@chrisdown.name>
+---
+ fs/proc/consoles.c | 47 +++++++++++-----------------------------------
+ 1 file changed, 11 insertions(+), 36 deletions(-)
 
-target_list_lock is also what netconsole_device_lock() takes, so it is
-the nbcon device_lock that nbcon_emit_one() grabs for every threaded
-write. With many targets, every mkdir in configfs now does two things:
+diff --git a/fs/proc/consoles.c b/fs/proc/consoles.c
+index b7cab1ad990d..b35867542726 100644
+--- a/fs/proc/consoles.c
++++ b/fs/proc/consoles.c
+@@ -12,7 +12,7 @@
+ /*
+  * This is handler for /proc/consoles
+  */
+-static int show_console_dev(struct seq_file *m, void *v)
++static void show_console_dev(struct seq_file *m, struct console *con)
+ {
+ 	static const struct {
+ 		short flag;
+@@ -27,7 +27,6 @@ static int show_console_dev(struct seq_file *m, void *v)
+ 		{ CON_ANYTIME,		'a' },
+ 	};
+ 	char flags[ARRAY_SIZE(con_flags) + 1];
+-	struct console *con = v;
+ 	unsigned int a;
+ 	dev_t dev = 0;
+ 
+@@ -65,52 +64,28 @@ static int show_console_dev(struct seq_file *m, void *v)
+ 		seq_printf(m, " %4d:%d", MAJOR(dev), MINOR(dev));
+ 
+ 	seq_putc(m, '\n');
+-	return 0;
+ }
+ 
+-static void *c_start(struct seq_file *m, loff_t *pos)
+-	__acquires(&console_mutex)
++/*
++ * A reader has to get the whole list from one walk of it. Finding the
++ * place again by position on a later read() repeats or skips consoles
++ * when the list has changed in between.
++ */
++static int consoles_show(struct seq_file *m, void *v)
+ {
+ 	struct console *con;
+-	loff_t off = 0;
+ 
+-	/*
+-	 * Hold the console_list_lock to guarantee safe traversal of the
+-	 * console list. SRCU cannot be used because there is no
+-	 * place to store the SRCU cookie.
+-	 */
+ 	console_list_lock();
+ 	for_each_console(con)
+-		if (off++ == *pos)
+-			break;
+-
+-	return con;
+-}
+-
+-static void *c_next(struct seq_file *m, void *v, loff_t *pos)
+-{
+-	struct console *con = v;
+-
+-	++*pos;
+-	return hlist_entry_safe(con->node.next, struct console, node);
+-}
+-
+-static void c_stop(struct seq_file *m, void *v)
+-	__releases(&console_mutex)
+-{
++		show_console_dev(m, con);
+ 	console_list_unlock();
+-}
+ 
+-static const struct seq_operations consoles_op = {
+-	.start	= c_start,
+-	.next	= c_next,
+-	.stop	= c_stop,
+-	.show	= show_console_dev
+-};
++	return 0;
++}
+ 
+ static int __init proc_consoles_init(void)
+ {
+-	proc_create_seq("consoles", 0, NULL, &consoles_op);
++	proc_create_single("consoles", 0, NULL, consoles_show);
+ 	return 0;
+ }
+ fs_initcall(proc_consoles_init);
 
- - It keeps IRQs off for an O(N) strcmp() walk over large
-   netconsole_target structs.
- - It stalls every netconsole printer thread for that long.
-
-Creating N targets also becomes O(N^2). The commit message tests up to
-32768 targets sharing a name, so this is not only theoretical.
-
-As far as I can tell, every place that adds to or removes from either
-list also holds dynamic_netconsole_mutex or target_cleanup_list_lock.
-console.name and console.index don't change once a target is on a
-list. If that is right, could netconsole_free_console_index() run
-under just the two mutexes, with target_list_lock taken only around
-the list_add()? The lockdep_assert_held(&target_list_lock) and the
-comment above the function would need to change to match. Or is there
-a writer I'm missing that only holds target_list_lock?
-
-Separately, a name shorter than seven characters gives an untruncated
-console name that no other target can share, so the index is always 0.
-Is it worth skipping the bitmap_zalloc(), the two mutexes and the scan
-in that case?
-
+base-commit: 855c33cbf9070ef363e8a9769167e332d41c84f5
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796594604.git.chris%40chrisdown.name
+2.56.1
+
