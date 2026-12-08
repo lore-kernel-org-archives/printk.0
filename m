@@ -1,56 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796708841;
-	b=Pc3vA9gJFGtw5RxyLICZpGGIt+nCGbcVKHPGHgjfQ3u3rdtuveicwn5duZ4cGL3ug8Hl
-	 KJ17ZZWRw/dDF8mBxSdeqNlZBcHHaVxBhpeGBVjy8pIsz0AZKWuMMER+XCXQXf2X4IxxQ
-	 ZV06SzUlWhO9NDRa19xCmVdsxv49tk8wJf39K7+qXb6DURbEMlYGvpKfCliipdFZwZ7ee
-	 US96By8UDpmLSr5EpSJSizKk1DalGFp1AExm6PIuOXsYT9tnxH35bRRDjx2jk6Dk/fEf0
-	 rVJm03xU4WriQQI64SyrM29g8cxqE99x9hl5mmSFAoXgPSBjxOCKyvsFwQidxLVRihA==
+	t=1796717701;
+	b=PJskdjrVZAxuuAnhc4JxMcNtG1h2zQFRO1qd8irNzOk87taXvJnRhP1H8YekZFaDPTtq
+	 QcAs6ttnEJZJhd+/5huYHpjiQEdCkhQeU/UOFNpFqfmuRPg0zuPzYx+8/XCBYRXN8ggNy
+	 pi1+1aHhD9UkMOYau4hxWwIDQt59u9TtcwSVQOYV7jrPmdrAMCPN49CVyujWN4AHJxy+a
+	 CcPT8ivm95PZX3X4pQ4fbegyvKvFNBOYQY78fAz13AhLoNg0kocyE85V0MNstY4k+ilFI
+	 i6nBIjEXH+0kRNQXg5nDFUoyab/eeKr1RepQIW2AgoonbQexZbTqLxzp3iPQnttHMtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796708841;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=wH9jikjeQJWseb6SC1FH1eTBZWJ4iFC6vmQUvjcGBto=;
-	b=TSC8f5fhF936viVhryZbWzfKhtAWbPNBhosAqK/v+LqTtOouevAW2rxCzWdbjPueOyJj
-	 +Wt/MG9OnjfcQ7DGgT6kVPqElS/EgxfJbuYcQai/M8ImdiRXChvBS+FwxlpLfXomqQyII
-	 Id1JUqPNGnq/B5cI+mSesyZuWhZSDU1fL/xN+1LWgprF8o59OpMZJwCDWo6nwCgQ6Xc/v
-	 q+QecYPK1wBclFc+gNqx8MMw4zxvaldHJ76v32fSCviaMcoupx5pKsn27U4oLO8cfx0VW
-	 o0+mcN9lirYd/zdo5qLlYQQ9RWBv0Q8f0RARQFOf4E5tvbNUq3SWT2pOxxqgwfCi5Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796717701;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=bw/mQj0wnqixcAETnb7ZX43f8VZ+5qKH9cNGepgjwrI=;
+	b=O0PVF0pQrpH8j/N4UcX9ToTEPImyPMzGK+5ct2SlV5xG8049/7ULQ8sDnJXgp8/w/q3S
+	 yRG2iR9aPWdsCVsAbPL8qxEEq2ec1LM1L1tNWAQkw72OCFPNE5lU6fKu9cbg16dOfX2wW
+	 5pno3yK+1dK4OJOs6TdZj8oQYGcnxbphjRa3ejYF9Er71t6+ynEvU26xZPSeMyVqBX1cj
+	 U03HqE/lBgK8KwyHrN62miRijuQw6Czo2ECHPOi0IcFelRTI4QSgf6wUoZWEWmwGVq+O6
+	 ZNDB5Ebf535tQsKgRqNpXhefm4d2AmGl+MzsofVueRJYs/KrC9FY358jqeXzqT9EOwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhoaGIJ5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="U/SLv98k";
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8079606A31D
-	for <printk@lists.linux.dev>; Tue,  8 Dec 2026 05:47:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38CAA606A32D
+	for <printk@lists.linux.dev>; Tue,  8 Dec 2026 08:15:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38CAA606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IhoaGIJ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 367E61F0092B;
-	Tue,  8 Dec 2026 05:47:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796708840;
-	bh=wH9jikjeQJWseb6SC1FH1eTBZWJ4iFC6vmQUvjcGBto=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IhoaGIJ5RN0cO/n2UfHE48ifXWqSziv15zB86d8zZZ3bfvnfwg/U5ig7S90HNfVRC
-	 M7Ev4usdGad7gMbw0cjX398Zb7wwD/C+VkygyHpiGwPVH5tHKKZF+ZLtww/6yy53Vq
-	 FZHx2LRPuRrsDS97S7vvt3pZ1Vw4gYdtN5WeZ13WndWLHNTXVxJ3obKG2ARuAscptL
-	 HaOEyDKv+A2/2OJWd3vGUhgXOA2gpxcIxuZT4hljTnqJ19lo9HV2TuuPbyBRR7dsP3
-	 L/Z0dFe3fA+s2lM7PYoclTrZ7hvFsxYV9Pt7lZThpEW6EULqxPrbxANkj5wZ2zPQxg
-	 VaxLR+JLTD7TQ==
-Message-ID: <sashiko-outbox-255825@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] proc: consoles: Stop repeating the last console when
- the list changes between reads
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chris Down" <chris@chrisdown.name>, pmladek@suse.com, john.ogness@linutronix.de
-Cc: rostedt@goodmis.org, senozhatsky@chromium.org, printk@lists.linux.dev, leitao@debian.org
-In-Reply-To: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=U/SLv98k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796717702; x=1828253702;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=bw/mQj0wnqixcAETnb7ZX43f8VZ+5qKH9cNGepgjwrI=;
+  b=U/SLv98keTjSMidhfkKroG5M8NWiJqni4IEDJSufJdH8vtWWeqc5UZUa
+   3DsbEjiVuEJahYcooy3TzYByWz/TSEumzpTqpGR2EySOdcr0OzPxH/Xmq
+   zDZDr61XXOn//exRKc+vYLGWetd2d11jOGXl33QmspZZwNqK7RCiDD7gZ
+   QKq7KIXw0XJAfaR7towHSoraSgGBTtEb6J5N1MXp+ZA+4HYmXFLv1Dxla
+   iOdPeKW83l1P4FmNKSbg+EwGZW+CQx6yiB1m2uuLtkzFWatekWxaeH3oR
+   7eFPjnOqoyr6aFZsI9WEY4BUHyj9vZDQpJm2e9UzjFOVvS3BynEvOHffa
+   g==;
+X-CSE-ConnectionGUID: TqtcBufXT8WzWYJlEExevw==
+X-CSE-MsgGUID: UeKTfYl5SuCiIaXQdBL/sQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11989"; a="5655189"
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="5655189"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:14:59 -0800
+X-CSE-ConnectionGUID: 15sAO1HLTNKm2gWKrRticQ==
+X-CSE-MsgGUID: 3PAMC4L1TW2NzIpTrAmYMg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,85,1794902400"; 
+   d="scan'208";a="15172905"
+Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.95])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 08 Dec 2026 00:14:56 -0800
+Date: Tue, 8 Dec 2026 10:14:54 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: pmladek@suse.com, john.ogness@linutronix.de, rostedt@goodmis.org,
+	senozhatsky@chromium.org, printk@lists.linux.dev, leitao@debian.org,
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Subject: Re: [PATCH] proc: consoles: Stop repeating the last console when the
+ list changes between reads
+Message-ID: <axe8fqVW2WhYbG2V@ashevche-desk.local>
 References: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -60,56 +80,48 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 05:47:19 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1767f6688c8d5283537b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] proc: consoles: missing Fixes trailer referencing commit
-  23308ba54dcd
---
-
-commit f752709468994909e68fef977736854d8971a399
-Author: Chris Down <chris@chrisdown.name>
-
-> proc: consoles: Stop repeating the last console when the list changes bet=
-ween reads
->
+On Mon, Dec 07, 2026 at 09:35:13PM -0800, Chris Down wrote:
 > Since commit 0d97bae9abbe ("netconsole: register one console per
 > target") in net-next, a console is registered or unregistered every time
 > a netconsole target is enabled or disabled through configfs. But this
 > can cause inconsistent behaviour like this;
->
+> 
 >     ttyS0                -W- (EC N  a)    4:64
 >     netcons_1churn10     -W- (E  N   )
 >     netcons_base0        -W- (E  N   )
 >     netcons_base0        -W- (E  N   )
->
+> 
 > The reason is that when a read() needs more of the list, seq_read_iter()
 > calls c_start() with the number of consoles it has shown so far.
 > c_start() then counts that many entries from the head of console_list to
 > find the next one. However, this only finds the right console if the
 > list hasn't changed.
->
+> 
 > In mainline with one netconsole target enabled this doesn't actually
 > even really need a race:
->
+> 
 >     # cd /sys/kernel/config/netconsole
 >     # { cat; echo 1 > t1/enabled; cat; } < /proc/consoles
 >     ttyS0                -W- (EC N  a)    4:64
 >     netcon0              -W- (E  N   )
 >     netcon0              -W- (E  N   )
->
+> 
 > To fix this, let's show the whole list from a single show() callback, as
 > /proc/filesystems does.
->
-> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-[Severity: Low]
-This fixes a bug in the positional c_start()/c_next() traversal originally
-introduced when /proc/consoles was added.  Should this include:
+This might be problematic when the list goes over 1 page. In such a case show
+simply may not give all the data. Also, if there are sleeping functions the
+output can take ages and produce stalls. I believe you need synchronisation
+of seq ops with other netconsole and/or console code.
 
-  Fixes: 23308ba54dcd ("console: add /proc/consoles")
+-- 
+With Best Regards,
+Andy Shevchenko
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/1767f6688c8d5283537=
-b4f6e92689b2116b0f139.1796708058.git.chris@chrisdown.name?part=3D1
+
