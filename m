@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960186;
-	b=FBoFJJPVfek2xrwW8SYGZYeHp2jTv8UM21ZWWc7M48DvfR8cpF1qHZoUP5AD4Kp05Hoj
-	 fBTr/M5vYl322KIvGtrCU82xARG+J0T75zzt8Cx9DWsPlVJIZhuurlbKwicNtwtvHkuXk
-	 mC3cvopj2ITbbH5dWpf8SjydYQ84TJDZF0JYi4E3gl9ebTzFpYaNUtBtTVbxvIu5JPQi0
-	 WiciB5OkCT3UvlMvygP3yy4moOhYmKU7lvfBqvDnVeW1Ajs8TbOCUPsQfEpaMqzvKLFyF
-	 MjQh3/c8o6k3vz5I7bj+kDY8IktJgP6BFaIT0sk31b+b4uh9GAKE/hdhrNxFyOsFZAg==
+	t=1796960187;
+	b=GtOAtVZlfP1OprngpNB0VFubwatIHTAxLyvugTqhJQWiaP8KKnQ3PNHrbpgjzH+Ryfii
+	 xGTtg6K1NbVueFA+6fhKnf0Hepqfrtlskj7ywIpKot3Q/GuMVibspsk16Lug2g2XgWyHd
+	 KtQjRXNkNkbHya56761lNEjoc+9aSb1MB9TUpqR60MfRA1VXuuVNAD/Jyjyb56ZMOcoK0
+	 68jhMz6/fwHegXdIeKBYBCEwSS2VkdFsbz9RquKjBOnMPA7yGmVlHbqYVPvm3JXAk25qv
+	 gH8NM/Qb1TjxuNMBPyPMQQ02onnCiTGg917JnUyD+7dioc1xSCCMdY2lT7BqogUrZ9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960187;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=gEXKJi1r4q/WNdhVf+U/EqVZTtBRM0FCxEI+o+VO6gc=;
-	b=afaGPhzQpAhFuOZ+l3TbbinkNd4PTiD8VsQUR8j/hfPH3o1YRK1uDO7PUOa4hU7CPvnb
-	 vdAfWkgkFkSfpW+Unkxr9/h3BoK6Hs7PTgnNKdK4EDUZoFe/8c86lL+QCTpNtAv4CQVE6
-	 3Xvy4V78tBbNkIniDSjK27dURhHmJa6MXJV8qfoHzRL8fKYPGvT6k6K9Xv4o5VxQt+L0Y
-	 CqheXc+FZ+oUYorRBJ2UafuZ4da3gNVMjpdl6EcC1Bo51BoJD931jTXZ13TbwIXLdswqB
-	 OkNVvrLGe6quslbxkaOd+pyXQIR1HWBK5/x7bYOrRmXu0aRpLY9dr6u/czHypRA74Kg==
+	bh=gu6B27ytSraSTqnnpCwQ9Q6tFRlLk94KEtIDx8ZwW00=;
+	b=NGVj93wf17xbHcLNt0/5p3r8u368jXj6uxWgmUd2XahUBbrhnTZvrgNXrelJkOxncSow
+	 8dYmmek0PFEShekKdhgGTi1e3jXpEwiRLvAmsEvrGyTCdVNwH13nK3Sc/uQnBBRY8o3vM
+	 FNoL09Y2fOKZnDtwFMvKX/1IxaH2tNTb1STlauS0Vn0OUsoX4bOBlYoRsxtiMS0amUSqL
+	 8BkhMxBpTb+MABnEwofwDwWuijHV2waCsXuyigYYYNyq+4oif/C2nIMoLGkr6gXLcfwFa
+	 G3iV4oSrs02sldnqzVty4Ae1hT7NAm0qPUIMqD1motiybWzZVautSmNT1vXfV9snrRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jauyyrkr;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rBiLbO4U;
+	arc=none smtp.remote-ip=209.85.128.175
+Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97732606A325
-	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 03:36:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97732606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3098606A325
+	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 03:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3098606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jauyyrkr
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b595601695so4451487b3.3
-        for <printk@lists.linux.dev>; Thu, 10 Dec 2026 19:36:25 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=rBiLbO4U
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b4d86f5328so4024877b3.0
+        for <printk@lists.linux.dev>; Thu, 10 Dec 2026 19:36:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796960184; x=1797564984; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1796960186; x=1797564986; darn=lists.linux.dev;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=gEXKJi1r4q/WNdhVf+U/EqVZTtBRM0FCxEI+o+VO6gc=;
-        b=jauyyrkr1wwG2J449WAHDuSQjM2hEA3tGCZTNDMt8ErG71BHqE/4Tq1voyFSHfROrB
-         MUwbqx5kuMfQogWVNH0bmlvyjkc2FdRdgUEvCV0+bAc9/5/4W0B9/ULUhYJpvE6k6h3U
-         Zf9xCloHBBkwxQnHqmD3W0fkHXQTJyLxCewaA=
+        bh=gu6B27ytSraSTqnnpCwQ9Q6tFRlLk94KEtIDx8ZwW00=;
+        b=rBiLbO4UxuSjhARBrvCrGqupAi776lSRgG5wEWT3/L3wu6Hv30sxgaALZO9SUgkdPy
+         spiGEE1v7L8enJj9DIccpKFaDAa76y8YHn4EYW77u59b4nzAYUEknYpakpNWrCNw+yWF
+         hClJJqolM+6OZG/sqIFHInWuHMqA6Y4YB81Rk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796960184; x=1797564984;
+        d=1e100.net; s=20260707; t=1796960186; x=1797564986;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gEXKJi1r4q/WNdhVf+U/EqVZTtBRM0FCxEI+o+VO6gc=;
-        b=nEjOLM3vr+nQluRkycb6oRkmfTddlOwPDrWZTplVyI3B/Gdec3FpC8SWUV9di7syBD
-         SJ8KI77O6ZuqLqlsuYzmiTcMiNDolM7UPJL9pvxpUoZvH+n9GLfpU0lGhXuEMvzblMHJ
-         aZ+LAe83TQOxgrX8/+xLzeNyJF4WbXcyDxDkGQJppvo5wt5+1+LzDgT8BoVPVWc6v2Wj
-         r4SvNZaRyzU3/UpL1Ge6tcvnEYVf4zNJLfEzidpEjr4dUZ3iXU6jxjvI1aqTpN8RrYOy
-         /9Ocht4xXktQlIwr6Xx0KAuTpqox4y9WNbafD2fMT4iQu0O4RogCtHsBcvG/LgVcogMd
-         tzxw==
-X-Forwarded-Encrypted: i=1; AL+hErH3jX9FDVayEegAS19IAUkqvgmQmV0/ET0Dhd0gQMvfJjvbg6CHPu4/EEU7pJA3XCbYansH7bw=@lists.linux.dev
-X-Gm-Message-State: APuU4Z/MxDOLzR15D6wYDBue3sFOVTDvVjvnnRiHALXt4lQTDuK4V5+k
-	69/pazeGkOe9saG9AZIOicg97oKm899qsDzd1YT/vlhYOY+9zI+QuZ0vH6joJuSXFDw=
-X-Gm-Gg: AZFdTZehGD9qybjZwHKt+ZvdkUMMWiqRDRKyprbQUNIirP7qDWllbNyBEyBH9Ny9tAg
-	21CU67EbV0pk+gISVNfbBa/TI1kCnk797oy+RCDqF+DWQI4nOwkWtmGojXzdXMad/44Jv40h8Qh
-	+hBZwTUqRErKm4FUcRw+YvU6izHL02sIex+jhHUgsyhYIKdYVrdhPK4AKPM9HbKRWFtmgA883oG
-	CWo7KJ2F7RaPGi3zwAFCZZY5Z3pzkf3NJJvYE+TWJVcHQuVeet8Bqp3JNelfgPHvsvGneIkAf7P
-	s5q9iemNDVWhfiK68pfJUZ98TzWFpC+FNIUpHdptVm2cuJXNMqnVmQVfF21J+jJ/0xgL7l5/SWq
-	2QY59PW2CDSftrHa8pr3aDS2MATiSinHXQGm4fIyQZj0P7gkxey78p05JKPFDHEntOCEaqHzM2e
-	6qwek2xpVNff15+OaSc+Ehm0OGa45FzMFONrvRdB/cmOo+87AYZCZxPVl6OaopncEZ1hxAOQKjQ
-	GtIGlnXbKljBB1BZb1MGirODjTm0WM36YE1jgdSh74XhnlKGwnTiw23QNjFw+O+znBsocFWhd6p
-	pfzmf/ditazUZlo5iNKBhvKspvhOHTSqKAL/Vj2JgF5cEvX/aJkUVD170jV/cf1hEPAeWPp+T0N
-	t1j7Z4fwh48KIwXMHF0B8lqaEJGVNrvndRRcDLtgJak0PrPRYvgaaGhLQF9/K7HwIg53ldfUFj/
-	hhrGIuSXTA5doSbLuo240/dBVLYj9O1z71sCmcRMe1EjJljoLLH/2hk0UBKfjcay/wv4btdKfEz
-	DyeN1JkJivmQjgzIDg=
-X-Received: by 2002:a05:690e:14c7:b0:680:175a:bdf6 with SMTP id 956f58d0204a3-680501f3365mr782010d50.152.1796960184392;
-        Thu, 10 Dec 2026 19:36:24 -0800 (PST)
+        bh=gu6B27ytSraSTqnnpCwQ9Q6tFRlLk94KEtIDx8ZwW00=;
+        b=y5mwE29EuS1LibN9CNaOYhSQh3LfJDUo/Dj1IEbV7J+DFnikBbOmUSdLInGA8wsG48
+         kySX1m8Z+YaEmBrin9YFe2SOLLG7DkQtkMnkXb+cO54tCeQnz3KwqBtvEkmiv9l0VUzP
+         Ifr5s5YTHJPvM1Qmn0sxKPVqoCFzStBTf1VxeypnmTn1iEyI595hpCmA5yL9+g6ZiqLe
+         NWgMl4BoLwXGWEQ3M3LjFRdj6f8c5il5c+AUpMNCaH8JqXgO4OKtPJf50QR5EIPBqtcv
+         RJ6msZqErdFwKzZjtO1nhywOiw+RrOaFvs73dnNqy5RPH/9qJrv11Y2TJB21cpchaDUg
+         2tpg==
+X-Forwarded-Encrypted: i=1; AL+hErHNm2VoXli/0I+22MsSbnkZwsMigu4Lm4H/bsG2tR49AgRp30GiVxWB1gpUleV51M2XdPy4ll0=@lists.linux.dev
+X-Gm-Message-State: APuU4Z8mydbBgq2bxkGInOP0tE1//YoieV7GJiLefSVMRPcx+lkvMgk1
+	ytd3ArtxITLSKk4qi3vH7lqsZQ/oQ0C+v5NLFhZz6bFpEBa64xPt7BiUzi6ndqL0XYQ=
+X-Gm-Gg: AZFdTZdYYspUuY9u69fL5Q9jbbTByjze5KRJfejiNwNsBEPDhLwWnitN6ar7shd9LBn
+	rZI8PnlTKkGOqwvV+CoB/rOS/NL22Ob7yf+OBcmtNJL6iyCS3F2BQMPq7NQUIXIgu1XCYNJUCpm
+	sjiz9wrBgQ1YpfZnVEFo7Ua0Ilj13t7tvE19zvic/4LClZMZftVtr1GL5wuvXUNYynW1Cwvb+Fk
+	up3TyyuydbdOyjR7WjpxD3uCMZnHdwlRao0JOQywcC6xBwP49pEFyherE+loD5VD077dkxdxihi
+	RTqWpGF9zUZOLy6KIsSepIIdOXklWb9EzSXLIMcF89R8XqWU3XY0uXti0Xq6vVVB+kh0rMKfBVg
+	PKXThFcBfOmVgZeo+Y6RP3QZ+gMIkADDXDNXw1POi3r/K9I97SgcJ1zDqlkXXFxfI30zpsA/rPK
+	vhSSmFKWnYD+86bDQSgtpYENyzSemb2EoTt1Us5Pr5DOg32iZX9RCnadyDXJ4vRH2Ndk+O2itBG
+	yscDrP7Q9j2EVh3+kIIAi7LOENS4HkiDxZNSDSqKPDhIXPG0nD9kru6SqS3K7C8JmxBqTp+RvOF
+	YNjCuDVs9ljR3KAvTUo2aPw8ooiC1IEoAD2PQqWVwENz8dSyKm9iyEwus6AdXjkdYDWlt6WM25D
+	wvISFb/+c8TBEZ5YlbmXGhvl4xqucS7OA/bAkX0qpJHCEjwSxWhTtLDJPAJwvyr4XHMMHv2qxVE
+	S1ajghxSCH5v7Ui9ZFNFOoItdv7AjtStO4lGHEZFA1tqUFNg2alYeYF3DzM+6Qwg5XVwMAvwad4
+	+cNNVKE3qHVspz4VUaaf10z6Z+AA7AWBYfikRrk
+X-Received: by 2002:a05:690c:385:b0:8b4:d882:49d6 with SMTP id 00721157ae682-8b75e88cc8amr7989357b3.0.1796960185850;
+        Thu, 10 Dec 2026 19:36:25 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ebc71adsm5159797b3.29.2026.12.10.19.36.23
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec1a4a0sm5126917b3.43.2026.12.10.19.36.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:36:23 -0800 (PST)
-Date: Thu, 10 Dec 2026 22:36:22 -0500
+        Thu, 10 Dec 2026 19:36:25 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:36:23 -0500
 From: Chris Down <chris@chrisdown.name>
 To: sashiko-reviews@lists.linux.dev
 Cc: Petr Mladek <pmladek@suse.com>,
@@ -92,13 +92,13 @@ Cc: Petr Mladek <pmladek@suse.com>,
  Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
  Breno Leitao <leitao@debian.org>, Xuanqiang Luo <xuanqiang.luo@linux.dev>,
  kernel-team@meta.com
-Subject: Re: [PATCH v9 11/18] printk: Toggle ignore_per_console_loglevel via
- syslog
-In-Reply-To: <sashiko-outbox-253279@kernel.org>
+Subject: Re: [PATCH v9 12/18] printk: console: Introduce sysfs interface for
+ per-console loglevels
+In-Reply-To: <sashiko-outbox-253297@kernel.org>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <5e68fdd58a841dea5cff7faa05b052d95dd532cd.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253279@kernel.org>
-Message-ID: <axtvtjQxUHF5bwpK@chrisdown.name>
+ <4fcacd1943ad43804431241c50d816f1596fc8c6.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253297@kernel.org>
+Message-ID: <axtvt-AUb5sdy8Zl@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -113,29 +113,13 @@ Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
 sashiko-bot@kernel.org writes:
->Can saved_ignore_per_console_loglevel hold a stale true value when
->saved_ignore_per_console_loglevel_forced is set?
+>Does each netconsole target actually register its own console and sysfs
+>directory?
 
-Yes, I can reproduce that. Will fix that.
+Any changes there are net-next stuff, so let's leave it for now given it's
+not in this tree.
 
->Should ignore_per_console_loglevel be restored before raising
->console_loglevel?
+>Can these plain reads of minimum_console_loglevel race with concurrent
+>updates through /proc/sys/kernel/printk?
 
-Yes, that order is better.
-
->Can this pr_warn_once() fire on rejected calls and miss valid ones after
->SYSLOG_ACTION_CONSOLE_OFF?
-
-Yes, the check belongs after the level is validated and the override is
-restored.
-
->Can ignore_per_console_loglevel get stuck enabled when console_loglevel
->is -1 (LOGLEVEL_DEFAULT) before SYSLOG_ACTION_CONSOLE_OFF?
-
-Also yes, although one has to write -1 to kernel.printk first, and
-CONSOLE_ON doesn't put that console_loglevel back either, with or without
-this series.
-
-For now I'll keep the saved state with the above fixed.
-
-[0]: https://lore.kernel.org/r/axhNCyVB6UzOxJe9@pathway.suse.cz
+Yes. I'll read it with READ_ONCE() in v10.
