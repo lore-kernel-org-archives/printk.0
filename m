@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996983;
-	b=SRrO/Xmjh6tdc6JgNlE7OwzXGdOC7mALGQ7DQ8shJ1NSpfdZTrDcJXXo/It42OCvxevM
-	 NCTLGgmOq4hHsZ9RVy69zbhoASwXJstxm4a5SzPktXQU6fqjOegHc8ztdV4af68KLW7dy
-	 BAsBEKVHFYf5AY1taAhq/pxHQUz0nLjreUBLAzX9iPUzXG2PvVlmBiMfW6h8z4xxNINTa
-	 Y80uXW+n9qpru4qY3wc1esh6z5L/KveIOXbbOV2IR+SWJtOWe3DXbiUzAiRaupXr9DiXb
-	 qHxATAWhLqMC9vOxHAEHbgMPyahfL0RE8xMtpCY0MHDk0yshRJn3K7G//3+9dHeKR2A==
+	t=1797003102;
+	b=xz999M5kCA5Khwap73kYtJKe/p/RrYfxrtATT1k5e4NvPf7Mvq2L4sNOYYgzUFhKcm7J
+	 vLN6V3quJDvieQSkENazEyYrI8l2G/jpMBSYo/E+F/sYivmI048itV7K/GVzvgoAYvJki
+	 RX8TI0mxuhJCsz7VuhtnWVQsC8hzmUlZx6ZcJzF2I55iDotr02hMTd96pgeSTZA++mfur
+	 YaqC1xcwCyVsWF5ywIlExy5jf3vNuKngfkCQlMVlZbeyJXaVE3IBDftDidPIwPPOS+Zr2
+	 L3h6+yC4azYX/7xu1AH8NKRV6Ta3YJjze+G90GYmmM/wjmbV/d1krh+ZxLzXuISU4Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996983;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797003102;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=nxigdO1ayG8qp+xVXX8DeTmohZLrYAe5Pqd/ywDlybs=;
-	b=G/IW+Axuf0ApyugpWb/abJXBPa+HfLyQ+3nkwQkEeEKm9jUjvrSN8ltyDVNGlPjg4LJ4
-	 8+UJAyxxpHmaNhBfEJC+ojTXnIQBc+1kP1Q5Q5jqqtF7dXhnsnHZ0WTVg/I+Div5Pz33A
-	 zfSAIczZnfC4mb91hn6VgpIgkemLrzidvEpjWVJvgjIJ0oYUThTLtRCKPbBFnCECn53Wg
-	 ztsCGPoXaKfW73L0BVnNbofI+MAn6u4TZdori5ruJTPd2PejrGpciwBr8G8eQhu3nYF0E
-	 2MHwxNH/6gX+RDncMlymIO/wm2rux0B6zIiKd0bBxxanasmLlfnxibF8oikHAJyd3LA==
+	bh=tGD/5TLDtkH5Q1FA3FfvvLd5phd5LZlwDpyyKUckTDs=;
+	b=Cf8KVL9QwFy5fwxSuSAilUvmednHlcZXxpH6llm2q3qYevW5ZqaL/522skO0c3vEkIJ+
+	 6+7YLrf3Tj79Zu2rBP4lx/bPNnHB5xlJynDWOIRO0Y0oXT/oD5GWCOox3bZiSA3LqKO79
+	 /5Vw51o2+zLcoXJ6KSkVUtX5wqAo3Ft0GKVGI04DCUEbqG1eVoadgVuanLlI+QxrJalrC
+	 RfoO+CEQnmoHpC9dVwGJAnYTQrC0AQxmJWxCvms9yl/Lm+6NJnoKicxA0+eQIyamGV4S0
+	 qYDZRWeb3bgekLJ+IEiJZrXR8NAS+XEAdvYiW42nZuJPE0X7dlPWky6xAVxksrPZzYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TQ5agVde;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z2On73EZ;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AB8606A329
-	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 13:49:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9AB8606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C609606A336
+	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 15:31:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C609606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TQ5agVde
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-49412eb1474so521427f8f.3
-        for <printk@lists.linux.dev>; Fri, 11 Dec 2026 05:49:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=Z2On73EZ
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so169592666b.2
+        for <printk@lists.linux.dev>; Fri, 11 Dec 2026 07:31:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796996981; x=1797601781; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1797003101; x=1797607901; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nxigdO1ayG8qp+xVXX8DeTmohZLrYAe5Pqd/ywDlybs=;
-        b=TQ5agVdeDS7rxxqtYt0bKbQcE41U1AOFzhJJckgjhc21zt+kDqRCtiXU1k/iJqTz9L
-         XHSqZhluyZll1sWDPAP5aA3SUDYnZI6tLAcUWppvQebybfZ0Thb2Fg+1tomi04sthQjY
-         4ZdH88WLWXmIfcVsLFzaHwp+7DL0nFBpIKZfk0skR5tgnEwBkLTpgJothT6LrgYlKO99
-         DGWJIvzf6VrSuXLUC42ERNpDtpJWclJ89lzZhnjWDogOe+nAN3WK1ObR1Ixj/p8DbLZd
-         IfPgeIu7xlXFjt81JWIIl9AXFToPeMt8sIR/udd5FcHd9JfQS+m7MY8qGtQXFaire6mK
-         6wqQ==
+        bh=tGD/5TLDtkH5Q1FA3FfvvLd5phd5LZlwDpyyKUckTDs=;
+        b=Z2On73EZ7YNv3Xdl5n32zjLbHS86A0rHxT+F6ZZybkCsr7WVp3GAococgohGfejIyf
+         go2dhDXk8kAa8oOZZ0j3I3rU/OeMDP0ZGMn6QST24+WUlZDDW10NcJDqbi2thdgXGA2q
+         +PVHv3zLeqzghM5K8brRA2A7HkO/MW1tjdjBgGpOz2jUR1rT9jrVISP3m0Cg+eEIq2/I
+         +qCXKeQQM4TLszfMBKXICgNC1PKEVMgcoIyoexzKgLqSJy7j3gmL8BoeHmE9wjg0N6kr
+         okyxuytHKx2vfkIcr7FGvLoWL0wpJlbiuHmiXhq7cSK6xJWZzWehOHpNkYxqTFBo993P
+         l0iw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796996981; x=1797601781;
+        d=1e100.net; s=20260707; t=1797003101; x=1797607901;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nxigdO1ayG8qp+xVXX8DeTmohZLrYAe5Pqd/ywDlybs=;
-        b=FEwu1BOs73X1jnl2Z/hkw9ztHRlzXPz1vMOpx7mIKaYIhHtsvuIMvusa1r2AVD6bHr
-         ris3E2HKqfW66b3xp9hC59Jr2an4JIfqtkfPFjYn37fRqA+9kYVzemjBjaKEG+y3L/Lq
-         YKbZQ1c4PnWylPflyRL1UJlK0hhWUaiN285bI6H4wLPVDzNAITl/vLkTigNYtGuQuy6z
-         KilLREC8ouuyl616aLZYXBDppcCAqkGIBCIIX5+IZ34UtKgAup4BDS2G6lWPwhn4iKjQ
-         WF+wL9/ZOXnHiWnyo528PIrjlQmJFejBPGE3sz8x8VtzqbBi/hLydRAkKjl2xsqSztxL
-         yStg==
-X-Forwarded-Encrypted: i=1; AL+hErGnsa/vkv6qQyJ6m86Za/1MsrcVNYYq/Io15AbGr07FmgHgeZZ58k45qmS1Ab+RQ+/ih6N9uvc=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF5x/IJSBJTaGWAo06jLK9Lpfuq0XeYPKG9XeOx7GMu60q9Cj9I
-	vEFzRByWhMF33YtbxEFQej1XxQ1SEbTxUW4OZgNghRN0/+sWzCiVxluHFiAkUsIepzFrUfaTaF9
-	ZTRxN6CQ=
-X-Gm-Gg: AZFdTZdw1K9URgmIC9vk3CEEWDU8apZqAm5bHEYDso1KKQbq3Em5VOorJ4+h4TrbROV
-	t/xI3XNEQCjrnOUwYXQBglbJEowFLdOgCT26sk8qpQ2LOo4URBaI5u8o7lU5fK9jkwEYqj/QYHs
-	8Ojno+N/uDWTUwFOUbapYFkqSeudlyVcSTjdGLnM7N4IG37QKzEGKHJD9LsmqW97aMnCh8xxmTf
-	laOnz9SHfqe11zO885qRfLIQD4pIGxl+2ZEcrWeIiuskwyEce2kQeptKq0aXlcZ3CJegUd2NatG
-	8HKjaKu8+xCCrY6o/lQW+XumpwezmfCLqv6fdCPZT5c/T5aRIHVLw+hqsVd5Suvnhahbp9/6+q8
-	Nu/ERHpUYM+vTOQd5/sxWTNDK0pintvjPz21/92zapBEt+7KPE+36muZgXNta8Wig8earD29ZQm
-	E2e749FHFNmw/+w5c6XTSnWEL/E7yZdx3njMXIG3gRbef1uKJc+ymhosaFJfjp0tD6tsICluP5L
-	xjhrUcMzVu0aQQuCPp7lNsMi0oWthtA9H8VvA3DK37xPIh91jY8z3FNw0eHNoXkZDKslZ0/7hfA
-	4Sq0pnqivfEHjs1a2K9h
-X-Received: by 2002:a05:6000:2b89:b0:490:411a:1eed with SMTP id ffacd0b85a97d-4e33f5f895cmr3235714f8f.39.1796996981278;
-        Fri, 11 Dec 2026 05:49:41 -0800 (PST)
+        bh=tGD/5TLDtkH5Q1FA3FfvvLd5phd5LZlwDpyyKUckTDs=;
+        b=c0wmr6u/RNWPyyymkc8J1kwVTtcQtfdl3uv96PgB4RQPxRgr2cdRxqolqxl9Fab8bW
+         G1Df/1APZAaLxH1/Gyi08f4nBg3Hv2531fAiu5QSgEwmWQxu5iDcm46XW6xweR5pYttl
+         iQfTtDeDkWPWld/B1ot8KNXy9KGp4nYQ1bJQ7dT0ThB41D+Q4dEjcly33qkCqGBhPv8D
+         xau6DywDYEvBI/Z9pKH3nDA238IBUM04xHIugIJNS+Dm7clVYRo7bpwIZVd2mONwJFDJ
+         Q39rbbGZBm+LTokGxxaKVGXWG/UTu+WU0fmpMpz5OMyK4ngBUM1pqBwtCxXA8KyMo8kC
+         JEiQ==
+X-Forwarded-Encrypted: i=1; AL+hErGjMhLAS0BSp99stCLD+vZXKtwOuqnd0Vny/R4gPnlMN/q9wCXoQO7SWJ2J6kfEFWF64kFWjsM=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+5H6SlueY70EW754fCZjIfEYNMGvDmRxUUctRgFxn/y0ETp7dM
+	3FePiogREYPDchv4PSqw3e7XL908JbC0TDjJZ+mE7iULdjrFpSh249lGNoO6m0wnw78=
+X-Gm-Gg: AZFdTZd3w5X/iiuUbm9tv2WYp03e460vwcqjeZkKpEJeQyzFpMkJ1Q9v0i7dag/aNMj
+	/zuzXXLBEfoxUGOFcJbY6Iq5clJwxg+4XasSvvPISNz+V5BXZEychZL5aPcGmPuzkkSco9cOSnz
+	GWZ51jHlqoBIB+b9vRHy3JzNmXcvF1CVcMIasKO3DEmu8yLqpxDKZ+8pbZtVLVrx3HKPsWvY3hk
+	+G/KS1/BmCiI9KTFYglazMxWboa8833UP/loBnfcHIYK6UXrfEkYA1C7PisFqjHlSBCE7zR1/N1
+	B1vX/GY2VX3QOfw+1CQatiGpb04o2DiT7EKtOAtx3hUoUSS62rZgMT8xzyKo03tX8yIWPxqRH4u
+	q3LyG29FoIJnb5tE2FxCB85F05tt8LCqwKAWvp0uVve9UISJHAox6dqkIHQGubURio+kdd31aOZ
+	vDgI1flBvP3ZeP2zvgLbx7Ef0la5w/cEqe+vbdRVu+YMqd6c9Uigyeflrt0abQA1cW7a3RsSkzI
+	L1/aVDtGzDURSk34EDA++kz57oomx/5uZrdyPezWPbw9aod+P0ZWIxBrz8hRPNbVCITwaXECe12
+	ShudhLSbp071tmkAqSay
+X-Received: by 2002:a17:907:2d2c:b0:c55:913c:f80b with SMTP id a640c23a62f3a-c55d1105179mr231275866b.22.1797003100786;
+        Fri, 11 Dec 2026 07:31:40 -0800 (PST)
 Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm6139567f8f.55.2026.12.11.05.49.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3450sm6623634f8f.12.2026.12.11.07.31.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:49:40 -0800 (PST)
-Date: Fri, 11 Dec 2026 14:49:37 +0100
+        Fri, 11 Dec 2026 07:31:40 -0800 (PST)
+Date: Fri, 11 Dec 2026 16:31:37 +0100
 From: Petr Mladek <pmladek@suse.com>
 To: Chris Down <chris@chrisdown.name>
 Cc: sashiko-reviews@lists.linux.dev,
@@ -93,14 +92,13 @@ Cc: sashiko-reviews@lists.linux.dev,
 	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
 	Breno Leitao <leitao@debian.org>,
 	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 01/18] printk: console: Add a sysfs class device for
- each console
-Message-ID: <axv_ccy3S-cfTG8K@pathway>
+Subject: Re: [PATCH v9 03/18] printk: Prioritise user-specified configuration
+ over platform defaults
+Message-ID: <axwXWV7-9o0Jxhge@pathway>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <51e3446f4d697c455d311aecf3aebd456db621fe.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253291@kernel.org>
- <axrdlRWteFEe_aDw@pathway>
- <axtvqROYYdIx1fvQ@chrisdown.name>
+ <835855888d2a418433150ff3776cc70567f4b241.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253285@kernel.org>
+ <axtvqwtVUCr2bBxf@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -112,76 +110,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axtvqROYYdIx1fvQ@chrisdown.name>
+In-Reply-To: <axtvqwtVUCr2bBxf@chrisdown.name>
 
-On Thu 2026-12-10 22:36:09, Chris Down wrote:
-> Petr Mladek writes:
-> >Good question. I believe that it should not be a real problem because
-> >the boot consoles usually have another name. For example, the uartlite
-> >console:
-> >
-> >    + early console is called "uartlite"
-> >    + normal console is called "ttyUL"
+On Thu 2026-12-10 22:36:11, Chris Down wrote:
+> sashiko-bot@kernel.org writes:
+> >Can this overwrite c->options when a braille console entry matches an
+> >already-added console?
 > 
-> That one is fine, but the report is about liteuart (the LiteX one), where
-> the earlycon and the console are both called "liteuart", so both end up as
-> liteuart0. I haven't found any other driver which does that, but.
-
-Ah, I should have searched better.
-
-Hmm, I am afraid that we could not change the name easily
-without breaking the backward compatibility.
-
-One solution might be to add some suffix to boot console names,
-e.g. ":B" like the 'B' flag, so it might look like;
-
-# ls -1 /sys/class/console/
-tty0
-uart8250:B
-
-But it looks a bit ugly. And it is not consistent with
-
-# cat /proc/consoles 
-uart8250             RW- (ECB p  )
-tty0                 -WU (E   p  )    4:1
-
-A better solution might be to unregister the boot console when
-a real console with the same "name" gets registered.
-
-It should be rather easy. And it looks like the right think
-to do.
-
-> >I am not sure if this would help. Some parts of the sysfs removal
-> >are asynchronous. But I might be too pessimistic.
+> It can, but I don't think skipping the update is the right fix. In
+> console=brl,ttyS0,57600o8 the options are the serial settings for the port
+> the braille device is on. When ttyS0 was already added, we drop the brl
+> part of that entry, because brl_options is only stored for a new entry. So
+> one gets a normal console on the braille port with or without this patch,
+> and the patch only changes its baud rate.
 > 
-> From what I can see device_del() removes the directory before it returns,
-> and only the release of the device can happen later. I also tried it with
-> CONFIG_DEBUG_KOBJECT_RELEASE=y, which delays the release by a few seconds,
-> and a console registered right after another one with the same name was
-> unregistered gets its directory.
+> Petr's preferred console cleanup makes such an entry update brl_options
+> [0], and with that the braille console needs the options from the same
+> entry to come up with the right settings. So I'd rather leave this as it
+> is and get it right when rebasing onto the cleanup.
 
-Sounds promising.
+I am a bit confused. What do you mean with "leave this as it is"? ;-)
+Do you want to remove this patch?
+Or do you want to keep this patch as is?
 
-> >Well, we might solve this when anyone sees the problem in reality.
-> >It should not be a critical failure.
-> 
-> Agreed that it's not critical. That said moving the call below the loop is
-> a one line change though, so I'll do that in v10 unless you'd rather I left
-> it alone. It doesn't help with keep_bootcon, where both consoles stay
-> registered, but then the warning below covers it.
+I do not have strong opinion. The inconsistent handling of Braille
+consoles does not look critical. IMHO, there are only few users
+and they configure the serial port just for the Braille console.
 
-OK, let's rather move it in v10. Especially when there is
-the name conflict with "liteuart".
+Anyway, there is a risk that this change might break some particular setup
+when the options on the command line are wrong. But the new behavior
+makes sense. And we should try this change in linux-next and some -rc phase, ...
 
-> >We should warn about it. It will help to prevent introducing conflicting
-> >names in the future.
-> 
-> sysfs already prints "cannot create duplicate filename" with a backtrace
-> when this happens, but that doesn't mean much to someone who doesn't know
-> where the directory comes from. I can add a warning which names the console
-> in v10?
-
-It would be nice.
+> [0]: https://lore.kernel.org/r/20261111154816.71103-15-pmladek@suse.com
 
 Best Regards,
 Petr
