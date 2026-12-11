@@ -1,76 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986268;
-	b=yufFH11j8XSsRtPhYn9wBT+wG7ZIVegdDnU9UrCCrBntZENbC0oJSFANLNOY9d0MG/mg
-	 WiVitJkj0zQR5OSDnzYOTv//4eT4R4NE3aODvFY3teA530bJB8sOIz6mUfVEV+u+yORDP
-	 gUJQdeEhKZ9pfCkfYXdugcDzOScfW6KlJVhij508fJVj1jv736UOOtF39l/BDfPCpohl9
-	 XdEVr9jlwevm7/w59px6vg1DEYi/NnJrVpmwIcLfvGg9bzpZgKWpxrDhD+l0GaH/dSf6/
-	 hrDqzGGKq+b8YwWQnI+G/m+j2QrYUYLkk2F24lLhKWmL8cjdzjrtcBMamOJjZDvjGVw==
+	t=1796996983;
+	b=SRrO/Xmjh6tdc6JgNlE7OwzXGdOC7mALGQ7DQ8shJ1NSpfdZTrDcJXXo/It42OCvxevM
+	 NCTLGgmOq4hHsZ9RVy69zbhoASwXJstxm4a5SzPktXQU6fqjOegHc8ztdV4af68KLW7dy
+	 BAsBEKVHFYf5AY1taAhq/pxHQUz0nLjreUBLAzX9iPUzXG2PvVlmBiMfW6h8z4xxNINTa
+	 Y80uXW+n9qpru4qY3wc1esh6z5L/KveIOXbbOV2IR+SWJtOWe3DXbiUzAiRaupXr9DiXb
+	 qHxATAWhLqMC9vOxHAEHbgMPyahfL0RE8xMtpCY0MHDk0yshRJn3K7G//3+9dHeKR2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986268;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=SyRUgdAseFvQYY6YRpyMABcs2hVciKwMS9zJqw63CrM=;
-	b=M2ZlFhJn+em7WfFWg4TwScBaJGjAnGz8Xqwu4aiJ8YT+Ops7N4I7hZZP/oTpaoKQa1ab
-	 q4QD4UAFI/U2pLI5M05fJl9ybDYx2FMD1d5ct5JjV/3H9qi48MvVF/rH3OiIxY8wpqAiK
-	 MbmeJOXpJLRKKDLU4aZDs20BvPfmY4SmxhcoDPy1BhwjTTok3vFSBGK/Cpz/lleXrtOWy
-	 993mIHpzzPLXFNJQCUo7oKITGEShP+cEWUcNIE9YmO8/kJuqDxQ84RVFllq7C7NmRwl+3
-	 gxarg1I4ZOtKlZCyk9/Hav3wBZTw/TDD5KUpVbfClNOiZAPk9AL7NMEPTTaRMPOnk2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996983;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=nxigdO1ayG8qp+xVXX8DeTmohZLrYAe5Pqd/ywDlybs=;
+	b=G/IW+Axuf0ApyugpWb/abJXBPa+HfLyQ+3nkwQkEeEKm9jUjvrSN8ltyDVNGlPjg4LJ4
+	 8+UJAyxxpHmaNhBfEJC+ojTXnIQBc+1kP1Q5Q5jqqtF7dXhnsnHZ0WTVg/I+Div5Pz33A
+	 zfSAIczZnfC4mb91hn6VgpIgkemLrzidvEpjWVJvgjIJ0oYUThTLtRCKPbBFnCECn53Wg
+	 ztsCGPoXaKfW73L0BVnNbofI+MAn6u4TZdori5ruJTPd2PejrGpciwBr8G8eQhu3nYF0E
+	 2MHwxNH/6gX+RDncMlymIO/wm2rux0B6zIiKd0bBxxanasmLlfnxibF8oikHAJyd3LA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y5xNz5LK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZAj3J3Cn;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TQ5agVde;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F81E606A31A
-	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 10:51:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F81E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9AB8606A329
+	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 13:49:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9AB8606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Y5xNz5LK;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ZAj3J3Cn
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796986265;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SyRUgdAseFvQYY6YRpyMABcs2hVciKwMS9zJqw63CrM=;
-	b=Y5xNz5LKGB2KhbCAnhc5LmesTg71yHfTYi8K0csaZvA2AVwKNAnaruypSF+tknaNcfi3xn
-	KJMP2EpzYJo1f/A1DgwmFFumrqNaWDPMvnWHNxuG+os3kWxVIYCHZO3aKhcm9yzaSGW+v7
-	6zJUcYpl2nSGuW0/kmCfFSdDsI1No6s3zn3TdrnBtynqAP78cfDVkV5nt6Dw9bkZoKCRS5
-	PNCPoiQRrjixrMoYOPCuY6mkGkpc4pKe351DfXPENoWmUnB/BrTzRHizyI6VpY49JXY8s2
-	9KwuicUo4sniP5s6NXrnAAp+h8PhjLlAXCm1nHnlJjP//CnPHGGiBJ1oBfW4kg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796986265;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=SyRUgdAseFvQYY6YRpyMABcs2hVciKwMS9zJqw63CrM=;
-	b=ZAj3J3CnoZNsCeNp9DS1o0jFhuZeNummkngSgQixsAPhcmJfTB9t7VDcwq/UEfZlyaE9JG
-	j/PXodkSTW8iI0AQ==
-To: Jelly Jia <jelly.jia@cixtech.com>
-Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
- cix-kernel-upstream@cixtech.com, Sergey Senozhatsky
- <senozhatsky@chromium.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>, Cristian Marussi
- <cristian.marussi@arm.com>, printk@lists.linux.dev,
- linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
- linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI
- timeouts during resume
-In-Reply-To: <axvL4679AYEnExLU@ubuntu>
-References: <axkojoXFqfR6LI0f@ubuntu> <874iclzceu.fsf@jogness.linutronix.de>
- <axp768dsfhNBI0vf@ubuntu> <87y09xxitd.fsf@jogness.linutronix.de>
- <axuZ4Axpj/f2TeIc@ubuntu> <87qzfow5ra.fsf@jogness.linutronix.de>
- <axvL4679AYEnExLU@ubuntu>
-Date: Fri, 11 Dec 2026 11:57:05 +0106
-Message-ID: <87ld5ww0o6.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TQ5agVde
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-49412eb1474so521427f8f.3
+        for <printk@lists.linux.dev>; Fri, 11 Dec 2026 05:49:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1796996981; x=1797601781; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=nxigdO1ayG8qp+xVXX8DeTmohZLrYAe5Pqd/ywDlybs=;
+        b=TQ5agVdeDS7rxxqtYt0bKbQcE41U1AOFzhJJckgjhc21zt+kDqRCtiXU1k/iJqTz9L
+         XHSqZhluyZll1sWDPAP5aA3SUDYnZI6tLAcUWppvQebybfZ0Thb2Fg+1tomi04sthQjY
+         4ZdH88WLWXmIfcVsLFzaHwp+7DL0nFBpIKZfk0skR5tgnEwBkLTpgJothT6LrgYlKO99
+         DGWJIvzf6VrSuXLUC42ERNpDtpJWclJ89lzZhnjWDogOe+nAN3WK1ObR1Ixj/p8DbLZd
+         IfPgeIu7xlXFjt81JWIIl9AXFToPeMt8sIR/udd5FcHd9JfQS+m7MY8qGtQXFaire6mK
+         6wqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796996981; x=1797601781;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nxigdO1ayG8qp+xVXX8DeTmohZLrYAe5Pqd/ywDlybs=;
+        b=FEwu1BOs73X1jnl2Z/hkw9ztHRlzXPz1vMOpx7mIKaYIhHtsvuIMvusa1r2AVD6bHr
+         ris3E2HKqfW66b3xp9hC59Jr2an4JIfqtkfPFjYn37fRqA+9kYVzemjBjaKEG+y3L/Lq
+         YKbZQ1c4PnWylPflyRL1UJlK0hhWUaiN285bI6H4wLPVDzNAITl/vLkTigNYtGuQuy6z
+         KilLREC8ouuyl616aLZYXBDppcCAqkGIBCIIX5+IZ34UtKgAup4BDS2G6lWPwhn4iKjQ
+         WF+wL9/ZOXnHiWnyo528PIrjlQmJFejBPGE3sz8x8VtzqbBi/hLydRAkKjl2xsqSztxL
+         yStg==
+X-Forwarded-Encrypted: i=1; AL+hErGnsa/vkv6qQyJ6m86Za/1MsrcVNYYq/Io15AbGr07FmgHgeZZ58k45qmS1Ab+RQ+/ih6N9uvc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uF5x/IJSBJTaGWAo06jLK9Lpfuq0XeYPKG9XeOx7GMu60q9Cj9I
+	vEFzRByWhMF33YtbxEFQej1XxQ1SEbTxUW4OZgNghRN0/+sWzCiVxluHFiAkUsIepzFrUfaTaF9
+	ZTRxN6CQ=
+X-Gm-Gg: AZFdTZdw1K9URgmIC9vk3CEEWDU8apZqAm5bHEYDso1KKQbq3Em5VOorJ4+h4TrbROV
+	t/xI3XNEQCjrnOUwYXQBglbJEowFLdOgCT26sk8qpQ2LOo4URBaI5u8o7lU5fK9jkwEYqj/QYHs
+	8Ojno+N/uDWTUwFOUbapYFkqSeudlyVcSTjdGLnM7N4IG37QKzEGKHJD9LsmqW97aMnCh8xxmTf
+	laOnz9SHfqe11zO885qRfLIQD4pIGxl+2ZEcrWeIiuskwyEce2kQeptKq0aXlcZ3CJegUd2NatG
+	8HKjaKu8+xCCrY6o/lQW+XumpwezmfCLqv6fdCPZT5c/T5aRIHVLw+hqsVd5Suvnhahbp9/6+q8
+	Nu/ERHpUYM+vTOQd5/sxWTNDK0pintvjPz21/92zapBEt+7KPE+36muZgXNta8Wig8earD29ZQm
+	E2e749FHFNmw/+w5c6XTSnWEL/E7yZdx3njMXIG3gRbef1uKJc+ymhosaFJfjp0tD6tsICluP5L
+	xjhrUcMzVu0aQQuCPp7lNsMi0oWthtA9H8VvA3DK37xPIh91jY8z3FNw0eHNoXkZDKslZ0/7hfA
+	4Sq0pnqivfEHjs1a2K9h
+X-Received: by 2002:a05:6000:2b89:b0:490:411a:1eed with SMTP id ffacd0b85a97d-4e33f5f895cmr3235714f8f.39.1796996981278;
+        Fri, 11 Dec 2026 05:49:41 -0800 (PST)
+Received: from pathway ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm6139567f8f.55.2026.12.11.05.49.39
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 05:49:40 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:49:37 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: sashiko-reviews@lists.linux.dev,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
+	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
+	Breno Leitao <leitao@debian.org>,
+	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
+Subject: Re: [PATCH v9 01/18] printk: console: Add a sysfs class device for
+ each console
+Message-ID: <axv_ccy3S-cfTG8K@pathway>
+References: <cover.1796617059.git.chris@chrisdown.name>
+ <51e3446f4d697c455d311aecf3aebd456db621fe.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253291@kernel.org>
+ <axrdlRWteFEe_aDw@pathway>
+ <axtvqROYYdIx1fvQ@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -80,34 +110,78 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axtvqROYYdIx1fvQ@chrisdown.name>
 
-On 2026-12-11, Jelly Jia <jelly.jia@cixtech.com> wrote:
-> Could we instead defer ordinary nbcon output only from interrupt or
-> already IRQ-disabled callers in this deep STR window, while allowing
-> IRQ-enabled tasks to print and restore IRQs between records? We would
-> keep the existing syscore and fault-diagnostic policies, including
-> emergency backlog flushing.
+On Thu 2026-12-10 22:36:09, Chris Down wrote:
+> Petr Mladek writes:
+> >Good question. I believe that it should not be a real problem because
+> >the boot consoles usually have another name. For example, the uartlite
+> >console:
+> >
+> >    + early console is called "uartlite"
+> >    + normal console is called "ttyUL"
+> 
+> That one is fine, but the report is about liteuart (the LiteX one), where
+> the earlycon and the console are both called "liteuart", so both end up as
+> liteuart0. I haven't found any other driver which does that, but.
 
-OK, how about this (untested) hack? You still need no_console_suspend.
+Ah, I should have searched better.
 
-For anyone that might be following this discussion, I am simply trying
-to isolate what is actually desired. I think this can be a useful
-debugging use case and with our upcoming flush policy flags, we can
-likely do a proper implementation.
+Hmm, I am afraid that we could not change the name easily
+without breaking the backward compatibility.
 
-John
+One solution might be to add some suffix to boot console names,
+e.g. ":B" like the 'B' flag, so it might look like;
 
-diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
-index 85fbf1801cbe0..1d63cbffb8352 100644
---- a/kernel/printk/internal.h
-+++ b/kernel/printk/internal.h
-@@ -200,7 +200,7 @@ static inline void printk_get_console_flush_type(struct console_flush_type *ft)
- 		if (have_nbcon_console && !have_boot_console) {
- 			if (printk_kthreads_running && !console_irqwork_blocked)
- 				ft->nbcon_offload = true;
--			else
-+			else if (!irqs_disabled())
- 				ft->nbcon_atomic = true;
- 		}
- 
+# ls -1 /sys/class/console/
+tty0
+uart8250:B
+
+But it looks a bit ugly. And it is not consistent with
+
+# cat /proc/consoles 
+uart8250             RW- (ECB p  )
+tty0                 -WU (E   p  )    4:1
+
+A better solution might be to unregister the boot console when
+a real console with the same "name" gets registered.
+
+It should be rather easy. And it looks like the right think
+to do.
+
+> >I am not sure if this would help. Some parts of the sysfs removal
+> >are asynchronous. But I might be too pessimistic.
+> 
+> From what I can see device_del() removes the directory before it returns,
+> and only the release of the device can happen later. I also tried it with
+> CONFIG_DEBUG_KOBJECT_RELEASE=y, which delays the release by a few seconds,
+> and a console registered right after another one with the same name was
+> unregistered gets its directory.
+
+Sounds promising.
+
+> >Well, we might solve this when anyone sees the problem in reality.
+> >It should not be a critical failure.
+> 
+> Agreed that it's not critical. That said moving the call below the loop is
+> a one line change though, so I'll do that in v10 unless you'd rather I left
+> it alone. It doesn't help with keep_bootcon, where both consoles stay
+> registered, but then the warning below covers it.
+
+OK, let's rather move it in v10. Especially when there is
+the name conflict with "liteuart".
+
+> >We should warn about it. It will help to prevent introducing conflicting
+> >names in the future.
+> 
+> sysfs already prints "cannot create duplicate filename" with a backtrace
+> when this happens, but that doesn't mean much to someone who doesn't know
+> where the directory comes from. I can add a warning which names the console
+> in v10?
+
+It would be nice.
+
+Best Regards,
+Petr
