@@ -1,72 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981460;
-	b=4X3mtCamlgcEggEN8SqITOPdR1SkksoIPvzvOmpMzVTVXfm2yIEsL2VbETrruK3rLZw7
-	 +zD2VXBPbwc/RkoPO02JZ9Poj76J/ToTs5Lm2EB5mqbDSlSIJQrUzIr77Vw3uCfPaSQ+3
-	 F2y+WwAj4/7n9eBC3faHON+xOE9C3iTV5wXLvs3EGaV6orhk3/ZE6KDZhpXwWPzYkKaRG
-	 LDNjbhnANxuroH7FEMzVmh6SIKPxey2pKbNW7i4BMCl3CpLgXhyMajdt2loKrToEC9kN+
-	 cmKvbuvz3lcN3iKae70fr9nCfsqhOiwlariIqIfDT0XNSFqjEywYvrxpjr0fEwcRLUA==
+	t=1796983797;
+	b=M7BdLymdTM2XuClq5mvAHf7Grt97RTx+ebNCposEADSfc3FxWXmvCZ8qZI7qmfUsbLgn
+	 QaWfxB63zOWD+qUvHbSuH3WvwycsqjPS9ThzxIeOKJWitZ5im3wK8LOSsM1joP7O3bYBd
+	 SCqeDGSkIcMzL0fXc0lYJbyDJF3nPYr1D9didbRS0dSfId3C928jOosncDGslZSXOmg6M
+	 AgiDLHJyr2z6jfD84EykxjQNpNBthKUjQ4HC8ZAS1CfTNa8CdTD6fKgyf3GGQOriy0Dwf
+	 eP9m7qvtEf3xUTSbDrF1LExPUAgU1mpKScHpPdotrT4tSmbLopwlnZLism/JXud4Bvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981460;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=2G49E+qArgAomK8t0Jhww0+c2TLNuNkszHwSTHuxzWk=;
-	b=giLpW6zoMujFcDJF40LSgWyqWZR0/7kjiPyRihg7v26j+3ACIxqJszPSp5As9RdQTqCt
-	 P8ciMcclsvsQmfAawL76GypQodqg/IbnMkwf1ERmtymM8pwQrf/Ble/weKdAdmOd0Ig33
-	 bXY7QWvJcESgws6Y6dqxDMmattImlgLK+BfpVAeVUBzNGCIJzlJO/szVnMU98XZ/ppU8l
-	 MV5hzfYPfx2L3trgEpgu1AhEeG7I837/mjgpzebR+Ab7oxzS2AmB/GHQgZ0svCMj4x9bB
-	 AZzHMI8f6ms+MpEeM4GF8WS4zbcNr5i1GexPNZHJaAvwQPna0AuiRDtRiPcwJ5bLh5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983797;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ycaLvZk88dCGxcaHieTJH0s7nlOJXn4NlCRrXSqeSwc=;
+	b=liZhiLmB5fE4/O4ptldrAauapETSEySLnq22VGjMlKfK8wuBaKuEhCQO9naj/5g3+wB9
+	 t6UdpqSQc2o5SIbWRsWcdT46nT3pBwaF9+DOQ2xQOw4NaYFj2O2OooraNFT/JWxI+vM2G
+	 FLP7Zw+PbfyDKM0OYQ9JAFTgtr4VcBxkGWuSfJ4OcoBlfPNVSDIWtYrs7/9S/5b8zg1Yz
+	 Hb/RO3nEKZKUicw/CeEvQ0YmbAkPU4AM7hl1O7UcCl6udxO65iI6Quj5CIukTIUoIH/+T
+	 xDxFwKVG7Np0pYPP0GLLWFACFihxz6YQuNZt6VsTvZQQODLgx78+ZcwGuVMiCwlmOwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h8HV2USv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ll1hmkU4;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=NtamgTyJ;
+	arc=none smtp.remote-ip=140.207.15.114
+Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC96606A31D
-	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 09:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FC96606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C74B606A325
+	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 10:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C74B606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=h8HV2USv;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=Ll1hmkU4
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796981456;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2G49E+qArgAomK8t0Jhww0+c2TLNuNkszHwSTHuxzWk=;
-	b=h8HV2USvmSK7XmwB/BirgY5v29LFxhjd1zWXt9wsEF1gH2mhX8LnyR7iTv//deSD1VLzfE
-	/n1UtypglsWMOcoFksVkOhsz6MEpqMon5NuVvoOEnvxJ+qNxcvhAYBreV0zPCPhDl8O5A2
-	9W7d4XNm4haBN/0EeB1tw3sbTEL0tSaMNaKDfqEH3M72NSig57Jzzl9XcAxy/r7fX9h97h
-	hYeBRg/ysPkMJ6HtnCNBQtwyAPXqKKt0RoZeJrSVgjmzWWX4rEP1YgIwtRt0hh0gdQHpJQ
-	kLOMOqWXPpaj2dBq1k+GAf+VD5sBcWb3W9kHHreGDv3oBIKhGPenWhzdL7QGvw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796981456;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2G49E+qArgAomK8t0Jhww0+c2TLNuNkszHwSTHuxzWk=;
-	b=Ll1hmkU4tT7OQjMntJAWor9p8cCktVW8VRIqgamdaT8DQfd/j1Mxw+8bd7YSb/ZB1iLAgA
-	75d75LbSbqz3PZBg==
-To: Randy Dunlap <rdunlap@infradead.org>, Chris Down <chris@chrisdown.name>,
- Jonathan Corbet <corbet@lwn.net>
-Cc: Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Petr Mladek
- <pmladek@suse.com>, printk@lists.linux.dev, kernel-team@meta.com
-Subject: Re: [PATCH] docs: filesystems: proc: Document the nbcon flag in
- /proc/consoles
-In-Reply-To: <6acc98a8-c73e-4a76-923f-8f6dc4a7bbe9@infradead.org>
-References: <5d391311830fcf3c9e6043b6c10e0b9371b987d3.1796838655.git.chris@chrisdown.name>
- <871p7pzbn8.fsf@jogness.linutronix.de>
- <6acc98a8-c73e-4a76-923f-8f6dc4a7bbe9@infradead.org>
-Date: Fri, 11 Dec 2026 10:36:56 +0106
-Message-ID: <87o6asw4dr.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key, unprotected) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=NtamgTyJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
+	s=smtp-int; t=1796983904;
+	bh=ycaLvZk88dCGxcaHieTJH0s7nlOJXn4NlCRrXSqeSwc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=NtamgTyJomqYEFCbqQ/P0nXyfBoszt2f0EoxthfzUZypp5w6KGlCWqy1pUNqjqfkA
+	 cF9nIoRGfGrjgRcgdq775UZwmIeViLNUbFRmrrWSV+yNPyTsyYK/NM3SWl3OI284r5
+	 Ln0oxUtRTPXdn+lTfEv3wWHM8QkjTQ1AGRZ9MVOqr+NVOEwRlCoruWAlqV25YG2/Lf
+	 yXQGaJqfiRgIHbWX4tUBt2jQ7pmohNepoA6Yr2cTGovUgG2Cxdrn2TtPpDviDbq15K
+	 ZAGhovv7W52lgb4Zu8xSYcD0hCQLouF+Iqwfjl/Df6+YDcyN+HypF/w+VoUnuoMa8m
+	 3/BRA30qlHheg==
+Date: Fri, 11 Dec 2026 18:09:39 +0800
+From: Jelly Jia <jelly.jia@cixtech.com>
+To: John Ogness <john.ogness@linutronix.de>
+Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
+	cix-kernel-upstream@cixtech.com,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>, printk@lists.linux.dev,
+	linux-pm@vger.kernel.org, arm-scmi@vger.kernel.org,
+	linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] printk/nbcon: IRQ-side console flushing causes SCMI
+ timeouts during resume
+Message-ID: <axvL4679AYEnExLU@ubuntu>
+References: <axkojoXFqfR6LI0f@ubuntu>
+ <874iclzceu.fsf@jogness.linutronix.de>
+ <axp768dsfhNBI0vf@ubuntu>
+ <87y09xxitd.fsf@jogness.linutronix.de>
+ <axuZ4Axpj/f2TeIc@ubuntu>
+ <87qzfow5ra.fsf@jogness.linutronix.de>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -76,45 +71,48 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87qzfow5ra.fsf@jogness.linutronix.de>
 
-On 2026-12-10, Randy Dunlap <rdunlap@infradead.org> wrote:
->>>    > cat /proc/consoles
->>> -  tty0                 -WU (ECp)       4:7
->>> -  ttyS0                -W- (Ep)        4:64
->>> +  ttyS0                -W- (EC N  a)    4:64
->> 
->> What example are you using where CON_PRINTBUFFER (p) is no longer set?
+Hi John,
 
-I am fine with the removal of 'p' in the ttyS0 example.
+On 2026-12-11, John Ogness wrote:
+> but it will not
+> atomic print in the normal state.
 
-Reviewed-by: John Ogness <john.ogness@linutronix.de>
+Thanks. Your change would suppress the reported atomic printing path.
+There is one distinction about the output we still need for debugging.
 
-(more below...)
+The trigger is an ordinary pm_pr_dbg() in pm_system_irq_wakeup(), inside
+a GPIO hardirq and under wakeup_irq_lock, with local IRQs already
+disabled. During PM with no_console_suspend, blocked console irq_work
+causes this normal wakeup message to take the NORMAL-priority atomic
+fallback. Selected captured CPU0 IRQ-stack frames, outer to inner:
 
->>> +  tty0                 -WU (E   p  )    4:1
->>>  
->>>  The columns are:
->>>  
->>> @@ -1685,6 +1685,7 @@ The columns are:
->>>  | flags              | * E = it is enabled                                   |
->>>  |                    | * C = it is preferred console                         |
->>>  |                    | * B = it is primary boot console                      |
->>> +|                    | * N = it is an nbcon console                          |
->>>  |                    | * p = it is used for printk buffer                    |
->> 
->> And this description of p is pretty bad. It should be something like:
->> 
->>    |                    | * p = it is replays printk backlog on registration
->
->                                   it is used to replay ...
-> or
->                                   it replays ...
+  cdns_gpio_irq_handler+0xa0/0x138
+  handle_level_irq+0x54/0x17c
+  irq_pm_handle_wakeup+0x44/0x54
+  pm_system_irq_wakeup+0xe0/0xec
+  vprintk_emit+0x1c8/0x2bc
+  nbcon_atomic_flush_pending+0x20/0x2c
+  __nbcon_atomic_flush_pending_con+0xac/0x134
+  nbcon_emit_next_record+0xc8/0x29c
 
-I would appreciate it if you could also fix this.
+The GPIO IRQ was still active after 317 ms, with the SCMI response IRQ
+pending on CPU0. Restoring IRQ flags between records keeps IRQs disabled
+for this caller, so draining the backlog delays the response interrupt.
 
-    "it replays printk backlog on registration"
+Your change also suppresses NORMAL-priority task-context atomic output.
+If STR hangs before console_resume_all() without a WARN or panic, those
+ordinary messages may never reach the serial console. We need that
+diagnostic trail to investigate the hang.
 
-looks good to me.
+Could we instead defer ordinary nbcon output only from interrupt or
+already IRQ-disabled callers in this deep STR window, while allowing
+IRQ-enabled tasks to print and restore IRQs between records? We would
+keep the existing syscore and fault-diagnostic policies, including
+emergency backlog flushing.
 
-John
+Thanks,
+Jelly Jia
