@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796960181;
-	b=1Oc3NlSs0wJCcH8B4tkzkWkPRqfC3zVNLLEwVNDuNBEVC9/6fBMOPJie353YgAQXdxK0
-	 q9F5Ke9pKVEl8fgUMjxfgSeesV7INRo8uKStabnfC9ZoUfqvJzSWjuf72I9uzZZo51AF6
-	 VaE56tbLtRRper7meSbj+NBxXySviIEmGryKBRHqiuzy0wMfxDbeLer+iCs9XksOYi1cx
-	 0qgyK58qxr4hVzagY+RI4E/d1ZNMW4osJ6TgEnTzEz848ELnCyGmI36wz+GP1UaVjax79
-	 Hx0XIO5Ny9XIePcGZ4gtG32TGPWmRZPROv3fwhxX8zOsB+5m0wXd7NCsxS0YgYL19pg==
+	t=1796960183;
+	b=0RTzEQvvxVJ+EsnI4b6ymJA8yFi6y9uqoCbwpMUVPnDe42poyUo72U2V+rci6XgZsyFL
+	 28wRHTOVGrcScMSP/0XwRizwtXZtBX59jsJYYaXwwb2tQ3vHFNFBuN6GtcLFI57wHkJ0k
+	 Oa2kHX6m0sHfOkjz5yZBkz+Zi9UOwuWT07bUkVTUt8ev9oJZrCxbi8l3t0WcJF5yyqjml
+	 JEPBKia3caiB56rDDEuE88gaMK64LGXM2a2AUmaPt1b+K8srXDjg80ZU8zjscdE5Egr6b
+	 HBmgpE+yqJ8B1ClH/a2iDOh7PNcw2ifkZP8RLTcDUVjahvXoimaaD9aK+fH/LMuHbng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796960181;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796960183;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=DKDKmYGMoaRAfx31mRs3Ez8nbtek47BTa5CnM70cTOM=;
-	b=cm6IoZ0105uNXeix9hhhyb//ipXwoinhRo4R+afWGLp361SKzwzthfcJZN0Tzn+/i4i8
-	 rYUe3N+uUDmBba6AOva+wLPRFfjas83MhEU4QFB62+KNjDL2dMo0dm3qRkP4uRsufhocp
-	 YrdM8nJIWzNDOpB8cQ6zilTujPs7LGAjgjEQ1eA/qbKdciMJwK1JgiTsLlaOEYWlMf7rR
-	 Gkli0zEnL/50ckJHlys1tnNOOFYh3CKsoamnxwKWXJxdukX0ByNAZ3Bu9MpMstwSOCfuF
-	 NXJdXcHRmvDz0cGEhNoXTXuxE4hg74/Ih8kZdwpGp19ON5sJ5zWQCEz9ItksI3mLYoQ==
+	bh=Rvd0yoDWc7roIUrgy2Sit+gEGGyZc4tH9VKAWcj8+K0=;
+	b=Upq996ZBf7JF3y37PLLYc0NyhteCnCXjw92tdr/X1Lp5k97Jvn0K9A3a1HmOdDHG5mah
+	 TDsnbBphNTigkT8KD0ADzJUw+XX9bWT7mlnpxcbC5glERRUauMKDBFUUtNyJ2yofbHeX/
+	 uP8I9JVuJMYYj3L+nVIL8AEuhX73Z0lcsZi5x/Jux82dNf1wOPm1i43dgnX+FyadI7nIX
+	 IKXHhJJsgk00ctljsZdQ4dlg++mFDLaYDF3IxGVjXjte45MXU5bbKlSiuRafjMurqM//N
+	 hrLHSanSX9PAYia1LclgofbuvSZk8NwBw4AOpxAyGYW5s5x4sUAjreb3yHyezHwjJWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="KI7kN/35";
-	arc=none smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tUf3HTaY;
+	arc=none smtp.remote-ip=74.125.224.47
+Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C7D606A31A
-	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 03:36:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C7D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6B0606A327
+	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 03:36:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC6B0606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=KI7kN/35
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b315dd057bso2815117b3.1
-        for <printk@lists.linux.dev>; Thu, 10 Dec 2026 19:36:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=tUf3HTaY
+Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-6804a308d57so383686d50.3
+        for <printk@lists.linux.dev>; Thu, 10 Dec 2026 19:36:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796960180; x=1797564980; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1796960182; x=1797564982; darn=lists.linux.dev;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=DKDKmYGMoaRAfx31mRs3Ez8nbtek47BTa5CnM70cTOM=;
-        b=KI7kN/351QK6tbLKnkFtcAU6ZhtfBTYkYVwyeU3KMdb8t5PPdULgDgD5WOGdXD9jED
-         iFfv2m8ixG9fkrzkOoHqhkXSnpoxm2cXO3dGUu4AQedCBjRYJrK845nQIH7IQk8p/8iV
-         rrT33y/AAza3vi2WleBiZzqdJ+6LqDAbIxeIs=
+        bh=Rvd0yoDWc7roIUrgy2Sit+gEGGyZc4tH9VKAWcj8+K0=;
+        b=tUf3HTaYp3KGuCroESBOGeY6OWyMvsBdN6Gc/pSfn6a10/bS6b2n+Fx+78TRhW3mzu
+         y5vcRVOoEQIrtgTwn8d3hAg9/kK/cg68R6tkxioi3fC37RoWKp6pqrNsiJQUQrsr+Te1
+         hy+U81hJ2nloNNSIpqzn9KSdX9G9lvQwsaPzg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796960180; x=1797564980;
+        d=1e100.net; s=20260707; t=1796960182; x=1797564982;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=DKDKmYGMoaRAfx31mRs3Ez8nbtek47BTa5CnM70cTOM=;
-        b=dWRC4R45txmv1IvbqL2wJtb58+otcEWsPGR7hcgvHEPlG4rfVFaZGYoR3Eyjwyw0C4
-         MZg9Ab+P51Ei8ZzvGSXNrdQAGouZuaehI0BDU+LpY+whngjRmDrAfBt1c0C8E6LIjOKH
-         zWO35MMb8na3lzAzUOF06ITdSP1/477AeDqIlqnXm67/GZ01ydugYVfXclPy78DtdoKJ
-         6r53AjLFTo6ILtuX+kj0n1UFSieIGMAuJP9yprZyN+C+Ur/1WXlPzrJROq2mhs7NcRTn
-         znfSA1pTmB+TRyuQMzlqkRaEMsXq/hmHLXwANIDzj2tFzJRjBGdgepTu/4jkRGns1nZo
-         zqNA==
-X-Forwarded-Encrypted: i=1; AL+hErHWr9W93NnQ+jLu9p/XBX5UMZLj1OxO0dU5d+OBq85hcMdEn1YEEIyrPiYQl1FNKXIfOMg9OxA=@lists.linux.dev
-X-Gm-Message-State: APuU4Z9K+BRvig1m48ZrI+erqeMBKKfxsOTNcxGB+A/3YGLt2A7ahO0c
-	q0umfLWOs7TDL09V/B+XyIEOt+vGdAQHRUupuPZSyhlsjS83hl160BXNWpxlWi6FI4U=
-X-Gm-Gg: AZFdTZf0ez6WqZQhIBWghTd6mkZz5Xw4jUZRnsFzbMQaMc6qSH2uzSeOJ6xuB0aVH6C
-	44MdV/lL6C8QJIPaS6Iv1aquDEOzol2zFTzwfk1/FaNmDEBoMtnHzWL5aRUrB3XUn8POIFeMFAx
-	CrxbWfZrRfpV1Con30IqPtJBHYPHAQ34f7JXLgbhQG33ouHMMTY6VystcDzMwdZCc/gifaxg5KQ
-	bVTiJxSpTrlU75fVWF9qq7J8TChm7uXDU1rCEOnu4T+JMvGMOFV0pxMH+ZhCZ8ajwYCUWo/hksI
-	3QFGTy99FoNkfMD8CfVYopKkebWnLL6DD+2QqBuUnwhcqNBpHM750NcH3ovPcZPq2IBkJ6HOf/5
-	qaToLb5atELlXpZHSlh5KMhUSNj7EepFX1yDv17EL6esZSR4HuvSOuhzseLyjq5zfd24OBtedCH
-	tzjOKhRFrvlSjpHSdFj1oMkkl5+vzvDKNRTlGdecHkNMEDAfM5/iTlVTMJnU3GcfaNaopMsTt2M
-	Z9/kKaMkqD5/gPx49tcjl7vqq6tfVHz/M1HxvzPbsha9K1ZBgPt2n08rOnKIDs0/sefGNK/Cc7m
-	2SNKkKR8oGgF27phnDOZR/41hOfZR4C42BtDAFUXe661/AgSM68bor30Eue5Zl/ACCnmurdnX/8
-	QobXfPeeffwgsigmFTh+qRFFhsxi10+0nyxPpA354G4RC2/v5lRCjGvfI0JBs/HJzxZ/nGMfPpy
-	8g6RZOxmuvHG/s2GsRG/d2Sz2pJZteaHCx/tq5Cu6cDVevABHbZwMPUHKSeX/ZS2J8I3QeTIp2C
-	iqVz/EtY/8Vq3tWGEc=
-X-Received: by 2002:a05:690c:c511:b0:8ae:a0c0:4643 with SMTP id 00721157ae682-8b75eaf4655mr7018847b3.26.1796960180441;
-        Thu, 10 Dec 2026 19:36:20 -0800 (PST)
+        bh=Rvd0yoDWc7roIUrgy2Sit+gEGGyZc4tH9VKAWcj8+K0=;
+        b=xrD3KIGyCF2zFAku9Iafh0kNjvC5n/NzQTz9SeSUSLfHr1apCpZUjxWirH8gXGUVTg
+         Df+n2r6ta+Z8oC6u1ZsrKWcTedBeno1931SZKhe8VGBFLcSm4WuKkzvd1ghIVjZQlQIC
+         Vhpk+kGD/XRxZo9bzPKkWahRkPdgzoHnoOeFZIOpZmbCAKeJI0mtIagUXLFPxD7Ce50+
+         DoZ13lkPwTapsSD3FPvKX/n2aHk7JokLCSj/JB5Pn4LEVRBh+Gwb1yFn1Qxa/SPn9bfO
+         jw1/ugqZJGZK3UcpdaBhPVYW2wee7Zbfe+Z0A4bzit3szhtShmQ6MBxfhOUo40797rk3
+         8EAg==
+X-Forwarded-Encrypted: i=1; AL+hErET9CZj00jCJncuZQ2sJSzeRYyd7cuYkSF7VX7UDYNRm7b3/zeEmvfAKSz80E8lwk6cVqdfpRQ=@lists.linux.dev
+X-Gm-Message-State: APuU4Z+SqTwvySso60DPZr13zIbKIscBtoFfHxm2b2sSQpdU2uHa1AVH
+	KeU5h4FYQJNmmMU0Wzld4QAaAb7XTRZTjLxPwGOyVPcHo+2TPIPdG1ma/yvqiHpx87a1V04KeIz
+	byQDZN5cEso0R
+X-Gm-Gg: AZFdTZeQ6ykWAYDA5vfibfMAWtoRtn02oQlY/qDUP/rbcpVLqj7Q61H0NGZQIF9WRkf
+	p2qDebUoBYx3UsK4uA9qkor4LT5esedlbL+xy/rcsNrZwE4ZL/nffshLwJky5zo7zKQb2hRS3jS
+	zuOGQHkzWv6/TSnpoXib15E77nDCOBTMo7FX6jJLoIK+UXD+1+geFVvuhCClA6rvZY6sOAlVIGU
+	aWGtBW4IGDC/iOKtbBDaikxcDTCKdHaA5cXyicO3guknBtYkaVi6zMXPUMwfxoB15LKtFvgB4MY
+	dItJhCeCnoV49VloIlfolhUw3C2+elSIC3n+3284DSQ4HWR49d4LUeOisE39N6397dD4pc0D22i
+	OUdeklMcAwr0stpLXooCLaHI49rKMGQug5dzQd6miHx51oGzuvh8fJYwcDuRiUll8fGKj7PAF20
+	BBy6q7hi/hjuCwU+hnetSRr6OaA4rE3NqnfA2oadzExXT+eHoFh+iVd0BJY2q9Y5QLZQrcXw2WH
+	jFV1oE8215vh4JnC8rVvvQC7xOwo1mzXwtoFkQNL0WWjf7H07tWs3ncSq19XiKaEHWY3fX92F71
+	G+dvV2/yvRWp+adVDswTsnJNqUZCWAqYyciQtkQb0kVCrO3qg9ET8zSBobYpipr9H5OaE0xulYA
+	h3ZNhPdT6v+rnacCoDq/nQo+UrMveNCc7H4B7ElEF1m7ax3tkH2dZZwJn/6kUwW7CMhdL4d+H3V
+	PyPK7ppva0gvACTHzg34O74/Rl941bIZ3DJcDZeSj72MZWn14L6k07gzXXUOn5CkiI1q2fEEyYk
+	j6hzjSrFpC5fRRqtUs=
+X-Received: by 2002:a05:690e:1687:b0:67c:1e14:4fbc with SMTP id 956f58d0204a3-6804feab9acmr1008752d50.11.1796960181780;
+        Thu, 10 Dec 2026 19:36:21 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ea5ff43sm5352807b3.1.2026.12.10.19.36.18
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68050b93c83sm641066d50.20.2026.12.10.19.36.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 19:36:19 -0800 (PST)
-Date: Thu, 10 Dec 2026 22:36:17 -0500
+        Thu, 10 Dec 2026 19:36:21 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:36:19 -0500
 From: Chris Down <chris@chrisdown.name>
 To: sashiko-reviews@lists.linux.dev
 Cc: Petr Mladek <pmladek@suse.com>,
@@ -92,13 +93,13 @@ Cc: Petr Mladek <pmladek@suse.com>,
  Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
  Breno Leitao <leitao@debian.org>, Xuanqiang Luo <xuanqiang.luo@linux.dev>,
  kernel-team@meta.com
-Subject: Re: [PATCH v9 07/18] printk: Iterate registered consoles for delay
- suppression decisions
-In-Reply-To: <sashiko-outbox-253301@kernel.org>
+Subject: Re: [PATCH v9 08/18] printk: Add synchronisation for concurrent
+ console state changes
+In-Reply-To: <sashiko-outbox-253273@kernel.org>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <1d31d23ffb33cc05170d84dcc2d688233f86b2d4.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253301@kernel.org>
-Message-ID: <axtvsVLQbXgNWUZW@chrisdown.name>
+ <94ea2351bc9fef9ac069d6b842f14af4597b627c.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253273@kernel.org>
+Message-ID: <axtvsw9sndrDXGGg@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -113,16 +114,16 @@ Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
 sashiko-bot@kernel.org writes:
->Should this loop skip unusable consoles with console_srcu_read_flags() and
->console_is_usable()?
+>This fixes a concurrency bug in do_syslog() where saved_console_loglevel
+>can be lost.  Should this include:
+>
+>  Fixes: 1aaad49e856c ("printk: Restore previous console_loglevel when re-enabling logging")
 
-Without this series printk_delay() doesn't look at the consoles at all, so
-a message is already delayed with console=null or while every console is
-suspended. This patch only stops delaying a message which every console's
-loglevel filters out.
+Sure, I can add that for v10, but I don't think it's terrible important to
+backport.
 
-I'd like to keep it to that. The plan is to move the delay into the
-console flush paths [0], where it only happens for a console which is
-about to print the record, and that takes care of this case as well.
+>Should the comment above syslog_lock in kernel/printk/printk.c be updated
+>now that it also protects saved_console_loglevel and console loglevel
+>state transitions?  It currently reads:
 
-[0]: https://lore.kernel.org/r/aTw-nkRkuzQbFiLm@pathway
+Yes, the comment is stale with this patch, I'll update it.
