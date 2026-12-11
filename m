@@ -1,90 +1,90 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797014059;
-	b=hzjNAJqAf5zaEcGvxYztT0/abnTEZD8vLH97TRP4Ozwa+HrIG4ln4hyHijENI+QQdChw
-	 zyZ+4sBs6eJNvnZmyK0oB9Z9/t0uNmawNwx9UgAfTEI9rDjwFQhM1kqcHWwNjARd3f5Cs
-	 icZ2F1D2T6MBC8uWBPTAs98arhg2vXhDd+T4eUFUoAIDnQIAYSTMLB0S9Xe6ozM8VBX3N
-	 QNgfPalheJabdsBjTnk4HB/MDbCJAVZDIbrndknNLclBt4eLKKr258YKtluUV03zGYsOs
-	 AfuJi4Lq8IRQUrAA4trgcuxsz5nIgbV1d8159x4uM3M8EQBhi6cHl2bqjLzbG2PTu9g==
+	t=1797014060;
+	b=o/p5ZD9rjlIB+2FUs4eCFtoI9VpjHhD0lTIKPhHZ/mPujpShNxttyXBOZ+uYp/+3T0K2
+	 Y60n6q3/4EnhytxZ7FOJQaN7/5gBBfoMz1gK/hVhyoD3j8HlYGN2JlnnSianVOBPr/7Yv
+	 k3TN23dXQN8q316UKtaV/NpDeFSBYYcsqxB3gEBaB5Gbl6U/bYoXR3kmv7v+sE6svgDEp
+	 tI3weypXW73dT5Fgu57xVIxYIu1HP5Bqo+EDIuDf/jyrnIygKSRCnUZ2cPLrieIgMFnxM
+	 VXylsoIha//kaNi3K6ELupFB5fXwDn0Lr9KGm+NkSAp+WVDr+BOF9meaml7Xp9nQR7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797014059;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797014060;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=Hs7OFyeJha/XDwRp002veTm8jbN9exuKeHQCFxPhrIo=;
-	b=Hi9eThGF+1Us2jQEr0Fu5Cr7sdITfM/4O12Y/BMVfMfZriqrn8/J87FUQ/OteYkD8Sfa
-	 PoJSa9WU3I+hYr1Bmkm6MwDcuaJcQPv/taHVSfu+/9YbZt5hDftDhdqjcdzxnqsRsgML/
-	 gWQVSmRfcMyHbRaC94JWbh3ZJyR5LnzRHwtMRXUEEUQLD/lSuEsGiiPxuhq24Kr0l4Idw
-	 JdTsXqvNCf6hPLQcB29qoRoSp+HGU9Kwa7gI4CXLw8ojaxMbLSrAlisxWoXaRw2uAVKd8
-	 gA2nQuN7lnepyA6LKr0SZLarT3QmHpxAbAYj6/qOvEZ2kOKWDtEUxVQUTwcpTKjaBdw==
+	bh=6XesfEIcIIXYF2Aeo8TaDKLQvUL2uX/vbH5wQlnZH/Y=;
+	b=zIp5Izjw3z60k4ZUrgFJ1YB1N37qlvOCN9VvVYKdeXcfqYg9H2BNhqJK6Z5+Bw4u0SOh
+	 kEPZTCTmDVGAjFmZzzQIn6JBgF4kpckQQ5rq3qF1nGDL/1PdR5rDEJPB0MEiLb8Eudig2
+	 /beI3N3V/LP11UP4mCmq5f7PLgsIRyuwdi3La4qt+wQECkTOXYDYZDKjJfiFLG01ZmZ7p
+	 KSjQTHmwu62H6OrjRe+S6YuVqllU4OMB6OIafe5LBQs0yQzDAgkQ9VMrZfA29mYneqbdP
+	 4FbA2JuJDrmyscAaMOPVdin4aQZpCW134QS9i3KiqO2B6l1YzzMtKM7r6CSuvfKTsSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z2PQdxhC;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=I5fkJRlU;
 	arc=none smtp.remote-ip=209.85.128.175
 Received: from mail-yw1-f175.google.com (mail-yw1-f175.google.com [209.85.128.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DF1D606A33B
-	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 18:34:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DF1D606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E6F606A691
+	for <printk@lists.linux.dev>; Fri, 11 Dec 2026 18:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E6F606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Z2PQdxhC
-Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b335eeb340so12576977b3.0
-        for <printk@lists.linux.dev>; Fri, 11 Dec 2026 10:34:19 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=I5fkJRlU
+Received: by mail-yw1-f175.google.com with SMTP id 00721157ae682-8b335eeb340so12577267b3.0
+        for <printk@lists.linux.dev>; Fri, 11 Dec 2026 10:34:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797014058; x=1797618858; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1797014059; x=1797618859; darn=lists.linux.dev;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Hs7OFyeJha/XDwRp002veTm8jbN9exuKeHQCFxPhrIo=;
-        b=Z2PQdxhCg/9EsI2o4r/H8q5uiqwSxuxXri4qLXqbeUGLLHzvCw/4QUTwBHGjgsmWYc
-         2PHWC5i0veDki0TSx8OGwlzGOlypD2fYUA1Ku/SSksGdTrpN6UXp9/y+VeR0e/nR4mq+
-         ZznqyKBPY73mAV2diUw1HBgQdK5eBl+m5oGdg=
+        bh=6XesfEIcIIXYF2Aeo8TaDKLQvUL2uX/vbH5wQlnZH/Y=;
+        b=I5fkJRlUHlvin2FTgbVwkdrUyyPnKohevctVeeKO/Q3VGF9O/Vz1ad1QqbxygA2kIK
+         OKDrqWrmX47bgCAxGt0iaR1+jMGj6MlOYuHSGqUTb1Nvx8bW03kNe8a+IJUoclOCxXEv
+         ehrxTTXPhHqrvgP9rPW3Hf4mBPdBegLP0cDqA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797014058; x=1797618858;
+        d=1e100.net; s=20260707; t=1797014059; x=1797618859;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Hs7OFyeJha/XDwRp002veTm8jbN9exuKeHQCFxPhrIo=;
-        b=oWn9qKhb/yHJh19m4fV9wkhu2xitr7FSzLE5FZTf9hTAeiRDnC0u4IiKSlVcACAXX7
-         Cwfpw0B3aDgTWX3UzIrI0tOL/J54htD1XONFxN9++l6Sxhv7nGNW+WLo6iGCc+K0qF0O
-         wWVWSK53o6YaGzScqdei/HaGSJdIqUeNj6BGocXVof/Mg89n4YHnn9IH6lRuJRNA/eTF
-         QCgoKJCXPpjz77+kiQV7HroitoO+LMWz0EKtFgitCjoJkYduJcz8ir+JRrKvjhB2b8pz
-         HUlOw5fed2fhtjwLbX0J8DefN9d5Ziomu8PgDjOobvUSKnY+dM6cLswfMKKwaacm4sEH
-         EKAA==
-X-Forwarded-Encrypted: i=1; AL+hErFFTsdyALK1uheGzsp57TMfmyq7jyY2KLHvRjrmDOvcuOoPh6BTi07AHJUpxJ9tGE4ZqG3LcsQ=@lists.linux.dev
-X-Gm-Message-State: AB4q+uGRQrWBRY31yt475r49KBFvFalLy2KP3B1KFgJerQz2vbvoUMhU
-	CI+U/mvxsnKDeUzTftZgLSq1fWkh864AulqY4PK2wZmXVLzwZ3zx2XXncBPP4UH5iFc=
-X-Gm-Gg: AZFdTZeElmsvZZlelbrkjDu3T2G3GlE1PUAKBoQM4y+wzDna4iZIBI9oOHQoZjijhTG
-	HvzOS+0dejkQIqSQd68KT3ZBNMFRMYPkifsm8CanoF25gqpXWUoCdxCWnj6imPg8kRkTjJTkZ0J
-	Qg1l+MpcLLUBxQzGhXxaxy4IbrADdfjSIkCcCZqeEosjP78N6kH4jTESl8JmyjDAratbrUTZQUH
-	esxEWJG9KrRwq12/n0ch/IEBzIBnfEAC/Aajv0g+VWdMq/5fq5W/dL7O9EasRIeL6nSGZWdScPl
-	uu2ESBouzb6JY33+j1owjqQ1+JbDRK2CfHudB5n11WSLbq4kZAjzTphkDzWXgAM9FWxvZZ3gsy5
-	poX6zJar/QUWcW++oYWpYeq7+PRg3TCMfX0bI5gbOX6iRye3ji/VekxvSpAetmrj0G/afvAUrC2
-	Pw6lh9R6oe4mDsZAs/4vujffah87AJkSeNYyN1074SIF+4bOYubVM7wcOCIfKZ2N7Cwb8iNLaco
-	v1EtkICrkWrUiqUvqSKEMRTbDrPrd01au9vTw05d5B1efcJNleVoqtqy/VBomUY6XjUJwlW9y1V
-	HuN/7wB5qBeJn0qJj0zxFu9xHfvESFQ1RiDlSXoBMe9INmTj1ALQ491ftEG3X+lQT33eGwhmeU2
-	tvbOVp+1+xt7T2DURqgM56aZmodZEn0NkvE6lymgnODEQGzZh0zaBtJDRYoAQLjUa4YxcB8HR2V
-	6RnDgiIiV2w8lzDOvMKC7GCsBzx/uNR6ZDnLkxF3Za9c9j3oY9WRJtMqcItqBFkciZWctDHdev0
-	F+wdzXBsC+eYg/XGd/qH5K1w72lhATYpccl+Qp7
-X-Received: by 2002:a05:690c:85:b0:8b1:3707:86a7 with SMTP id 00721157ae682-8b75eb0b915mr21353187b3.83.1797014058138;
-        Fri, 11 Dec 2026 10:34:18 -0800 (PST)
+        bh=6XesfEIcIIXYF2Aeo8TaDKLQvUL2uX/vbH5wQlnZH/Y=;
+        b=fymntpRTWqnO59EaJhhwEUwVgVMBrnTlXhBZ+d4YNmTEBi+PaX63jL1wwaBCM4HMqg
+         YkkOsgg7YUbwjmWp/L1R9hN83kIuN427u/kftXEteov35xBfID5gFc7AuewQM6mqjhZS
+         LKdQOugND8SCw00szV2yy1UToY3QVyYBFG4aFDQR09rkQJVnSND9UcdwTDAXoIsxp/JP
+         DJzm2JVGtnkkcgLUdiDIOEQqI4qXr06+8vG8bO5CDAM0ME+iay5FGLuzT1Xwb146xdDT
+         Hy6/nIpKqxrJwpMcElkrznXaEm80igkDk2KXRpVcVE5+iWDUsixoHqlilhtE6h8gEG/g
+         okgg==
+X-Forwarded-Encrypted: i=1; AL+hErEFOeFOFFSOhU9TnbzseA3kWS/9u9NsvRJ7wuoC/qZQB8e4VUBNoFljDl98aC48LhbCEdfs4RA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uE3b4VReMWqQFa9z4ZqL6i6XKyLy7gZGJQ0NKhaZBA/U1d5Y/Mm
+	Y4RZPaFfsJoRaxtijOkrX0xUvZpVXyVdd5d4Cmn7mDogd4jwy6gV2XMTqr2ZQtBYzyw=
+X-Gm-Gg: AZFdTZc7YorrdmDzbYQ0rZKg1vUr/zcjTeMVnZr6BqIJapoTFkyl6MCmENlBd8RMZmL
+	cUw3SYnhZmPaKS4BO1DFseUfP8knBf05tuGSqkL7RTyPXMLsygltwjeuN1Iib7Pn0+cuW7ChgHu
+	oqILXimJaMu/fybTGuWEBTI+bjfOYImqmMU3YfOYUx631LyFG/7VXX97blJ2oB4VeIrzl4JqPdL
+	wKeDzZt+HQ5GMej6UJ+UZkdV+QmhAPzS9s+aYUp3d58Koag70elfAs7gbxjVhsddReD/bAgNZfU
+	rmeBV+dYSNd9wJ5zpY2SJhtr3JF9cCjqqh5VqeJBadN4P3GWhR1NCeh54LMaMbQ6slonaDDp1RX
+	zWqsYjgPTQuikQj/N/BP7W8tIDEgzRJPZUVvqNIgbea8S6VvB6aSjA+xuXfc1BOzu40VvMYGRaf
+	Jch9CX4uuKFmfATFC79g/JOlF/6138WVjXkkv23R9lJHk4ROISrt+v3e1xk07pomUBrKbuOgQvh
+	6obrEuKTgKYQj65a/k7XM8G/lfS+QKzyztm3XSATM+iHt0W8VwIMy5XFa9HEctBeGExPYcEAj2P
+	86R/WXtRMO8EGMxrw9n04zId8fPXeP/U5QJqnfQtF9ng1GUMC9oIPbeXbVlWY3IMuNeEWDBqHoV
+	yOgMXqi5fI6Q4dbbDw+ZAgxRzXh603/HUm8UxPgGyMRZFEGU0OfTxLhKcMlbXoGkNFHUL+xIdPA
+	3SsFuKzN1AHWWRvy0Jlr+cL7YIZfRr8GN1l9tHv45jdSOWgikFziPQyMS76G6G+YOad8dzFTIx7
+	aCZcU9xbOq1mWtmMS8=
+X-Received: by 2002:a05:690c:6608:b0:8b4:ef8d:88a9 with SMTP id 00721157ae682-8b75e9ab039mr15737117b3.12.1797014059457;
+        Fri, 11 Dec 2026 10:34:19 -0800 (PST)
 Received: from localhost (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec1ca10sm13803287b3.44.2026.12.11.10.34.17
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b75ec101cesm13872807b3.40.2026.12.11.10.34.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 10:34:17 -0800 (PST)
-Date: Fri, 11 Dec 2026 13:34:16 -0500
-Message-ID: <503f061c416eb822b051dc2e8607954970c8c6e7.1797013080.git.chris@chrisdown.name>
+        Fri, 11 Dec 2026 10:34:18 -0800 (PST)
+Date: Fri, 11 Dec 2026 13:34:17 -0500
+Message-ID: <1de6ae907b4376064c17eb9220b0de395baa4e25.1797013080.git.chris@chrisdown.name>
 In-Reply-To: <cover.1797013080.git.chris@chrisdown.name>
 References: <cover.1797013080.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v2 1/2] docs: filesystems: proc: Document the nbcon flag in
+Subject: [PATCH v2 2/2] docs: filesystems: proc: Clarify the p flag in
  /proc/consoles
 To: Jonathan Corbet <corbet@lwn.net>
 Cc: Shuah Khan <skhan@linuxfoundation.org>,
@@ -110,46 +110,31 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Since commit c83a20662dd0 ("proc: Add nbcon support for
-/proc/consoles"), /proc/consoles shows an N among the flags of an nbcon
-console, but the table in proc.rst was never updated. Let's do so.
+The current description doesn't say what CON_PRINTBUFFER does. The flag
+makes a console replay the existing printk backlog when it is
+registered, and register_console() clears it on the preferred console if
+a boot console was already registered, which is why p can be absent.
+Describe the behaviour instead.
 
-The example output also never showed the spaces for unset flags, so
-replace it with what a current kernel booted with "console=tty0
-console=ttyS0" shows.
-
-Acked-by: Randy Dunlap <rdunlap@infradead.org>
-Tested-by: Randy Dunlap <rdunlap@infradead.org>
-Reviewed-by: Petr Mladek <pmladek@suse.com>
-Reviewed-by: John Ogness <john.ogness@linutronix.de>
+Suggested-by: John Ogness <john.ogness@linutronix.de>
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- Documentation/filesystems/proc.rst | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ Documentation/filesystems/proc.rst | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index fa7a468e8edf..1afa607a2152 100644
+index 1afa607a2152..fed07ca3263c 100644
 --- a/Documentation/filesystems/proc.rst
 +++ b/Documentation/filesystems/proc.rst
-@@ -1670,8 +1670,8 @@ To see which character device lines are currently used for the system console
- /dev/console, you may simply look into the file /proc/consoles::
- 
-   > cat /proc/consoles
--  tty0                 -WU (ECp)       4:7
--  ttyS0                -W- (Ep)        4:64
-+  ttyS0                -W- (EC Np a)    4:64
-+  tty0                 -WU (E   p  )    4:1
- 
- The columns are:
- 
-@@ -1685,6 +1685,7 @@ The columns are:
- | flags              | * E = it is enabled                                   |
+@@ -1686,7 +1686,7 @@ The columns are:
  |                    | * C = it is preferred console                         |
  |                    | * B = it is primary boot console                      |
-+|                    | * N = it is an nbcon console                          |
- |                    | * p = it is used for printk buffer                    |
+ |                    | * N = it is an nbcon console                          |
+-|                    | * p = it is used for printk buffer                    |
++|                    | * p = it replays printk backlog on registration       |
  |                    | * b = it is not a TTY but a Braille device            |
  |                    | * a = it is safe to use when cpu is offline           |
+ +--------------------+-------------------------------------------------------+
 -- 
 2.56.1
 
