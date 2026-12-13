@@ -1,96 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797135457;
-	b=iSyRO8zi02XpZm0gj+1nYlaDW6IdoXV/W27S3/RlKyN3B3qhHx/FWS1n/Ro/Avj8jr5+
-	 4Lv+MW5PEPnupyd36ysi29ua+6csmDaDyZ8lixbQb5i+MFTkzYd2IlRbZcVikK1d3l/Lw
-	 tLrSYJ4SY6WAiBpE40Rn3mxDI3rylVss8FzZRRpGQwzQelK+/hq/cJX0pwOs67v8I+W0y
-	 vCEpdC/SrmEZRL6DiwD/IxtSp3eaxIrCWzSgTOLiIlqoC6TqD7r1uIZztPhlOKNYcUwZt
-	 +ZM5c9KWA+7YMMe49y+VMu+PUkBWDO2gzrAepAExZ+fY8eNYjO4cUGn92ONOzKL3+uQ==
+	b=ZIBgYX77kZvyS+adCdIbtzuXOzqZ4EL/0Ay05VU4cs2OAUofISQ8PFh0f4zARc/zehXj
+	 tOF270VGApRsbKwviKdbXTNR8ollTohpI97gc4LG3X5Az5eR5iiQPOdwtLpTReg9B+his
+	 K2Q5Sd/8p18HaTinkyEE+HgPLzxqiBDwH4sI7BVQRpRHPXzfLB9UEjZsDIQgRcLPfIX2i
+	 IocjSWYeytYcPmGYWT5VUI61hlwzAPTergasbnXZqV0/U+/nkaRtUIuxHhy/vp0Njdcbh
+	 8BgmpM2G99ZmzrdMz98uS+BVAn+FG0fg1z7g6GG5VV+N8gq16mwpJEu0MKiJT5uydBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797135457;
 	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=Jmyrp6+FCpI/HPFgWhwmtuktnUMV6NNazPyu2AM5354=;
-	b=ZrGB4s7aSRhz6x8nxbhBahZcCAejpAoTWlwmxInY7VWTgKpzcnyqbcc0UqWIC9fpKFT3
-	 mUPtKo2c+HwsBbJFrVoKy8OM2dhosDOH6hJv9DdY07h3uCYKULHvf96nzBLqLXuifL5A5
-	 4EiPV1jDAnTTCBDKP4wqsn62QrVOkh5jXSG69x9foNyb47vSi5pIjGVMQAYfMJitK/Mte
-	 kXZUSIBhYae7rEBfHwIBaqX2990sJFVdCOyG0tbud8FW50kMFpPY7DpKgFgZSvjY/4XK4
-	 MNFFBSAHTTm9C/TVrc26Xcqoaj0apMR42Gr3AfZi7kRWj0dzv29Ga4mfV6tX6FyNy5w==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zqdtJDvHFMwOmubXIeLpGzZQHUMeRe7b1Phs01zH0VI=;
+	b=b1ih+krK5IBMWKgMY0dzzqpIs9M/HyImKiMWZE6nii71xbbcHoeXZvy1g7pfkz/7I18I
+	 FtfrfxtQlFyP+kAPi4F/xwkfHdjc+e+478GvXPQbaeRKOnclNr+Zp3Q17eBVcWmK3KDS6
+	 xCGLVTrzFH7Aic/HoijvU1dwCSCRW0B8tQSz4sk5XzlhILVx/rRU5JyltQJvniX/8cjra
+	 J3dgoskDZyAryDBil2Tkm+lWxsbPEzo4rCAnvItNuiRVq1nv6+jXYO+2Nxrr/HAYIe89P
+	 M8QcZaHuYbuLgVMC7p84PjUyzxE2dQQ9ZEX5miXtnNL0Jkiy4+AjHd1DXP94rryl8SA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=H6G8dxXy;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BGWIN6gD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NwZ7raMe;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=XUYqX099;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14B73606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14D7C606A32C
 	for <printk@lists.linux.dev>; Sun, 13 Dec 2026 04:17:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14B73606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14D7C606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=H6G8dxXy;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=BGWIN6gD
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NwZ7raMe;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=XUYqX099
 From: John Ogness <john.ogness@linutronix.de>
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797135448;
+	s=2020; t=1797135449;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Jmyrp6+FCpI/HPFgWhwmtuktnUMV6NNazPyu2AM5354=;
-	b=H6G8dxXyVwGvuXIFwgcFQSVtg2Vi8UOz7mtf3zexX5NW1NnDtLgpH7Rts/WtFKLyaZA1Di
-	Kxrz05cippJNMeJzgbGPtyDZgPFNQNdvr02hiyS96243KbhMizYDiAcnFjxPf5/GrbZKGc
-	4xWpPzHuqsfuIslQHtinipImEuNNVm8qK/Ry55PwWThbtGpYOmGRn5MoSH2HtAW0JRXV8N
-	kiV7K3iiXEhVNQSkSZdqYWM25fqmtNucDI+1RI+FQxK0wkv1/29fEPsLU5puwopI4HST12
-	QLXYTcE80MKYa6emEsvNL5QyxkRk25oZZB8ykN/C4SCMdshJyhYpAGdSt0OnpQ==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zqdtJDvHFMwOmubXIeLpGzZQHUMeRe7b1Phs01zH0VI=;
+	b=NwZ7raMe51Uj/nnGloRiz5j9uofXBC+lR7pvG342AxwWkuGlZ5O4hqp91pGBjMMnOng5TW
+	VWDn1Quo94ogjz7q3BXqk70iV28zW0tMCbZ6i4hWyHT/vJTJ3iMmHiwSWAcWjYnKL7RofI
+	bN2/5vT6UvlZIZvEgWdk1wymdoKco8FeSzyVJvxjCJPrlzufzOlE0pP3DPe/+y3f+oCF4s
+	YD1UXwmZ/DF4rmaPHeGyZMCl+Eu/VylTppYdKY+b0HJMQJvK96ZAHeWvd8xLcOZwU34Gtc
+	CJd9mHa9hWvd6mEhEL4VNg7pyhWRM5EH4iZ+q5jepFnESpZiM98priC2D+U6MQ==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797135448;
+	s=2020e; t=1797135449;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=Jmyrp6+FCpI/HPFgWhwmtuktnUMV6NNazPyu2AM5354=;
-	b=BGWIN6gD9WlqsMmGrO4DkbfqnmL9nF/+BtnGdoqzERoLBvrQDve1WYqpwEw62vVroEKyu0
-	KqCy8OAWbzuXkWDg==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zqdtJDvHFMwOmubXIeLpGzZQHUMeRe7b1Phs01zH0VI=;
+	b=XUYqX099o+S1a+XigPWm6cfCS4I0zT7kjzzqmI6tTDHqFwSHJoEIORekqPf7p4crI/uFfd
+	t44a3vwP3Yz1oADQ==
 To: Petr Mladek <pmladek@suse.com>
 Cc: Sergey Senozhatsky <senozhatsky@chromium.org>,
 	Steven Rostedt <rostedt@goodmis.org>,
 	Ryan Roberts <ryan.roberts@arm.com>,
 	Breno Leitao <leitao@debian.org>,
 	printk@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Rio <rioo.tsukatsukii@gmail.com>,
-	Bradley Morgan <brads@mainlining.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Aaron Tomlin <atomlin@atomlin.com>,
-	Gal Pressman <gal@nvidia.com>,
-	Alessandro Carminati <acarmina@redhat.com>,
-	Pnina Feder <pnina.feder@mobileye.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Dave Young <ruirui.yang@linux.dev>,
-	Oleg Nesterov <oleg@redhat.com>,
-	Bradley Morgan <include@grrlz.net>,
-	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
-	"Christian Brauner (Amutable)" <brauner@kernel.org>,
-	"Cen Zhang (Microsoft)" <blbllhy@gmail.com>,
-	Petr Pavlu <petr.pavlu@suse.com>,
-	kexec@lists.infradead.org,
-	Gustavo Luiz Duarte <gustavold@gmail.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org
-Subject: [PATCH printk v5 0/8] Introduce policies for unsafe flushing
-Date: Sun, 13 Dec 2026 05:19:22 +0106
-Message-ID: <20261213041727.551897-1-john.ogness@linutronix.de>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH printk v5 2/8] printk: nbcon: Move unsafe takeover check to higher level
+Date: Sun, 13 Dec 2026 05:19:24 +0106
+Message-ID: <20261213041727.551897-3-john.ogness@linutronix.de>
+In-Reply-To: <20261213041727.551897-1-john.ogness@linutronix.de>
+References: <20261213041727.551897-1-john.ogness@linutronix.de>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -102,82 +80,122 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-v4 is here [0].
+Commit 187de7c212e5 ("printk: nbcon: Allow unsafe write_atomic() for
+panic") introduced nbcon_allow_unsafe_takeover() to determine if
+unsafe takeovers are allowed based on the current context. The call
+was placed as deep as possible, in __nbcon_atomic_flush_pending_con(),
+to avoid passing down @allow_unsafe_takeover.
 
-Until now unsafe flushing is only performed at the very end of
-panic(), before entering the infinite loop. For other situations
-(such as panic-kexec or panic-reboot or emergency-reboot) no
-unsafe flushing is performed. The reasoning for this is because
-an unsafe flush could lead to fireworks, which could prevent the
-kexec or reboot from occurring.
+Now a flush @reason is available and will be used as additional
+information to determine if unsafe takeovers are allowed. For
+this the placement of nbcon_allow_unsafe_takeover() is too deep.
 
-However, some users may be willing to take on such risks in order
-to see panic output. Indeed, for the netconsole (which does not
-support safe atomic printing) it is a regression that such unsafe
-printing does not occur [1].
+Move nbcon_allow_unsafe_takeover() up 2 call levels and restore some
+of the @allow_unsafe_takeover passing. This positions the call at an
+appropriate level for using the flush @reason.
 
-This series adds unsafe flushing policy flags per-console to
-allow individual consoles to perform unsafe flushing for such
-scenarios. The unsafe flushing is hard-code-enabled for the
-netconsole in patch 8/8. The justification is that this is not
-less safe than the legacy netconsole.
+No functional change.
 
-Later these policy flags could be easily exposed to userspace
-via /sys/class/consoles/, once the sysfs per-console interface
-is available.
+Signed-off-by: John Ogness <john.ogness@linutronix.de>
+---
+ kernel/printk/nbcon.c | 21 ++++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-The first 5 patches have no functional changes.
-
-Patches 6 and 7 have no functional changes because no drivers
-use the new policies yet.
-
-Changes since v4:
-
-- Lots of renaming:
-
-  enum nbcon_unsafe_flush_flags -> enum nbcon_unsafe_flush_policy
-  NBCON_PANIC_RESTART_FLUSH     -> NBCON_UF_POLICY_PANIC_RESTART
-  NBCON_EMERGENCY_RESTART_FLUSH -> NBCON_UF_POLICY_EMERGENCY_RESTART
-  PR_FLUSH_RUNTIME              -> PR_FLUSH_REASON_RUNTIME
-  PR_FLUSH_RESTART              -> PR_FLUSH_REASON_RESTART
-  PR_FLUSH_HANG                 -> PR_FLUSH_REASON_HANG
-  __console_is_usable()         -> console_is_usable_unsafe()
-  nbcon_allow_unsafe()          -> nbcon_check_unsafe()
-  console.allow_unsafe_policy   -> console.unsafe_flush_policy
-  local unsafe_policy           -> local uf_policy
-
-- Remove nbcon_is_unsafe_usable(). Use console_is_usable_unsafe()
-  directly instead.
-
-- Let nbcon_check_unsafe() set @allow_unsafe_takeover.
-
-John Ogness
-
-[0] https://lore.kernel.org/lkml/20261121163557.963029-1-john.ogness@linutronix.de
-[1] https://lore.kernel.org/lkml/20260915100140.3631650-1-ryan.roberts@arm.com
-
-John Ogness (8):
-  printk: Introduce and specify flush reasons
-  printk: nbcon: Move unsafe takeover check to higher level
-  printk: Move unsafe takeover check out of console_is_usable()
-  printk: nbcon: Use @reason instead of global variable to check flush
-    policy
-  printk: nbcon: Expand unsafe takeover check for general unsafe
-  console: Support unsafe flushing for panic/emergency restarts
-  printk: Add unsafe flush points for panic+kexec and emergency_restart
-  netconsole: Perform unsafe flushing on panic and emergency restart
-
- drivers/net/netconsole.c |   2 +
- include/linux/console.h  |  46 ++++++++++++++---
- include/linux/printk.h   |  21 +++++++-
- kernel/crash_core.c      |   1 +
- kernel/panic.c           |   2 +-
- kernel/printk/nbcon.c    | 103 ++++++++++++++++++++++++++++-----------
- kernel/reboot.c          |   1 +
- 7 files changed, 137 insertions(+), 39 deletions(-)
-
-
-base-commit: 3678834b387de9c9bb796275bf505a17a5bcbed9
+diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
+index eab03199dfa76..01be9d0ebb26e 100644
+--- a/kernel/printk/nbcon.c
++++ b/kernel/printk/nbcon.c
+@@ -1543,6 +1543,7 @@ bool nbcon_legacy_emit_next_record(struct console *con, bool *handover,
+  *					write_atomic() callback
+  * @con:			The nbcon console to flush
+  * @stop_seq:			Flush up until this record
++ * @allow_unsafe_takeover:	True, to allow unsafe hostile takeovers
+  *
+  * Return:	0 if @con was flushed up to @stop_seq Otherwise, error code on
+  *		failure.
+@@ -1561,7 +1562,8 @@ bool nbcon_legacy_emit_next_record(struct console *con, bool *handover,
+  * returned, it cannot be expected that the unfinalized record will become
+  * available.
+  */
+-static int __nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq)
++static int __nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq,
++					    bool allow_unsafe_takeover)
+ {
+ 	struct nbcon_write_context wctxt = { };
+ 	struct nbcon_context *ctxt = &ACCESS_PRIVATE(&wctxt, ctxt);
+@@ -1570,7 +1572,7 @@ static int __nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq)
+ 	ctxt->console			= con;
+ 	ctxt->spinwait_max_us		= 2000;
+ 	ctxt->prio			= nbcon_get_default_prio();
+-	ctxt->allow_unsafe_takeover	= nbcon_allow_unsafe_takeover();
++	ctxt->allow_unsafe_takeover	= allow_unsafe_takeover;
+ 
+ 	while (nbcon_seq_read(con) < stop_seq) {
+ 		/*
+@@ -1611,19 +1613,21 @@ static int __nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq)
+  *					write_atomic() callback
+  * @con:			The nbcon console to flush
+  * @stop_seq:			Flush up until this record
++ * @allow_unsafe_takeover:	True, to allow unsafe hostile takeovers
+  *
+  * This will stop flushing before @stop_seq if another context has ownership.
+  * That context is then responsible for the flushing. Likewise, if new records
+  * are added while this context was flushing and there is no other context
+  * to handle the printing, this context must also flush those records.
+  */
+-static void nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq)
++static void nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq,
++					   bool allow_unsafe_takeover)
+ {
+ 	struct console_flush_type ft;
+ 	int err;
+ 
+ again:
+-	err = __nbcon_atomic_flush_pending_con(con, stop_seq);
++	err = __nbcon_atomic_flush_pending_con(con, stop_seq, allow_unsafe_takeover);
+ 
+ 	/*
+ 	 * If there was a new owner (-EPERM, -EAGAIN), that context is
+@@ -1657,6 +1661,7 @@ static void nbcon_atomic_flush_pending_con(struct console *con, u64 stop_seq)
+  */
+ static void __nbcon_atomic_flush_pending(enum pr_flush_reason reason, u64 stop_seq)
+ {
++	bool allow_unsafe_takeover;
+ 	struct console *con;
+ 	int cookie;
+ 
+@@ -1670,10 +1675,12 @@ static void __nbcon_atomic_flush_pending(enum pr_flush_reason reason, u64 stop_s
+ 		if (!console_is_usable(con, flags, true))
+ 			continue;
+ 
++		allow_unsafe_takeover = nbcon_allow_unsafe_takeover();
++
+ 		if (nbcon_seq_read(con) >= stop_seq)
+ 			continue;
+ 
+-		nbcon_atomic_flush_pending_con(con, stop_seq);
++		nbcon_atomic_flush_pending_con(con, stop_seq, allow_unsafe_takeover);
+ 	}
+ 	console_srcu_read_unlock(cookie);
+ }
+@@ -1934,7 +1941,7 @@ void nbcon_device_release(struct console *con)
+ 		 * using the legacy loop.
+ 		 */
+ 		if (ft.nbcon_atomic) {
+-			__nbcon_atomic_flush_pending_con(con, prb_next_reserve_seq(prb));
++			__nbcon_atomic_flush_pending_con(con, prb_next_reserve_seq(prb), false);
+ 		} else if (ft.legacy_direct) {
+ 			if (console_trylock())
+ 				console_unlock();
+@@ -2004,7 +2011,7 @@ void nbcon_kdb_release(struct nbcon_write_context *wctxt)
+ 	 * The console was locked only when the write_atomic() callback
+ 	 * was usable.
+ 	 */
+-	__nbcon_atomic_flush_pending_con(ctxt->console, prb_next_reserve_seq(prb));
++	__nbcon_atomic_flush_pending_con(ctxt->console, prb_next_reserve_seq(prb), false);
+ }
+ 
+ /**
 -- 
 2.47.3
 
