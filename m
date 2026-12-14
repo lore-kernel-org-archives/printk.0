@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797191335;
-	b=5fY1j/arxJHX94k7Msvmg7RyT1gCwHqq0idkXWO3JDfQvhfj8G7OVTcz9dAyTPCjhxcm
-	 dtUCWrmMY1Mj4xzez7aCTzcMi2hLEPloQ4weym3P+eABw/7Lc1Pho75s1dlTsyfU/+5Xj
-	 5BcaMVoNhYsyirulbrpEtXlxh/VAAJwobyQ7pLM/qE66pvVljDO862AZa/Vr9o/AjGCLs
-	 Gif0Xu63UtOmR10XeJWopR9KljnS7yzhLYdXiWC7AvLtTJEJJ0YTiUClkRSVQn5dVvYJM
-	 Vw2g+E3MXEI03dogm984fa/+5W/qfim6FVehgj6uRzrE2d26YS1GwziyoMxOKkHgoOQ==
+	t=1797221875;
+	b=LAbyIJC9QRWo1LFiGZErwcp8hrXkznehiYeBNDp4TUhBzX0EwHB5xznLVnuqvEhtfbAS
+	 Okaf8bpJF43xyfVCaNiqGO/+zmfYj6ZFRLiH3fjCKWt6adHcC8yv4PFPwsfvy0q/M8H6h
+	 Er4i6qd7HhNyaa4dyT4cdYjJGtaZV4Rj76NgaVYFkXoruiLuRblqm11crQhi8zMc77zjS
+	 pCtyuYT/uVnsNt8ocQaGrQ2+YHcKj5lq5nulIKFwvz4sNoXoJCcUUqht/9YJzbpJPtQts
+	 sDR/oaOmkYicce4CHSD8JKa+LjQWdkc4EapmOtQ+XksvxABqps26CBW0ry3HgmBPpYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797191335;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=e7LUnDhf208eLGnElm/xQ+iDiKDozVjf2xQmWgZ9DO4=;
-	b=2u3TG2VBMFddBTeWi5Hkjmk6q3XqBxvEgghveRfU1en8aPhmR/sp56r06AOAoyPxzAbi
-	 SvddmzRfqhjZYJETzJofNNgXSoNbM3+hlEZAa571qpXkwcVkULpr59mlxVin98PPbW5my
-	 jH0B4T67R2D8O9gRQ0N2G+PQX0l2obiFjSow0wR5/p2uUfVD2PW9vT04YBo1YHw3qcXIX
-	 f5nVE5Gpv9eEOv2qrk4BHfPckMCLeIbbdOmXxN/+M32yWeNoGg5/RVN4Y7t3ousSnjOsp
-	 B35d27KNYDu+OJVgD1wD0Ml8ZPPwyMwDH34Gt1n1GAki4db7y5Ccpkkp2K9jd+zzvog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221875;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=oQ8A6sflYEOFgD3+5/gHOtAtkXSGR3cSWETi0Y3myTk=;
+	b=i/i1fIaEnSp4Fs0SYNAooL1hY2OE1VcPu+CDyFlXouw5DtLpxQvmDgZdYFGjbzuajwMx
+	 vp3yIAb82BLCDUWYP2vqucLjEFZw5V4WqNzAQe1Vi7bXjhXHeIqZappwllxpBswmwi6Rq
+	 SbQJGbvpVFuk6LLe000qmbF0nGjbJCPbIhbM93pYQDpzvL9EjAnkzUXxJEoHtYQiaaPrK
+	 CyP0359q24bKqqCO+MLc+/mU0xtUo17Fcf8bI01Ewma9W3H264HZTgBx/zOYXUHwRAW74
+	 T+4JcmAId8S7TVT/LfHEwklcWxawq32n1B4we46bTkDbQX1K4tHgjECN4XmzMhPo5rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UwXK57le;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6gUzz3uO;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0lggo5D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8285606A31D;
-	Sun, 13 Dec 2026 19:48:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8285606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DF2606A31D
+	for <printk@lists.linux.dev>; Mon, 14 Dec 2026 04:17:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=UwXK57le;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=6gUzz3uO
-From: John Ogness <john.ogness@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797191332;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=e7LUnDhf208eLGnElm/xQ+iDiKDozVjf2xQmWgZ9DO4=;
-	b=UwXK57leXYdLR+dqnuQ6CqWZ60tX2A0l8mJmtIkCbKU24YxFiEEFIPKMT1msyTHO1rDKy+
-	wwJ1ayo/wSNJYl5ajwjaEPyr0s6iRDx3pP1hmCWacBOt5gZNLc+v89qkxxRQ4jwcYQGXoN
-	jNFtfFfFr7EYKtoS/tQ7rPqwKrzNTmYpg2+qPMqqHMRpEhAIPJ2/SjWdbrrdoon5i6tfuZ
-	IjmNm++rYmmy56YwMXr3Axpx5B+utig6TS3pJGv0gl9/RNWJZZuoA3INikpBjY/QnBjZGL
-	Y1z3iSCY6RQ0x/jSNsn9BHmoU0xRCtq35KCEX6WAD0+FEhWeYNN9GBefJsNHIA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797191332;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=e7LUnDhf208eLGnElm/xQ+iDiKDozVjf2xQmWgZ9DO4=;
-	b=6gUzz3uO3Yiu+qY0QwqFsk8Qb515c/akMP9o8sFWRdtSDrCslVyM7Z4vhBPVK1MJd5NJ+v
-	erswZmD/3Dhy98Bg==
-To: Petr Mladek <pmladek@suse.com>, Chris Down <chris@chrisdown.name>
-Cc: sashiko-reviews@lists.linux.dev, Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>, Sergey Senozhatsky
- <senozhatsky@chromium.org>, Steven Rostedt <rostedt@goodmis.org>, Geert
- Uytterhoeven <geert@linux-m68k.org>, Tony Lindgren
- <tony.lindgren@linux.intel.com>, kernel-team@fb.com, Joel Granados
- <joel.granados@kernel.org>, printk@lists.linux.dev, Breno Leitao
- <leitao@debian.org>, Xuanqiang Luo <xuanqiang.luo@linux.dev>,
- kernel-team@meta.com
-Subject: Re: [PATCH v9 04/18] printk: Pass the effective loglevel to
- printk_get_next_message()
-In-Reply-To: <axwm0OuMqe9xqXSc@pathway>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <4e07ff0540a4d2ba36549cfd619ec77ba0a44102.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253276@kernel.org> <axtvrdTnNAbibY6V@chrisdown.name>
- <axwm0OuMqe9xqXSc@pathway>
-Date: Sun, 13 Dec 2026 20:54:51 +0106
-Message-ID: <87bj6p9d24.fsf@jogness.linutronix.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0lggo5D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6271F00936;
+	Mon, 14 Dec 2026 04:17:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797221874;
+	bh=oQ8A6sflYEOFgD3+5/gHOtAtkXSGR3cSWETi0Y3myTk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=g0lggo5DEx31Li4DQVuKPTZx9tWTgm5wBObRreVtFlRToN+aa6th96nMT7vRp18oe
+	 LcUapSApepGSqC0TasaAIzazm/igf89e86ep4p6FTN/AVgFhyS5sgDeotHNstsLznI
+	 y1MHDSUV/vO2r9ASArSnsLyAHssh+Pca/4oQ5AbAIYKkOFGTdjh48YsS4US18+e5Cq
+	 HTqr4TkLthW/ZhOEwgX4b34iowjTY6za7ECTMWCtLW63pxYehZFEQAt6NnsYsyvEX/
+	 JX3PznFKyDgay+rc6aLg41OVAwSs0NovO4WfphTtKJMpZiNdEzIb4u4MhHC3DsBKPJ
+	 nYHt2gvJwn9vA==
+Message-ID: <sashiko-outbox-267784@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH printk v5 6/8] console: Support unsafe flushing for
+ panic/emergency restarts
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "John Ogness" <john.ogness@linutronix.de>, "Petr Mladek" <pmladek@suse.com>
+Cc: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Breno Leitao" <leitao@debian.org>, printk@lists.linux.dev, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>
+In-Reply-To: <20261213041727.551897-7-john.ogness@linutronix.de>
+References: <20261213041727.551897-1-john.ogness@linutronix.de>
+ <20261213041727.551897-7-john.ogness@linutronix.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -81,42 +63,105 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Date: Mon, 14 Dec 2026 04:17:53 +0000
 
-On 2026-12-11, Petr Mladek <pmladek@suse.com> wrote:
->> Petr, John, the callers pass the effective loglevel because of the
->> discussion on v6 [0], so I'd like your view before changing it. As far as
->> I can see the choices are:
->> 
->> 1. Petr's first variant from [0]: pass con->level, and have
->>    printk_get_next_message() work out the effective loglevel after
->>    prb_read_valid(), with a special value for devkmsg_read(). Patch 10
->>    already reads console_loglevel there for the sysrq records.
->> 
->> 2. Keep passing the effective loglevel, and accept that a record stored
->>    while a loglevel changes may be checked against the old one.
->> 
->> I'd go with 1, but please do tell me if you'd rather keep
->> printk_get_next_message() away from the per-console level.
->
-> I think about 3rd solution and passing struct console *con
-> in printk_get_next_message() instead. devkmsg_read() would
-> pass NULL which would mean no-suppress.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] printk: nbcon_check_unsafe() omits hostile takeover on panic
+  restart
+- [Low] printk: nbcon_atomic_flush_unsafe() kernel-doc contradicts
+  restart policy
+--
 
-The call paths leading up to printk_get_next_message() are quite
-complex. And even printk_get_next_message() is quite complex. My concern
-about passing struct console is that there may by temptations to
-conflate the pre-printk_get_next_message() preparation with the actual
-work of retrieving a message. In the referenced v6, we saw a little bit
-of that happening, which is what triggered my objection.
+commit 54f4d039b98a31f4ebe820c06b8e781529045a69
+Author: John Ogness <john.ogness@linutronix.de>
 
-If we can strictly limit @con usage to determining suppression, then I
-agree that passing @con into printk_get_next_message() makes sense. And
-a NULL for no-suppression is an appropriate solution. But please let us
-document that it is _only_ allowed to be used for suppression. I even
-suggest having @con passed on to suppress_message_printing() and never
-touched by printk_get_next_message().
+console: Support unsafe flushing for panic/emergency restarts
 
-John
+This commit adds the unsafe_flush_policy field to struct console and the
+PR_FLUSH_REASON_RESTART flush reason, and updates nbcon_check_unsafe() to
+evaluate per-console panic and emergency restart policies.
 
->> [0]: https://lore.kernel.org/r/Zz3P_vDLiNNCLCQR@pathway.suse.cz
+[ ... ]
+
+> diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
+> index 396fe87b309ef..7eaaeb37a3661 100644
+> --- a/kernel/printk/nbcon.c
+> +++ b/kernel/printk/nbcon.c
+
+[ ... ]
+
+> @@ -1472,9 +1473,11 @@ enum nbcon_prio nbcon_get_default_prio(void)
+>   * In addition, @allow_unsafe_takeover is set to true when it is allowed
+>   * to perform unsafe hostile takeovers. Otherwise it is set to false.
+>   */
+> -static bool nbcon_check_unsafe(enum pr_flush_reason reason, bool *allow_=
+unsafe_takeover)
+> +static bool nbcon_check_unsafe(struct console *con, enum pr_flush_reason=
+ reason,
+> +			       bool *allow_unsafe_takeover)
+>  {
+>  	enum nbcon_prio prio =3D nbcon_get_default_prio();
+> +	int uf_policy =3D con->unsafe_flush_policy;
+>  	bool ret =3D false;
+> =20
+>  	*allow_unsafe_takeover =3D false;
+> @@ -1483,6 +1486,12 @@ static bool nbcon_check_unsafe(enum pr_flush_reaso=
+n reason, bool *allow_unsafe_t
+>  	case PR_FLUSH_REASON_RUNTIME:
+>  		/* Never unsafe flush during runtime. */
+>  		break;
+> +	case PR_FLUSH_REASON_RESTART:
+> +		if (prio =3D=3D NBCON_PRIO_PANIC)
+> +			ret =3D (uf_policy & NBCON_UF_POLICY_PANIC_RESTART);
+> +		else if (prio =3D=3D NBCON_PRIO_EMERGENCY)
+> +			ret =3D (uf_policy & NBCON_UF_POLICY_EMERGENCY_RESTART);
+> +		break;
+>  	case PR_FLUSH_REASON_HANG:
+>  		/*
+>  		 * Always unsafe flush and allow hostile takeover
+
+[Severity: Medium]
+Should PR_FLUSH_REASON_RESTART also set *allow_unsafe_takeover when prio
+is NBCON_PRIO_PANIC?
+
+In __nbcon_atomic_flush_pending(), allow_unsafe only gates consoles with
+CON_NBCON_ATOMIC_UNSAFE via console_is_usable_unsafe().  Hostile takeover
+of a console held in an unsafe section depends solely on
+allow_unsafe_takeover.
+
+If a panic reboot or kexec interrupts a CPU inside an nbcon unsafe
+section, nbcon_context_try_acquire_hostile() returns -EPERM and drops
+the panic logs.  That makes NBCON_UF_POLICY_PANIC_RESTART a no-op on
+safe nbcon consoles and blocks netconsole if interrupted mid-write.
+
+Setting *allow_unsafe_takeover =3D ret in the NBCON_PRIO_PANIC branch
+would allow panic-CPU hostile takeovers while keeping them disabled for
+NBCON_PRIO_EMERGENCY.
+
+[ ... ]
+
+> @@ -1698,7 +1707,7 @@ static void __nbcon_atomic_flush_pending(enum pr_fl=
+ush_reason reason, u64 stop_s
+>  		if (!(flags & CON_NBCON))
+>  			continue;
+> =20
+> -		allow_unsafe =3D nbcon_check_unsafe(reason, &allow_unsafe_takeover);
+> +		allow_unsafe =3D nbcon_check_unsafe(con, reason, &allow_unsafe_takeove=
+r);
+> =20
+>  		/*
+>  		 * Include consoles with unsafe write_atomic() implementations
+
+[Severity: Low]
+Should the kernel-doc for nbcon_atomic_flush_unsafe() be updated to
+match the new restart policy?
+
+It still states unconditionally that unsafe hostile takeovers are
+allowed and performed if necessary.  With PR_FLUSH_REASON_RESTART,
+unsafe usage now depends on the flush reason, priority, and console
+policy, and hostile takeovers remain forbidden outside NBCON_PRIO_PANIC.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213041727.5518=
+97-1-john.ogness@linutronix.de?part=3D6
