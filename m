@@ -1,61 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221879;
-	b=sKI0jLV20TqD/LjNUjLTq33t7I+5hx7f+OZfblkovusYuJOMU+5OaRooc3VSq1aenUgW
-	 huI9tMKcgPu9wmmnNR6q9ewsVXt7P0GVnOCT+tOj4POS4Ke2SBGAEt6jYS2DJK1tZ39fT
-	 iyCF0mj67ATv0xyH6ZB+jsq/72F4k0D2Y2nLR2JOM+tYssldF3NEEkfUPZ9Qec2WsQWrA
-	 r11wNYHOJ98QEfJQ+K4OMNCOMKNzcbf9hlNE1dkBM+0AFhJLpqWZH4wU0VRAlTTN25jMM
-	 by9ovJoz9Y9f5z0zQRv1lDMRq1oIr9Gq41RrORaS8Luz9x6UJM96a9YX/TIFzNhL9iA==
+	t=1797237608;
+	b=IW3K460IZBEUqN7mCy5TExuY6bE2NH0qs4YZs5A3oaBe2uLjeV4DGS/z8WSLVlNk5LIk
+	 w8EFl3MR44xM2Sr8NSb8G984+dqa4LuuZ3KLntGja+HiH12q/kP5uE7bekhLcfh7mqdfC
+	 Nk3oR4PgHnzHtFzJWdC5y9ybAaCWaLqntbhcN0jbRWUuszTVz6UjDLLxPnuORzcHMg64E
+	 euHC7052c4xL7Lh02dKzOsuTAYvlW+fHTIQZZgzEiFlovOsqwSC80qqHrh8/Pnr71KOPC
+	 04/E9mgK7yn7OOm30SPGsPQ/09M84NwC9l8kJcx8kaUbhCu6tQNGKHXYIVZtkYcHq1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221879;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=M/VL8q9nAo9/g9WwsAl40YRJesbI5Y91VvvepPh27aE=;
-	b=yv+RcjZYN4tP4ueJom+Txp6sk/nSIATEROk4FRNJwPq/XfWCfjGvOamS2lTvrP0E1p70
-	 qP/gP+v3n00z1SRixZDIVtSSOYFNw0LwojsvgaTAxyuGEmHRsrU8K/mqHXga8vcH5eOJ9
-	 2E8rzhaX+hIIVPWXWJ/XH4fjQL1gHDRK48/tF6gDJMOlLp2bp5+/iY6YofmE+80r0FxYp
-	 /v/HuNk9XaBWRrKisFnUDvW/8UO/uy0LkzAgmuraJsjj7VowH/Bw162MspttCf9x4/V0R
-	 JklN6NANbQE0kk0BIvtveUmZDTleT2GCWC6aNPxs29RT6NTgPM282KAu8QfeEM2v+hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237608;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=KaLfeJF9efnk4rqpJM08VL6lmuF5DmX4WtD4E4EQGOA=;
+	b=naqmAVe846q3onYDELJa+WkDvsGTcBFQJpwd7v9fdmhi/tIOdBnG2iWN6XoEb5xdBmvu
+	 38+mpdVlgM+HxbcpXrt9g8r3Dz/DIJXAf7sIKigiWZcSpTmxYVX7X9hCZGAJSHYA5P/g7
+	 deX9BCWQM6d1fit2cfRjbrWiEJkoXIx8klkTDoKxNlDMefdjngo8IkdJFUUCN7VAs39vt
+	 9mPqGrde0/oeUBBxtYEF/7HKbqOltVD3UIpfw6YjjXKaBM/SCt6dWCwqzpvoqyKPghTQ2
+	 SnrnXbWbe2kKSBUnmBoMbfSbGqxm46HQMTrGIaxUIXIDcUSs1l+kDLmyY2dvJY9EyUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gi4Ik6XN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SqwDt1GD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=y3ayzkr7;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF03F606A31D
-	for <printk@lists.linux.dev>; Mon, 14 Dec 2026 04:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F788606A31D;
+	Mon, 14 Dec 2026 08:40:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F788606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gi4Ik6XN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B67411F01563;
-	Mon, 14 Dec 2026 04:17:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797221878;
-	bh=M/VL8q9nAo9/g9WwsAl40YRJesbI5Y91VvvepPh27aE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gi4Ik6XN4FITq8R8gLUqyk8GJZH5vlkygealPELifxYWaNXd9GOdfMCaaekgOimkq
-	 eppgoH+YwPjgnF8UPDC6WjosNWOkjLGXOTKGLvATjrAG5vVpZFxDhnqdmUo8UFNBqY
-	 bj68G/rXsxOUSTtMR3nYRJ/XjQjTygTK8j2K0LnGZ4pYJfUEHyTFRv8HyOFvtMgtk1
-	 /baKLChSQCXx/wr64vG9AjYsSRm3SzwDWgxp1Q+5L0hylpru2I8wH+w5mItJHbr9xI
-	 PDPKKz+E+038tsVKM8NB0qG3aK6tPX4Bhjxz0ER+pqcw0kfV6ZufERGK/OPJAlinb5
-	 DxoGhCuBLj1Aw==
-Message-ID: <sashiko-outbox-267786@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH printk v5 8/8] netconsole: Perform unsafe flushing on
- panic and emergency restart
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "John Ogness" <john.ogness@linutronix.de>, "Petr Mladek" <pmladek@suse.com>
-Cc: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Breno Leitao" <leitao@debian.org>, printk@lists.linux.dev, "Gustavo
- Luiz Duarte" <gustavold@gmail.com>, "Andrew Lunn" <andrew+netdev@lunn.ch>, "David
- S. Miller" <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Jakub
- Kicinski" <kuba@kernel.org>, "Paolo Abeni" <pabeni@redhat.com>
-In-Reply-To: <20261213041727.551897-9-john.ogness@linutronix.de>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=SqwDt1GD;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=y3ayzkr7
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797237605;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KaLfeJF9efnk4rqpJM08VL6lmuF5DmX4WtD4E4EQGOA=;
+	b=SqwDt1GDi+z+a6atMvMTp1KxBcvZuEEKHYnFeCjPG6gsoa2qC4QFIbV7PzoT3hphgOqiJc
+	GqUL8B9jD3tNaYWlmS3XLUBjpmFP2xTjaFZgB5hAfqkVrqkLM9xCzaOnZLeHbXtvOSikp9
+	MrC18V2HFxHU5L9zSF1hVIe24XqHHFLd/0mvjnE+VwIPn7DhsXzlCy2RFybzUUyXK3JuE4
+	y1k5NNSaHbKc8tasyyRrsd859ncGAl269QtRxttGIGn6o/WMDY6wBSAZxMJwSbgoa2EIxb
+	BtUqxDHmoKlB2O+h0rH88XW7aIcL2d2EA3+Fe+GePoo7YLuBTuVxpIY1L3HdwA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797237605;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KaLfeJF9efnk4rqpJM08VL6lmuF5DmX4WtD4E4EQGOA=;
+	b=y3ayzkr7Q8WXtf+YjIAYbHI7DP/KqUoMr6LSHB6OFANlGuTFg6Gvd00RFb4IThOsAFz2l1
+	iYf6IWl4jF0wKJCw==
+To: sashiko-reviews@lists.linux.dev, Petr Mladek <pmladek@suse.com>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Ryan
+ Roberts <ryan.roberts@arm.com>, Breno Leitao <leitao@debian.org>,
+ printk@lists.linux.dev, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>
+Subject: Re: [PATCH printk v5 6/8] console: Support unsafe flushing for
+ panic/emergency restarts
+In-Reply-To: <sashiko-outbox-267784@kernel.org>
 References: <20261213041727.551897-1-john.ogness@linutronix.de>
- <20261213041727.551897-9-john.ogness@linutronix.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+ <20261213041727.551897-7-john.ogness@linutronix.de>
+ <sashiko-outbox-267784@kernel.org>
+Date: Mon, 14 Dec 2026 09:46:05 +0106
+Message-ID: <87ik0wi7bu.fsf@jogness.linutronix.de>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -65,118 +77,52 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 04:17:56 +0000
+Content-Type: text/plain
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] netconsole: unlocked target_list walk and UAF in
-  write_atomic()
-- [Medium] netconsole: sleepable locks under irqsave and NMI deadlock in
-  write_atomic()
---
+On 2026-12-14, sashiko-bot@kernel.org wrote:
+>> diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
+>> index 396fe87b309ef..7eaaeb37a3661 100644
+>> --- a/kernel/printk/nbcon.c
+>> +++ b/kernel/printk/nbcon.c
+>
+> [ ... ]
+>
+>> @@ -1483,6 +1486,12 @@ static bool nbcon_check_unsafe(enum pr_flush_reason reason, bool *allow_unsafe_t
+>>  	case PR_FLUSH_REASON_RUNTIME:
+>>  		/* Never unsafe flush during runtime. */
+>>  		break;
+>> +	case PR_FLUSH_REASON_RESTART:
+>> +		if (prio == NBCON_PRIO_PANIC)
+>> +			ret = (uf_policy & NBCON_UF_POLICY_PANIC_RESTART);
+>> +		else if (prio == NBCON_PRIO_EMERGENCY)
+>> +			ret = (uf_policy & NBCON_UF_POLICY_EMERGENCY_RESTART);
+>> +		break;
+>>  	case PR_FLUSH_REASON_HANG:
+>>  		/*
+>>  		 * Always unsafe flush and allow hostile takeover
+>
+> [Severity: Medium]
+> Should PR_FLUSH_REASON_RESTART also set *allow_unsafe_takeover when prio
+> is NBCON_PRIO_PANIC?
 
-commit b4a4830d7104f3fdb3a6cb09173d106bdf17cbcf
-Author: John Ogness <john.ogness@linutronix.de>
+@pmladek: What are your thoughts on this? I suppose for non-netconsole
+drivers, the policies can only be useful if hostile takeovers are
+included.
 
-netconsole: Perform unsafe flushing on panic and emergency restart
+>> @@ -1698,7 +1707,7 @@ static void __nbcon_atomic_flush_pending(enum pr_flush_reason reason, u64 stop_s
+>>  		if (!(flags & CON_NBCON))
+>>  			continue;
+>>  
+>> -		allow_unsafe = nbcon_check_unsafe(reason, &allow_unsafe_takeover);
+>> +		allow_unsafe = nbcon_check_unsafe(con, reason, &allow_unsafe_takeover);
+>>  
+>>  		/*
+>>  		 * Include consoles with unsafe write_atomic() implementations
+>
+> [Severity: Low]
+> Should the kernel-doc for nbcon_atomic_flush_unsafe() be updated to
+> match the new restart policy?
 
-This commit sets unsafe_flush_policy to NBCON_UF_POLICY_PANIC_RESTART |
-NBCON_UF_POLICY_EMERGENCY_RESTART on both netconsole_ext and netconsole so
-that NBCON performs atomic unsafe flushing during panic and emergency
-restart.
+Definitely! Will do for v6.
 
-> diff --git a/drivers/net/netconsole.c b/drivers/net/netconsole.c
-> index 267254f046de9..77096bc7635ed 100644
-> --- a/drivers/net/netconsole.c
-> +++ b/drivers/net/netconsole.c
-> @@ -2695,6 +2695,7 @@ static void free_param_target(struct netconsole_tar=
-get *nt)
->  static struct console netconsole_ext =3D {
->  	.name =3D "netcon_ext",
->  	.flags =3D CON_ENABLED | CON_EXTENDED | CON_NBCON | CON_NBCON_ATOMIC_UN=
-SAFE,
-> +	.unsafe_flush_policy =3D NBCON_UF_POLICY_PANIC_RESTART | NBCON_UF_POLIC=
-Y_EMERGENCY_RESTART,
->  	.write_thread =3D netconsole_write_ext,
->  	.write_atomic =3D netconsole_write_ext,
->  	.device_lock =3D netconsole_device_lock,
-> @@ -2704,6 +2705,7 @@ static struct console netconsole_ext =3D {
->  static struct console netconsole =3D {
->  	.name =3D "netcon",
->  	.flags =3D CON_ENABLED | CON_NBCON | CON_NBCON_ATOMIC_UNSAFE,
-> +	.unsafe_flush_policy =3D NBCON_UF_POLICY_PANIC_RESTART | NBCON_UF_POLIC=
-Y_EMERGENCY_RESTART,
->  	.write_thread =3D netconsole_write_basic,
->  	.write_atomic =3D netconsole_write_basic,
->  	.device_lock =3D netconsole_device_lock,
-
-[Severity: Medium]
-Can enabling write_atomic() during emergency_restart() and __crash_kexec()
-cause a use-after-free on struct netconsole_target while other CPUs are
-still online?
-
-With commit 7eab73b18630 ("netconsole: convert to NBCON console
-infrastructure"), target_list_lock moved into netconsole_device_lock().
-__nbcon_atomic_flush_pending_con() invokes write_atomic() without calling
-con->device_lock(), so netconsole_write() walks target_list and accesses
-nt without holding target_list_lock.
-
-Previously, CON_NBCON_ATOMIC_UNSAFE restricted write_atomic() to the end
-of panic() after other CPUs were stopped.  With these policies enabled,
-emergency_restart() and __crash_kexec() run write_atomic() while another
-CPU can concurrently remove a target under target_list_lock only:
-
-CPU0                                CPU1
-emergency_restart()                 drop_netconsole_target()
-  nbcon_atomic_flush_unsafe(...)      spin_lock_irqsave(&target_list_lock)
-    netconsole_write()                list_del(&nt->list)
-      list_for_each_entry(nt, ...)    spin_unlock_irqrestore(...)
-                                      netconsole_skb_pool_flush(nt)
-                                      netpoll_cleanup(&nt->np)
-                                      config_item_put(&nt->group.cg_item)
-                                        netconsole_target_release()
-                                          kfree(nt)
-      netpoll_send_udp(nt, ...)  <-- use-after-free
-
-This can fault on freed nt or LIST_POISON1 before
-machine_emergency_restart() or machine_crash_shutdown() runs, hanging an
-emergency reboot or aborting kdump crash capture.  Target mutators would
-need to synchronize with write_atomic() (for example via RCU or nbcon
-console ownership).
-
-[Severity: Medium]
-Can write_atomic() now acquire sleepable spinlock_t locks with hard IRQs
-disabled on CONFIG_PREEMPT_RT, or self-deadlock in NMI context during
-__crash_kexec()?
-
-__nbcon_atomic_flush_pending_con() wraps con->write_atomic() in
-scoped_guard(irqsave), disabling hardware interrupts even on
-CONFIG_PREEMPT_RT.  From netconsole_write() -> netpoll_send_udp(),
-find_skb() -> netcons_skb_pop() -> skb_dequeue(&nt->skb_pool) acquires
-nt->skb_pool.lock unconditionally, and __netpoll_send_skb() similarly
-acquires npinfo->txq.lock via skb_queue_tail() and calls
-schedule_delayed_work() without an in_nmi() check.
-
-On CONFIG_PREEMPT_RT, taking a sleepable spinlock_t under local_irq_save()
-violates atomic wait-context rules and deadlocks if a preempted task on the
-same CPU holds the lock.  On non-RT kernels, an NMI panic interrupting
-refill_skbs_work_handler() or queue_process() self-deadlocks before kdump
-can run:
-
-refill_skbs_work_handler()
-  skb_queue_tail(&nt->skb_pool, skb)
-    spin_lock_irqsave(&nt->skb_pool.lock)
-    <NMI>
-      nmi_panic()
-        __crash_kexec()
-          nbcon_atomic_flush_unsafe(...)
-            netconsole_write() -> ... -> netcons_skb_pop()
-              skb_dequeue(&nt->skb_pool)
-                spin_lock_irqsave(&nt->skb_pool.lock)  <-- spins forever
-
-This blocks machine_kexec() from capturing a crash dump or wedges
-emergency_restart() before machine_emergency_restart().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213041727.5518=
-97-1-john.ogness@linutronix.de?part=3D8
+John
