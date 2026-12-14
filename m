@@ -1,98 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239885;
-	b=jnFDMTmGwk7F6VHsZn2pdAPBcJ7LBRb087cui3o4xEW3EoyX/gcS9iHoh3/PJE1Y0Yaw
-	 Wwsqkcif03K/xlHoh4XJlu43FLcmam0J63w2FRCmm0VpaaVYi1P+lvMWq1IO2vu9hKeYp
-	 0BnrtePPZe8EggP1pxoSlvmFxPsKn1ZEg57NEh3RThww4QcJggAu8sZIiRZvoK3g2yqOK
-	 pUmg+YLGwmSkh6mBSHPGc0iIPZDlv7ODv5qtjQQPISiOy17WqzULAMN8PSwscFmtcaLWo
-	 BwUvOlqxj5wURxEkJJS5GuoxQFLTePleSJiedLPvC/uUJeUqCUe/BwePxbIWsIfQu4Q==
+	t=1797240146;
+	b=gT4I7K0xvH+u6ycUFqGaA0bGD14gIBpGLpqVdpdH+w46ZO9T/VH8ZSOXVqJaEs+AhBPS
+	 KWlb7Mf2wiXIbcVniHE9udzZ2VbCAqCcFHI0lbhi8GCXB4PBjyLjyZ8h7+W62sXVll66r
+	 I6XhYC18dPfeLEFu3l1usYcmG5TaeuRJHi9R1S++bsmK3D1bcZjOaLGmwHxIoc4qvmsAe
+	 H0eWwHsvVw9PpNVIgnjTlsWBCpqa+7B2sRHOq/i+GEr6/DEI54OkLANYPD3cHT7huidFc
+	 aCDk8IIcMx/eC7JhquZjiVG9Ov3EQE81BMp/NW6KXhOEMw9FSq7Ou6zSKDcCJLOZOcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239885;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mHCqUbKNKj3Qtju1+Nvs1VP4H8Tt1dFgzWU4e2lQMek=;
-	b=G7FfQvt8J/pzDzZ/lygTwQ0O3FD3ZBhOpUWa7J5X8oq2vjdGvLx9lyP4TPpCurjsSgsQ
-	 K9qml0tDlHCDsRnpohGeuD717/OnjBlFKi0l4TSFoOuXmlk/ijQAip/Z1U0Rsec97C5KK
-	 xmvf6aRy/OiBbSyOBOskZZU5g3Uk0CQCY2bBhgO2zwuodP/ZzrZonED0tfQAvXxd3PlJe
-	 DaHGMwTR/K4o2d/3rjbU7LfBUz3bhAuAvasQqQdw8WYH/dG7YXr6GfslSQdgLKv0HEoTr
-	 349/npumMwY5EYD9/yHw9skw5NHeWouU+IvxGPZodNQUWuP56+eLCXxQpLZeM0piKhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797240146;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=qQbBhek8jm5UdTpqOz/GGs0fchZIYmWNnAyFGBkWTlY=;
+	b=41y7kQcPpzJBY7TmMdQ/YaJaP0ZYdRdSmcr4jAQtNF9JUV4F12pPEl5Ndp10UT2djzV7
+	 wX3RE/o881BGhLLnesox9sFMhaLGPi2jYjFzP85L2XM6E8F2HjRGbk19NmQNWFkIiBQqZ
+	 j+vn9UACVxXGvmd/1bbr7xT0rh7/QHUgsmUBcYYhoShxLJMAWJBCdMT7ceRY/tSqCDdC2
+	 SYh39A9Pjb2PgouTdohLUncC6cuLqWaq29PM0PnkZ+W06YWJkYkVe57r0XK+IqKVRbPsL
+	 EaLlNUXnxE7IaVTavmzvaJR7u2t1LUMHYK+XXuOs6pXK+GykIn9W988tGsq/xQh6EBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=M42kBEtS;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=q27w1hxK;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NMBfLSNg;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43721606A6BD
-	for <printk@lists.linux.dev>; Mon, 14 Dec 2026 09:18:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43721606A6BD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB04606A31D;
+	Mon, 14 Dec 2026 09:22:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2DB04606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=M42kBEtS
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2351722f8f.0
-        for <printk@lists.linux.dev>; Mon, 14 Dec 2026 01:18:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797239883; x=1797844683; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mHCqUbKNKj3Qtju1+Nvs1VP4H8Tt1dFgzWU4e2lQMek=;
-        b=M42kBEtSHWNKVWAJh2M6bhziYUCBnmik7nPeX6KSB3DZ9VBd3Jx36A354QEB7zJVDO
-         VaRKwrVonbfVvMkFjO55vpWovL0dkH7Zx6RhG9ofgXz/9oE9v3DRM9q5h1nMCahbb0TS
-         eoTbqDs4R9gxSyyNluxpBMwMfGAa8BLcfPq9jWrxB9velzSpyXgvAe5GXcKbSf6bdo3i
-         DW9hTG8oXlWP8+guKleLUkV/323f+vZZucKo5m0HQ457geLZ4OzGH2Xbn/5da5gX+dtO
-         rAI0cnF2QA/FC7j5Hhe3vWn+maglAdG6Qzk2Z9JGGjASeUU9ZlFqGjqdrC0/fcdPX+Nz
-         PA2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797239883; x=1797844683;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mHCqUbKNKj3Qtju1+Nvs1VP4H8Tt1dFgzWU4e2lQMek=;
-        b=QhXI8FLNOyhbTdEf2wXOknLkPzuT/DVEPDZj/gzTXMMPhrnbOcyiHEaPN9Z/BwAsNc
-         8D7DolBPg/MkudxIaZFnl5zhqDY03K3/zpv9F5+7B/YuywaJD51DiclAe+Rk38xk65pC
-         s0pSMFN16BfyefZlC155Y2c00mj/ivoNZh1bYE3+eekmn2r858GBoarYUW2Q3gA0QPnE
-         6jbabS6UCzvUXHSz+2ZN+uTDzZcNd2ITx3KnIyMiMe6dW7mSWvXa4QrUDWOTKVRf/mHk
-         LNT4kkrT04IrE+bD5VZHOzT0N7/6yclG9Iho8RqgzVqrllkwmt5PvdNCysVAAiQYx2B1
-         3YyA==
-X-Forwarded-Encrypted: i=1; AL+hErFndgSO6BmKwMBFWGqa/sw176oq5wTMq81uRREASqwKrWDIu475uM5Z4xXIbg79Op4bJzOgsvI=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFyI20eLFoVh6s0exDq+676Wb1A+nFRNUf5pazwUD3d3QhwqVqF
-	7/Yssxn4WWJMoanusImR2fRcrYTl62ZkAaButi6XKN1bUrWmJrQzjGxVKamhbWauKZM=
-X-Gm-Gg: AZFdTZd6NjXR56JGYQwZyHZ0QFb+FhHd6GXKrfT1GdLnbpbSIhGyZJGN6GW5v5vBMLL
-	wZ1Lb4ndzNMKQIL9j3VjrQknf3fEv1TvGgGqY2fBNpiOKz/3DAtcHUHBX26wUTPl/c21lhANKum
-	vfTLuyjhRUb9FJE2790KnpfQW5OzGPen1O6CTPAdGl4ThQpKL4Z2BQutaB2gVUyzkjfbn2AA6Gf
-	6uBxdTRun0CV34m89Gv/mzUoYQfsTkaLUHGLeKxLn99Hr1vyqWV1A4ZXtAQzTpH+ZF3VvQa49TT
-	z5AW0AWwwPPrmcWNco0abHrpydEK6rxWIZg16rgj4UuMPe+R0XXuxZltshtWZeeY04s1MbJrL3l
-	LirNAV/kTFwBwkAO4oP10nDTGs2h8znYzk/2hg9P4Mqr7/lWak+i0IxvAIvaL/RC2TpFZhl9zp6
-	4OzC+P+e9iSrBQmE3p3gRVeplMuN6At4rO/NimsDtd4dq1Q1ien0Uol0OBQJKtnXh7bQ9mS4HwW
-	Us2T1ZJitOUQX/blJTO1ApJny1IV3q/jCYTTxrGvPSCTIa7ub3gTC2djmSkedc6VZ3HR6skUTrm
-	vZNujiyBdLPMYfaOffMa
-X-Received: by 2002:a05:6000:299c:20b0:4e4:64f9:46d6 with SMTP id ffacd0b85a97d-4e55aca4cc5mr6672796f8f.49.1797239882529;
-        Mon, 14 Dec 2026 01:18:02 -0800 (PST)
-Received: from pathway ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261738sm9121107f8f.52.2026.12.14.01.18.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:18:02 -0800 (PST)
-Date: Mon, 14 Dec 2026 10:17:59 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	John Ogness <john.ogness@linutronix.de>, printk@lists.linux.dev,
-	kernel-team@meta.com, Andy Shevchenko <andriy.shevchenko@intel.com>
-Subject: Re: [PATCH v2 2/2] docs: filesystems: proc: Clarify the p flag in
- /proc/consoles
-Message-ID: <ax-0R3_GTII-Jh9-@pathway>
-References: <cover.1797013080.git.chris@chrisdown.name>
- <1de6ae907b4376064c17eb9220b0de395baa4e25.1797013080.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=q27w1hxK;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NMBfLSNg
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797240144;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qQbBhek8jm5UdTpqOz/GGs0fchZIYmWNnAyFGBkWTlY=;
+	b=q27w1hxK5cXslCjGsddHI0SKCglxl62q21R2MpgPVy9Ac8SjyQ6IS/MBXEIlOHLKchXqCr
+	c8Fj2/+ZdAmKcuIwdxcuWpOPGZV1HR3rbg27drJUXHObpH8UmOpg4n7rJ2Z1uqhvJM6eJ3
+	JqfB/NOzJfvso2uV2RjmSdzvoXqmj3uQPyoWzN4DEHF3PhHftzIsXcyUN0yJISsSSZlVm0
+	Nilh/1+dPWR2y1iwnT6zfx4vmXiPkvf8NyRevMD+uKXIeDAnHB3gwUnW3kw5gBWjiXhyvF
+	WuAhKkpS6xt+BdPHGNXSgIdd4cAxr1UcPnmgzhiCm4dQt1Z74OnEUAUzmxouLw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797240144;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=qQbBhek8jm5UdTpqOz/GGs0fchZIYmWNnAyFGBkWTlY=;
+	b=NMBfLSNgqYjv7ugQNcMTS2pKcj5aysNUvnCSBGxVVGspyuRUq70toSP6TGK50SREIEUYbr
+	kzAe0o7Qb4BK3OCg==
+To: sashiko-reviews@lists.linux.dev, Petr Mladek <pmladek@suse.com>, Breno
+ Leitao <leitao@debian.org>
+Cc: Sergey Senozhatsky <senozhatsky@chromium.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Ryan
+ Roberts <ryan.roberts@arm.com>, printk@lists.linux.dev, Gustavo
+ Luiz Duarte <gustavold@gmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH printk v5 8/8] netconsole: Perform unsafe flushing on
+ panic and emergency restart
+In-Reply-To: <sashiko-outbox-267786@kernel.org>
+References: <20261213041727.551897-1-john.ogness@linutronix.de>
+ <20261213041727.551897-9-john.ogness@linutronix.de>
+ <sashiko-outbox-267786@kernel.org>
+Date: Mon, 14 Dec 2026 10:28:23 +0106
+Message-ID: <87bj6oi5dc.fsf@jogness.linutronix.de>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -102,21 +80,116 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1de6ae907b4376064c17eb9220b0de395baa4e25.1797013080.git.chris@chrisdown.name>
+Content-Type: text/plain
 
-On Fri 2026-12-11 13:34:17, Chris Down wrote:
-> The current description doesn't say what CON_PRINTBUFFER does. The flag
-> makes a console replay the existing printk backlog when it is
-> registered, and register_console() clears it on the preferred console if
-> a boot console was already registered, which is why p can be absent.
-> Describe the behaviour instead.
-> 
-> Suggested-by: John Ogness <john.ogness@linutronix.de>
-> Signed-off-by: Chris Down <chris@chrisdown.name>
+On 2026-12-14, sashiko-bot@kernel.org wrote:
+> commit b4a4830d7104f3fdb3a6cb09173d106bdf17cbcf
+> Author: John Ogness <john.ogness@linutronix.de>
+>
+> netconsole: Perform unsafe flushing on panic and emergency restart
+>
+> This commit sets unsafe_flush_policy to NBCON_UF_POLICY_PANIC_RESTART |
+> NBCON_UF_POLICY_EMERGENCY_RESTART on both netconsole_ext and netconsole so
+> that NBCON performs atomic unsafe flushing during panic and emergency
+> restart.
+>
+>> diff --git a/drivers/net/netconsole.c b/drivers/net/netconsole.c
+>> index 267254f046de9..77096bc7635ed 100644
+>> --- a/drivers/net/netconsole.c
+>> +++ b/drivers/net/netconsole.c
+>> @@ -2695,6 +2695,7 @@ static void free_param_target(struct netconsole_target *nt)
+>>  static struct console netconsole_ext = {
+>>  	.name = "netcon_ext",
+>>  	.flags = CON_ENABLED | CON_EXTENDED | CON_NBCON | CON_NBCON_ATOMIC_UNSAFE,
+>> +	.unsafe_flush_policy = NBCON_UF_POLICY_PANIC_RESTART | NBCON_UF_POLICY_EMERGENCY_RESTART,
+>>  	.write_thread = netconsole_write_ext,
+>>  	.write_atomic = netconsole_write_ext,
+>>  	.device_lock = netconsole_device_lock,
+>> @@ -2704,6 +2705,7 @@ static struct console netconsole_ext = {
+>>  static struct console netconsole = {
+>>  	.name = "netcon",
+>>  	.flags = CON_ENABLED | CON_NBCON | CON_NBCON_ATOMIC_UNSAFE,
+>> +	.unsafe_flush_policy = NBCON_UF_POLICY_PANIC_RESTART | NBCON_UF_POLICY_EMERGENCY_RESTART,
+>>  	.write_thread = netconsole_write_basic,
+>>  	.write_atomic = netconsole_write_basic,
+>>  	.device_lock = netconsole_device_lock,
+>
+> [Severity: Medium]
+> Can enabling write_atomic() during emergency_restart() and __crash_kexec()
+> cause a use-after-free on struct netconsole_target while other CPUs are
+> still online?
+>
+> With commit 7eab73b18630 ("netconsole: convert to NBCON console
+> infrastructure"), target_list_lock moved into netconsole_device_lock().
+> __nbcon_atomic_flush_pending_con() invokes write_atomic() without calling
+> con->device_lock(), so netconsole_write() walks target_list and accesses
+> nt without holding target_list_lock.
+>
+> Previously, CON_NBCON_ATOMIC_UNSAFE restricted write_atomic() to the end
+> of panic() after other CPUs were stopped.  With these policies enabled,
+> emergency_restart() and __crash_kexec() run write_atomic() while another
+> CPU can concurrently remove a target under target_list_lock only:
+>
+> CPU0                                CPU1
+> emergency_restart()                 drop_netconsole_target()
+>   nbcon_atomic_flush_unsafe(...)      spin_lock_irqsave(&target_list_lock)
+>     netconsole_write()                list_del(&nt->list)
+>       list_for_each_entry(nt, ...)    spin_unlock_irqrestore(...)
+>                                       netconsole_skb_pool_flush(nt)
+>                                       netpoll_cleanup(&nt->np)
+>                                       config_item_put(&nt->group.cg_item)
+>                                         netconsole_target_release()
+>                                           kfree(nt)
+>       netpoll_send_udp(nt, ...)  <-- use-after-free
+>
+> This can fault on freed nt or LIST_POISON1 before
+> machine_emergency_restart() or machine_crash_shutdown() runs, hanging an
+> emergency reboot or aborting kdump crash capture.  Target mutators would
+> need to synchronize with write_atomic() (for example via RCU or nbcon
+> console ownership).
 
-Reviewed-by: Petr Mladek <pmladek@suse.com>
+Dropping netconsole targets is in task. Using scru here will avoid this
+issue. Although I suppose the recent per-target registration work [0]
+will address this.
 
-Best Regards,
-Petr
+[0] https://lore.kernel.org/lkml/20261110-netcons_one_console_per_target-v2-1-bebf45b2733f@debian.org
+
+> [Severity: Medium]
+> Can write_atomic() now acquire sleepable spinlock_t locks with hard IRQs
+> disabled on CONFIG_PREEMPT_RT, or self-deadlock in NMI context during
+> __crash_kexec()?
+>
+> __nbcon_atomic_flush_pending_con() wraps con->write_atomic() in
+> scoped_guard(irqsave), disabling hardware interrupts even on
+> CONFIG_PREEMPT_RT.  From netconsole_write() -> netpoll_send_udp(),
+> find_skb() -> netcons_skb_pop() -> skb_dequeue(&nt->skb_pool) acquires
+> nt->skb_pool.lock unconditionally, and __netpoll_send_skb() similarly
+> acquires npinfo->txq.lock via skb_queue_tail() and calls
+> schedule_delayed_work() without an in_nmi() check.
+>
+> On CONFIG_PREEMPT_RT, taking a sleepable spinlock_t under local_irq_save()
+> violates atomic wait-context rules and deadlocks if a preempted task on the
+> same CPU holds the lock.  On non-RT kernels, an NMI panic interrupting
+> refill_skbs_work_handler() or queue_process() self-deadlocks before kdump
+> can run:
+>
+> refill_skbs_work_handler()
+>   skb_queue_tail(&nt->skb_pool, skb)
+>     spin_lock_irqsave(&nt->skb_pool.lock)
+>     <NMI>
+>       nmi_panic()
+>         __crash_kexec()
+>           nbcon_atomic_flush_unsafe(...)
+>             netconsole_write() -> ... -> netcons_skb_pop()
+>               skb_dequeue(&nt->skb_pool)
+>                 spin_lock_irqsave(&nt->skb_pool.lock)  <-- spins forever
+>
+> This blocks machine_kexec() from capturing a crash dump or wedges
+> emergency_restart() before machine_emergency_restart().
+
+Didn't these problems exist already with the legacy driver? I realize
+this unsafe flushing is ugly. But it is not supposed to be worse than
+the legacy driver. (And it is all temporary until we can get netconsole
+to become a better nbcon citizen.)
+
+John
