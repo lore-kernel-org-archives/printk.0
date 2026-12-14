@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797221875;
-	b=LAbyIJC9QRWo1LFiGZErwcp8hrXkznehiYeBNDp4TUhBzX0EwHB5xznLVnuqvEhtfbAS
-	 Okaf8bpJF43xyfVCaNiqGO/+zmfYj6ZFRLiH3fjCKWt6adHcC8yv4PFPwsfvy0q/M8H6h
-	 Er4i6qd7HhNyaa4dyT4cdYjJGtaZV4Rj76NgaVYFkXoruiLuRblqm11crQhi8zMc77zjS
-	 pCtyuYT/uVnsNt8ocQaGrQ2+YHcKj5lq5nulIKFwvz4sNoXoJCcUUqht/9YJzbpJPtQts
-	 sDR/oaOmkYicce4CHSD8JKa+LjQWdkc4EapmOtQ+XksvxABqps26CBW0ry3HgmBPpYA==
+	t=1797221876;
+	b=SU5fxULwlvqv60GF4XgFsWDfQB2P0lth1jqStqZ9wRMfP8vmsQPZFwypFccsCAR2VJNB
+	 GTfOPexEScQL+xvaZ47gYVbmgAUsrIw6zL/o4O/qq6BkOLl8GYyuNyNtCnTdJJzQ9d4Ob
+	 0dBCbSSg/MgLcE0aurXF+GGKCCwoXLC4UM3QrLi0X6+CtVML9w/Wj//FjDOraiozvKFnm
+	 utkf/6k6k0rw05xbroZdGpDAXVkpgZrLkHSfBqVI907ECiCXulQi+GmG91UEBIG1LJgEA
+	 pfqxxVbZ5xtZqW6ziaxgy3nE3Y6PLKxfctCf1yUyI4kMHsLU/fVHHDUuFKgFPVSLFqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797221875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797221876;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=oQ8A6sflYEOFgD3+5/gHOtAtkXSGR3cSWETi0Y3myTk=;
-	b=i/i1fIaEnSp4Fs0SYNAooL1hY2OE1VcPu+CDyFlXouw5DtLpxQvmDgZdYFGjbzuajwMx
-	 vp3yIAb82BLCDUWYP2vqucLjEFZw5V4WqNzAQe1Vi7bXjhXHeIqZappwllxpBswmwi6Rq
-	 SbQJGbvpVFuk6LLe000qmbF0nGjbJCPbIhbM93pYQDpzvL9EjAnkzUXxJEoHtYQiaaPrK
-	 CyP0359q24bKqqCO+MLc+/mU0xtUo17Fcf8bI01Ewma9W3H264HZTgBx/zOYXUHwRAW74
-	 T+4JcmAId8S7TVT/LfHEwklcWxawq32n1B4we46bTkDbQX1K4tHgjECN4XmzMhPo5rA==
+	bh=eEzXIlXRsqr0pAY0kHxkFk/AB3XgJyLeYVY+zNsrqnw=;
+	b=rwItK9SLN4MbquDOOTbbLOPXJb6qiRAEJE44KsGsxzk8zCKzX97O3oA4Jo6cgpohbuj6
+	 98cMVEWUhW9AvQgFv8i/HcVe4XmhvUkYfaCb/xrH7jh4gI82hdX36GdTvG7VahkOqGCC5
+	 n7+sF96p7qkNju2iKOAoeyR9osKR7n4Br4Y2pgUrL9zlwT+i+d8+1Ce5DVwNV09aP5WVq
+	 xNBfcjXnQR0UIiWuiIdETZ+IP/ID+8GlBcGCQbHsqMKxZkvQ3DgE1XA8Ar2mF/zOr0gkA
+	 Ro+hsRrmyMQ60qAb9a/dkvSBNgyUNWEV+MAc/WOfFTNgu2JkROKWbzlF3/TMovF5saQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0lggo5D;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6bGoRm+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DF2606A31D
-	for <printk@lists.linux.dev>; Mon, 14 Dec 2026 04:17:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C49D606A31D
+	for <printk@lists.linux.dev>; Mon, 14 Dec 2026 04:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0lggo5D
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6271F00936;
-	Mon, 14 Dec 2026 04:17:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V6bGoRm+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 187FF1F00936;
+	Mon, 14 Dec 2026 04:17:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797221874;
-	bh=oQ8A6sflYEOFgD3+5/gHOtAtkXSGR3cSWETi0Y3myTk=;
+	s=k20260515; t=1797221876;
+	bh=eEzXIlXRsqr0pAY0kHxkFk/AB3XgJyLeYVY+zNsrqnw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=g0lggo5DEx31Li4DQVuKPTZx9tWTgm5wBObRreVtFlRToN+aa6th96nMT7vRp18oe
-	 LcUapSApepGSqC0TasaAIzazm/igf89e86ep4p6FTN/AVgFhyS5sgDeotHNstsLznI
-	 y1MHDSUV/vO2r9ASArSnsLyAHssh+Pca/4oQ5AbAIYKkOFGTdjh48YsS4US18+e5Cq
-	 HTqr4TkLthW/ZhOEwgX4b34iowjTY6za7ECTMWCtLW63pxYehZFEQAt6NnsYsyvEX/
-	 JX3PznFKyDgay+rc6aLg41OVAwSs0NovO4WfphTtKJMpZiNdEzIb4u4MhHC3DsBKPJ
-	 nYHt2gvJwn9vA==
-Message-ID: <sashiko-outbox-267784@kernel.org>
+	b=V6bGoRm+HPs81w1nCDWGE9i5B9oFX1vYhnS8oyacJQcl6BFHLGQ14LYejT69xLIFC
+	 jp8AwIKE+ZfNpfW11F7fkbXIEg/4Vl5ff7JX0PB9jVLbMX/lzK+S4kJV0zhYZO5x4V
+	 Am4JLAh8dbEZUYcMJUMtFJRvwetn/ewuEnbi7QI16UwkLehIeTxE0hWLenKV/+s4SU
+	 vLhtlYGRvIPyVvN6uYHay5M3O20Bd4ln7i5X9+jvPWjTOncrIYa2kblUQ+J8FWdX3h
+	 eEHXZFvOJ3anKTAYfDUgF2DUM1qAq2RwAKX3dKoz26bDulwb89BQqNugLgiy+3WARm
+	 Ztl+VVYL/LPbQ==
+Message-ID: <sashiko-outbox-267785@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH printk v5 6/8] console: Support unsafe flushing for
- panic/emergency restarts
+Subject: Re: [PATCH printk v5 7/8] printk: Add unsafe flush points for
+ panic+kexec and emergency_restart
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "John Ogness" <john.ogness@linutronix.de>, "Petr Mladek" <pmladek@suse.com>
 Cc: "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Breno Leitao" <leitao@debian.org>, printk@lists.linux.dev, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>
-In-Reply-To: <20261213041727.551897-7-john.ogness@linutronix.de>
+ Roberts" <ryan.roberts@arm.com>, "Breno Leitao" <leitao@debian.org>, printk@lists.linux.dev, "Andrew
+ Morton" <akpm@linux-foundation.org>, "Baoquan He" <baoquan.he@linux.dev>, "Mike
+ Rapoport" <rppt@kernel.org>, "Pasha Tatashin" <pasha.tatashin@soleen.com>, "Pratyush
+ Yadav" <pratyush@kernel.org>, "Dave Young" <ruirui.yang@linux.dev>, "Oleg
+ Nesterov" <oleg@redhat.com>, "Bradley Morgan" <include@grrlz.net>, "Pavel
+ Tikhomirov" <ptikhomirov@virtuozzo.com>, =?utf-8?b?Q2hyaXN0aWFuIEJyYXVu?=
+ =?utf-8?b?ZXIgKEFtdXRhYmxlKQ==?= <brauner@kernel.org>, =?utf-8?b?Q2Vu?=
+ =?utf-8?b?IFpoYW5nIChNaWNyb3NvZnQp?= <blbllhy@gmail.com>, "Petr Pavlu" <petr.pavlu@suse.com>, kexec@lists.infradead.org
+In-Reply-To: <20261213041727.551897-8-john.ogness@linutronix.de>
 References: <20261213041727.551897-1-john.ogness@linutronix.de>
- <20261213041727.551897-7-john.ogness@linutronix.de>
+ <20261213041727.551897-8-john.ogness@linutronix.de>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: printk@lists.linux.dev
@@ -63,105 +69,180 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 04:17:53 +0000
+Date: Mon, 14 Dec 2026 04:17:54 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [Medium] printk: nbcon_check_unsafe() omits hostile takeover on panic
-  restart
-- [Low] printk: nbcon_atomic_flush_unsafe() kernel-doc contradicts
-  restart policy
+- [High] printk: unlocked netconsole target_list walk and RT
+  sleep-in-atomic on restart
+- [Medium] crash: preemptible crash_kexec() breaks panic_cpu and
+  panic_nbcon_pbufs
+- [Medium] printk: nbcon_atomic_flush_unsafe() bypasses
+  have_boot_console guard
+- [Medium] printk: missing unsafe nbcon flush before panic_timeout delay
+  in vpanic()
+- [Medium] printk/kdump: unsafe nbcon flush called from NMI in
+  __crash_kexec()
 --
 
-commit 54f4d039b98a31f4ebe820c06b8e781529045a69
+commit f8c2a84f988d6019dc70a5644363d0f7a83373f5
 Author: John Ogness <john.ogness@linutronix.de>
 
-console: Support unsafe flushing for panic/emergency restarts
+printk: Add unsafe flush points for panic+kexec and emergency_restart
 
-This commit adds the unsafe_flush_policy field to struct console and the
-PR_FLUSH_REASON_RESTART flush reason, and updates nbcon_check_unsafe() to
-evaluate per-console panic and emergency restart policies.
+This commit calls nbcon_atomic_flush_unsafe(PR_FLUSH_REASON_RESTART) in
+__crash_kexec() and emergency_restart() so that CON_NBCON_ATOMIC_UNSAFE
+consoles can flush before kexec or emergency restart when their unsafe
+policy permits.
 
-[ ... ]
-
-> diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
-> index 396fe87b309ef..7eaaeb37a3661 100644
-> --- a/kernel/printk/nbcon.c
-> +++ b/kernel/printk/nbcon.c
-
-[ ... ]
-
-> @@ -1472,9 +1473,11 @@ enum nbcon_prio nbcon_get_default_prio(void)
->   * In addition, @allow_unsafe_takeover is set to true when it is allowed
->   * to perform unsafe hostile takeovers. Otherwise it is set to false.
->   */
-> -static bool nbcon_check_unsafe(enum pr_flush_reason reason, bool *allow_=
-unsafe_takeover)
-> +static bool nbcon_check_unsafe(struct console *con, enum pr_flush_reason=
- reason,
-> +			       bool *allow_unsafe_takeover)
->  {
->  	enum nbcon_prio prio =3D nbcon_get_default_prio();
-> +	int uf_policy =3D con->unsafe_flush_policy;
->  	bool ret =3D false;
+> diff --git a/kernel/crash_core.c b/kernel/crash_core.c
+> index d0bd2d0cf8990..ef1ca78f0f8a2 100644
+> --- a/kernel/crash_core.c
+> +++ b/kernel/crash_core.c
+> @@ -140,6 +140,7 @@ void __noclone __crash_kexec(struct pt_regs *regs)
 > =20
->  	*allow_unsafe_takeover =3D false;
-> @@ -1483,6 +1486,12 @@ static bool nbcon_check_unsafe(enum pr_flush_reaso=
-n reason, bool *allow_unsafe_t
->  	case PR_FLUSH_REASON_RUNTIME:
->  		/* Never unsafe flush during runtime. */
->  		break;
-> +	case PR_FLUSH_REASON_RESTART:
-> +		if (prio =3D=3D NBCON_PRIO_PANIC)
-> +			ret =3D (uf_policy & NBCON_UF_POLICY_PANIC_RESTART);
-> +		else if (prio =3D=3D NBCON_PRIO_EMERGENCY)
-> +			ret =3D (uf_policy & NBCON_UF_POLICY_EMERGENCY_RESTART);
-> +		break;
->  	case PR_FLUSH_REASON_HANG:
->  		/*
->  		 * Always unsafe flush and allow hostile takeover
+>  			crash_setup_regs(&fixed_regs, regs);
+>  			crash_save_vmcoreinfo();
+> +			nbcon_atomic_flush_unsafe(PR_FLUSH_REASON_RESTART);
+>  			machine_crash_shutdown(&fixed_regs);
+>  			crash_cma_clear_pending_dma();
+>  			machine_kexec(kexec_crash_image);
+
+[Severity: High]
+Can calling nbcon_atomic_flush_unsafe() while secondary CPUs are still
+running race with netconsole target_list mutations and break PREEMPT_RT
+atomic-context rules?
+
+Previously nbcon_atomic_flush_unsafe() was only called in vpanic() after
+panic_other_cpus_shutdown() and debug_locks_off().  Here it runs before
+machine_crash_shutdown() stops secondary CPUs, and the new call in
+emergency_restart() also runs with live secondary CPUs on non-panic paths
+such as SysRq-b or watchdogs.  When commit "netconsole: Perform unsafe
+flushing on panic and emergency restart" enables the restart policies,
+__nbcon_atomic_flush_pending_con() invokes netconsole_write() under
+scoped_guard(irqsave) without acquiring con->device_lock (target_list_lock):
+
+CPU0                                CPU1
+__crash_kexec()                     drop_netconsole_target()
+  nbcon_atomic_flush_unsafe()         spin_lock_irqsave(&target_list_lock)
+    netconsole_write()                list_del(&nt->list)
+      list_for_each_entry(nt, ...)    spin_unlock_irqrestore(...)
+                                      netpoll_cleanup(&nt->np)
+                                      config_item_put(...)  /* frees nt */
+      netif_running(nt->np.dev)  <-- use-after-free
+
+Because netconsole_write() walks plain non-RCU target_list without
+target_list_lock while concurrent netdev or configfs operations mutate it
+without nbcon ownership (in drop_netconsole_target(),
+netconsole_netdev_event(), and netconsole_resume_work()), this can cause a
+use-after-free, LIST_POISON1 fault, out-of-bounds traversal onto
+target_cleanup_list, or an infinite self-loop that aborts kdump or hangs
+emergency restart.
+
+Separately, inside __nbcon_atomic_flush_pending_con()'s
+scoped_guard(irqsave) (hard IRQs disabled even on PREEMPT_RT) and without
+debug_locks_off(), netconsole_write() -> find_skb() calls alloc_skb()
+(SLUB local_lock), skb_dequeue(&nt->skb_pool) (spinlock_t), and
+netpoll_send_skb() (HARD_TX_LOCK), causing deterministic sleep-in-atomic
+bugs and rt_mutex deadlocks on PREEMPT_RT.
 
 [Severity: Medium]
-Should PR_FLUSH_REASON_RESTART also set *allow_unsafe_takeover when prio
-is NBCON_PRIO_PANIC?
+Can nbcon_atomic_flush_unsafe() run here with preemption enabled when
+entered through crash_kexec()?
 
-In __nbcon_atomic_flush_pending(), allow_unsafe only gates consoles with
-CON_NBCON_ATOMIC_UNSAFE via console_is_usable_unsafe().  Hostile takeover
-of a console held in an unsafe section depends solely on
-allow_unsafe_takeover.
+Neither crash_kexec(), panic_try_start(), nor __crash_kexec() disables
+preemption or interrupts before machine_crash_shutdown().  Callers such as
+die() on loongarch, mips, and sh release die_lock with interrupts enabled
+and call oops_exit() before calling crash_kexec(), and crash_kexec is also
+exposed as a KF_DESTRUCTIVE BPF kfunc callable from sleepable BPF programs
+under migrate_disable() alone.
 
-If a panic reboot or kexec interrupts a CPU inside an nbcon unsafe
-section, nbcon_context_try_acquire_hostile() returns -EPERM and drops
-the panic logs.  That makes NBCON_UF_POLICY_PANIC_RESTART a no-op on
-safe nbcon consoles and blocks netconsole if interrupted mid-write.
+Inside __nbcon_atomic_flush_pending_con(), nbcon_get_default_prio() is
+evaluated before scoped_guard(irqsave) and interrupts are re-enabled
+between records.  Migrating away from panic_cpu makes panic_on_this_cpu()
+return false, skipping unsafe restart flushing and failing direct acquire
+with -EPERM.  Same-CPU preemption between records also lets an nbcon
+kthread whose device_lock leaves preemption enabled (such as drm_log)
+acquire its console on panic_cpu and concurrently overwrite the single
+global panic_nbcon_pbufs.
 
-Setting *allow_unsafe_takeover =3D ret in the NBCON_PRIO_PANIC branch
-would allow panic-CPU hostile takeovers while keeping them disabled for
-NBCON_PRIO_EMERGENCY.
+[Severity: Medium]
+Can calling nbcon_atomic_flush_unsafe(PR_FLUSH_REASON_RESTART)
+unconditionally in __crash_kexec() self-deadlock in NMI context?
 
-[ ... ]
+__crash_kexec() runs in NMI context from nmi_panic() (such as
+hardlockup_panic) and NMI kdump handlers, and neither __crash_kexec() nor
+nbcon_check_unsafe() skips unsafe flushing when in_nmi() is true.  With
+netconsole enabling NBCON_UF_POLICY_PANIC_RESTART, netconsole_write()
+reaches non-NMI-safe locks that only mask IRQs, such as
+down_trylock(&ni->dev_lock) in netpoll_poll_dev()
+(raw_spin_lock_irqsave(&sem->lock)), skb_queue_tail(&npinfo->txq, skb),
+and schedule_delayed_work() (pool->lock):
 
-> @@ -1698,7 +1707,7 @@ static void __nbcon_atomic_flush_pending(enum pr_fl=
-ush_reason reason, u64 stop_s
->  		if (!(flags & CON_NBCON))
->  			continue;
+netpoll_poll_dev()
+  down_trylock(&ni->dev_lock)
+    raw_spin_lock_irqsave(&sem->lock)
+    <NMI>
+      nmi_panic() -> __crash_kexec()
+        nbcon_atomic_flush_unsafe(PR_FLUSH_REASON_RESTART)
+          ... -> netpoll_poll_dev()
+            raw_spin_lock_irqsave(&sem->lock)  <-- spins forever
+
+If the NMI interrupted the crashing CPU while it held one of those locks,
+__crash_kexec() wedges permanently before machine_kexec() can boot the
+kdump kernel.  Skipping unsafe PR_FLUSH_REASON_RESTART flushing when
+in_nmi() is true would avoid wedging NMI-triggered kdump.
+
+> diff --git a/kernel/reboot.c b/kernel/reboot.c
+> index a93c23b9e1948..86060e9f0f6d1 100644
+> --- a/kernel/reboot.c
+> +++ b/kernel/reboot.c
+> @@ -102,6 +102,7 @@ void emergency_restart(void)
+>  	 */
+>  	nbcon_cpu_emergency_enter();
+>  	printk_trigger_flush();
+> +	nbcon_atomic_flush_unsafe(PR_FLUSH_REASON_RESTART);
 > =20
-> -		allow_unsafe =3D nbcon_check_unsafe(reason, &allow_unsafe_takeover);
-> +		allow_unsafe =3D nbcon_check_unsafe(con, reason, &allow_unsafe_takeove=
-r);
-> =20
->  		/*
->  		 * Include consoles with unsafe write_atomic() implementations
+>  	machine_emergency_restart();
+>  }
 
-[Severity: Low]
-Should the kernel-doc for nbcon_atomic_flush_unsafe() be updated to
-match the new restart policy?
+[Severity: Medium]
+Does nbcon_atomic_flush_unsafe() here (and in __crash_kexec()) bypass the
+have_boot_console guard while secondary CPUs are still active?
 
-It still states unconditionally that unsafe hostile takeovers are
-allowed and performed if necessary.  With PR_FLUSH_REASON_RESTART,
-unsafe usage now depends on the flush reason, priority, and console
-policy, and hostile takeovers remain forbidden outside NBCON_PRIO_PANIC.
+printk_get_console_flush_type() disables direct nbcon atomic flushing
+whenever have_boot_console is set so nbcon consoles stay serialized by
+console_lock with boot consoles that may map the same hardware.
+__nbcon_atomic_flush_pending() does not check have_boot_console, and
+console_is_usable_unsafe() returns true for every safe CON_NBCON console
+even when unsafe_flush_policy is 0.
+
+During early boot or with keep_bootcon, a non-panic emergency_restart()
+(such as SysRq-b) or __crash_kexec() before machine_crash_shutdown() can
+invoke con->write_atomic() concurrently with another CPU writing to an
+earlycon on the same UART, corrupting crash output or wedging the UART.
+For a CON_NBCON | CON_BOOT console when panic_on_this_cpu() is false,
+nbcon_context_try_acquire() also selects printk_shared_pbufs without
+holding console_lock.
+
+[Severity: Medium]
+When panic_timeout > 0, does placing the only panic-reboot unsafe flush
+inside emergency_restart() flush netconsole too late for packets to leave
+the NIC before hardware reset?
+
+In vpanic(), console_flush_on_panic() skips CON_NBCON_ATOMIC_UNSAFE
+consoles, so with panic=3DN configured, netconsole stays unflushed through
+the entire panic_timeout mdelay() loop and only queues packets via
+netpoll_start_xmit() immediately before machine_emergency_restart().
+Because netpoll_start_xmit() returns once the skb is submitted to the TX
+ring without waiting for wire transmission, the reset can drop the panic
+messages, regressing relative to legacy netconsole.
+
+Calling nbcon_atomic_flush_unsafe(PR_FLUSH_REASON_RESTART) in vpanic()
+before the panic_timeout > 0 delay loop (while keeping this call in
+emergency_restart() for panic_timeout < 0 and non-panic callers) would
+preserve the drain window.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213041727.5518=
-97-1-john.ogness@linutronix.de?part=3D6
+97-1-john.ogness@linutronix.de?part=3D7
