@@ -1,91 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363867;
-	b=NigCHxQl9c1mGINHiQbDWwTGNZ6luPEb8cXTWUvWVBy+3Gky8Z3O2h79YsjusC5zDLPi
-	 rCxVyL4ExuclSirm7G5LzQ5gJ1gW5X/UlhhtJl9X5vLGqsOow8D8JwsWNPLPVfPqoKkaZ
-	 9edo9EV/9btF29Z2ERdCx8pOgR3gdfN7fEFlkwf5DerlYc1afUCTS4jtgRFUAkVzyhcv9
-	 O9r4vkFenlfdgH8y/6wWvGNnWtWspsD8BDh+E7vOTw69dOiZbZOxty4s1vQiPvG/NoGY9
-	 cbmBu/bUU2xl+ypHtR/acxoMPzNJ0urX1y7ZxJqQZsvHaNpVqirKP6MzTZ7gvQiEspw==
+	t=1797363869;
+	b=UjJisjuDsZVZiTSYW3MIl01MRpCSEXALzg9a5A43iXCZbhwLOZ0opu73bTzUvFT2iR2M
+	 P8jUcQH/lququK7M5tqz5cgjd/63jopcZQm6kGfRu8OB/KqgqtIozv//TXdQJFGYnJLWF
+	 uhJk6oQvqfLn5bkGm5II22MKBqqMrBXxjlu6Cuf5NPJF6t3DHoNIfOA4E2x+eozLQ6ZHS
+	 6bcArspOlF0Ht0d+AF0XirCBPJpZHZrGsDM3jhuw1RTi5/bNsChb4BWsp71aHgZ433LXA
+	 /l5134IZ9cYGiCY72SomB06/7lzMzrSkjyp72EsVKXByuEzuiRFHCEze/CE7KEdTY2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363869;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=WFY9LEp33QpiYfWQqBmogje7SzhEuMIImsBJAWpjrPk=;
-	b=YKpf3vt6+3pDaHDNM03fugTj5EsjTvtAk0aYURVMQ4+FyOoS+JIrDCEEUiTluTudCwRl
-	 prRgNuIrAWrhnkuhYTpvQL0K+xhWuAM4MebmQD99z9qyyPHGXgL3CcB2C9l5ta5u00cqs
-	 w2PlnyVXJ/Bu2arCVJs/pEh3o/TzDaqGFUsv+JZ0OPPMdSyej14Z3izgz4cfLhw83GJYj
-	 FQ7cKz8bLmktno3TLo+Wr/geJ/TjaugYg7nPTgpkVgwwIlCsHBqzIGXEPfFnebOLpqKNS
-	 C1WPhS1UQv4Zsd7Psgi7AC/MBDH1Sctm57wGSXdlCuzCYLqnMhjJnfcyZcJUWB9X6jQ==
+	bh=WrCYdc8m4EZkdB/dzw8RyWEDZTyvylWwLVt+yaJ2zh8=;
+	b=loLx5AKKS6jK/+sarDadidmLLwe+YTjz5XNoQGP3Oo2w1amN3DZmKPC4W7LRBxmXP9dh
+	 ANUAIxUg+yE5s1QnYP7OJ+qcAPaMin8I0GTqf4usnjoM8gsX/0dw8tBlfazJiiDXdjeFE
+	 tLEqTR0Cz9e7KJlHq0oBA/AfulweA5+en9Xt+CsUXaKxWu7C7HGQADCjD5IHsJuW9lX71
+	 rIM3MopWo/nm1a6n1uKh4nFSUpmNwA2lCkorlxrugXQGR5KBmxo/J+irvl5ehwe0TF2y8
+	 6zNKaIS/ahRU2z7VLF7QbRMmw0O+Jat0zXabiwmxABzd7y8Kbeh6g20NaG+UjgD3kEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=W7H4Z77x;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=utHv0UjB;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04803606A6B2
-	for <printk@lists.linux.dev>; Tue, 15 Dec 2026 19:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04803606A6B2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8448606A689
+	for <printk@lists.linux.dev>; Tue, 15 Dec 2026 19:44:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8448606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=W7H4Z77x
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so978021f8f.1
-        for <printk@lists.linux.dev>; Tue, 15 Dec 2026 11:44:26 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=utHv0UjB
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-490d59c3edaso781363f8f.1
+        for <printk@lists.linux.dev>; Tue, 15 Dec 2026 11:44:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797363865; x=1797968665; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1797363867; x=1797968667; darn=lists.linux.dev;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=WFY9LEp33QpiYfWQqBmogje7SzhEuMIImsBJAWpjrPk=;
-        b=W7H4Z77xXAHEFVdwFyQTeYrpUV8iXJxvQn8B5tjqQfHTAF2ldQtN/NIe0m5n8+iu8i
-         Lqa4ZeKWRicPF0ZRWZF1/wz0hJVsDBKxuUAUozZChOUbzfkccpSfAd3BYqJxhQik5svi
-         9kSoi9Gj8YZy4dsrmpuVuF78oPcIn8aAfkq6M=
+        bh=WrCYdc8m4EZkdB/dzw8RyWEDZTyvylWwLVt+yaJ2zh8=;
+        b=utHv0UjByNyMyegAzJHMW8A7ltPMGe5yqjxyl9B5PN458aZu8AEefWgwNl8FQWXo9Y
+         HNLN+YDQdmubrmrVCelIOQvIsKP5aZsmBP6Mjxz2QXDu4otyInbO6f0n/2Qg7HK0Ly2W
+         OyDQ+qi20VDcQVRGBFdcDZfeQIXNraVVXOx6g=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797363865; x=1797968665;
+        d=1e100.net; s=20260707; t=1797363867; x=1797968667;
         h=user-agent:content-disposition:content-type:mime-version:cc:to
          :subject:from:references:in-reply-to:message-id:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WFY9LEp33QpiYfWQqBmogje7SzhEuMIImsBJAWpjrPk=;
-        b=acUs1RemRA4zVYc0MNYtGYYwNY+X6iYPcIMYWnFdNMX//2akQSVNgz0THMRC7yzLZR
-         fVQLQDPc6sI9e00XOPc5dOpDM3m/oW2kEgZ0MTUYdvZkcen45PEvY57pkcljI/nx4yuL
-         YophGTC6GqwM/CUdI2cbjhbebLDF98+4aOe2rDisyBjOG2CQy7haa9dj8PpDlJzNGw21
-         VtbvUWMr62KQsqCiXbckyw/W/8zJMALNTM40cng/rfqg1TROCW1XzjC68rQs7kavbCxK
-         fJZJWBFuxfLfi0CmvgQCP5TIzW672hzqzIuPhXkiHUfyWZWJcVpdSTbtF+4Bf1FB+O/t
-         wieA==
-X-Forwarded-Encrypted: i=1; AL+hErF6DKr7MrBB81uC6DHxsqDS3a3zm/4BX5UfUg4ikZ62++Na/aoJYsSJTqoNyrw+j2783WhTDsU=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEHX7/SiEb94xA4ODuJy7gTghkZb3svnar3CgLpUp+32nZ//MK9
-	RQrQX672Z0nv+JNWBbyvmQucuRd5KM01eKgEihOn9CF16lrpI/zcLKY6E0x+PeQGfi4=
-X-Gm-Gg: AZFdTZexUL6pDpqNkgixaTq50lIQKEGuDyVSKP5JjaDe1lC6N88KZlUQUTXjCnEESx6
-	B5JY0hol34YoObVIf/BJYL1KwTj1FnBC4w7P0TVWMCwCV98Yu7dE+TK6UP5tjPF01vNWzRqVRdd
-	ISOT9SkCZNdd5owIXKzPyydZbW5vpa3rEMNSVILZLdjrlwPQZYJFMpicIQ2zp4MWEWJInNR3dax
-	Tc09lSjN/xZV7E7MqLCijTTpnqHg6O6pyZkBXR0sjoZ007PA68GVuHo1BsUVyxG3umBQOyD6Ply
-	V+IN6G6w7KOSbeQNx1jWu6DDxQ1RH7Axi9MaV6bG/yLYQKb8FK/zEdlKuBSCV0n2pZH/sMlyf2O
-	vZ4AKoZVTYzAC84JNePAWmwmJQLsAPhL1QcuA8GGb3/t7+LUrQSr2cXOxpW57Tu5r8jk80IsMa5
-	8jfjdIuVgiVI0OI6/KWcvfrcrThLa0FEKL/8kSEEvQm1BpFwFxOUw9256ZEAdiZu4qVgIDovRRB
-	43kXD4BPoLr2/0lji2dd9gnz+Tn84ozlZ5FpfsGmGQGDdTH4jSpjSUlMrS8BFuKUlkGSmaVlz/E
-	iYzCND04lQDzYHkv8s6CD+I9PlWyjK7Ko9oGaFKZe9t//q0r0RctDSjr68E1+77WlFRullf6VLY
-	oEcb90kIu1p9+7Dr8tBanHXZ1qZPNq4gJE1NOur08ZssAoIYqLlRyUB0SWjGyFfaEzVIKiPc/D/
-	AYW6TdD4FvvNljmQF/UwIOKn6zHgbqplVne5HLwcWwCKGvFCQaEQvcZrGPa38GfxjlNnGDkO2OT
-	ZZ5Ox38h6tRqWRoC6DzLJEprRbVsgSQr57eDRrBgZbhlQ==
-X-Received: by 2002:a05:6000:612:b0:4ea:2b86:794 with SMTP id ffacd0b85a97d-4ea5e7a2820mr589405f8f.53.1797363865383;
-        Tue, 15 Dec 2026 11:44:25 -0800 (PST)
+        bh=WrCYdc8m4EZkdB/dzw8RyWEDZTyvylWwLVt+yaJ2zh8=;
+        b=2iYgF62XkZUHHrmxMdNwczeoRGTvOlckmHU+OEHgNzSiVoOSV5V/NjBl6j4VlMn4Jq
+         an1iGn0XuDgE7FM08QukB9OLcHsx5M39XxP4YE/W6smapK2JwVu5FUHWLVmrVf4cwZRo
+         GSIsYEUJ7U8NWDm3RBKF9KTyIQQKhAJHXdIH4TUJ1AVV/1dGvGKGcHwhGcqupQJm+4RH
+         0E4GgIxa2SmU+uTO30uEP7ovL1Tvxz7Ve0t9EHLKbuDlkMxJgIXmnJjTs483vrzjFPlj
+         714qSa9xJkayqCEVVusdf6udHTo1QiX/5EWijb2mk30w5Hu5HVDpYMXyf7EmHf01qnVE
+         G0Zw==
+X-Forwarded-Encrypted: i=1; AL+hErGCmVZ/2ReRfMMOZIhDBs17SIn8u4h0ZTnp97st6hixC4E71Dr4cJrDRHxhJ9Narw0WstPpjXY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGJoDpIXGYK8QgCYyWCv4nah7MJOLMroVoaNyAg2xSGZheHt6vv
+	Xj+WiAclZMRgkYy1pHfxPbaoETvJZUbmjthsw2ia8BSGNI+eUHAVUXU+nTdWEK/OccI=
+X-Gm-Gg: AZFdTZfWwr3892FTB98SNghvOgizs/ORcKB+BtyVmATThrp6q17PLrHbxg/ydwqvZm9
+	+Y4GMFjuUO7hU6aILTo9yvgKYgyBtjDlj+R6/wA7/9jawNURf8+9Tvk/hSESbGazYFX22Z0dD+j
+	zsDTvcTqdqfha3u6xYgPfKObfVddi2gjYKfm7IDIhPKhc1dMkNVZErzdj/+Ouh6SfJRkvLUJEqm
+	8IMWffuRzWcxZuvgxN4+Xvtqr4EXOUI1KboKyEpNxQg42i34XdNGK9Eh6vbRrtFrK36D8c/2bg6
+	EJV90qMgndxrQr1ogZU1YO1bN6HqZFfVyRn0TRJ16X5OTne+MVGHQCdC43t4u5WSUamXsiCDlpc
+	h0EoGUI6fgrpr8HlCFPB/FAmmPv8DN7VsNMmWJXiif9DMPdBXre10v8ogEzL5UMc1/r7pfky/lV
+	dCHqrs5YyhRWoyAYIoU3/wBSTJkrhmx4erPuH2Fk3ucEFU9DLeI4186cCHtIW9yxtPi32jzccWo
+	Rl+Qjxp0VBLrwOZNif87ZmzUtJAB0WKEsfSvSgsXC6CzIWcGSbyZxhv8Sn3SCCgKs955tTXubIx
+	ON+fQytSaMsVsyUhhmsW2ex9tTMISB4TroKHxpewbin+BknR5KKDdN9PBqWPbaaMCSNo5NaN2n3
+	DiCu2zl+/sxocR0CfOg8/nEJRsFNq/5pRcVrv8vpRgLP4Y3l9eAcqPSUt6pvZshQEG9xTA4+Yzs
+	/UmmA4dt44mtzeFwLnt6ucwpl92RwN7rZSD+BEcMzlytYTElrIumd0RgxvToP3kGgqN8i0W/dii
+	SnBnU5Ouq5xO5Kgaj3Lbo+Nda+MEjdWj1ROGMpZlmQ=
+X-Received: by 2002:a05:6000:4508:b0:4e8:8dcf:f279 with SMTP id ffacd0b85a97d-4e905ca94bbmr5203353f8f.22.1797363867320;
+        Tue, 15 Dec 2026 11:44:27 -0800 (PST)
 Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89f134sm594030f8f.19.2026.12.15.11.44.23
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848b205sm563228f8f.1.2026.12.15.11.44.25
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 11:44:24 -0800 (PST)
-Date: Tue, 15 Dec 2026 19:44:22 +0000
-Message-ID: <3efb2871a376d60ec63c32be052480a9e7d32b2c.1797363782.git.chris@chrisdown.name>
+        Tue, 15 Dec 2026 11:44:26 -0800 (PST)
+Date: Tue, 15 Dec 2026 19:44:24 +0000
+Message-ID: <9b72dfbf3f2482e0040b8a126ac51c8c0a522bab.1797363782.git.chris@chrisdown.name>
 In-Reply-To: <cover.1797363782.git.chris@chrisdown.name>
 References: <cover.1797363782.git.chris@chrisdown.name>
 From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH net-next v3 2/4] netconsole: show the console of a target in
- configfs
+Subject: [PATCH net-next v3 3/4] docs: netconsole: document console_name
 To: Breno Leitao <leitao@debian.org>,
     Andrew Lunn <andrew+netdev@lunn.ch>,
     "David S. Miller" <davem@davemloft.net>,
@@ -122,61 +121,41 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-The console of a target is called netcons_<index>. One needs to know the
-index to find the target in /proc/consoles, or to set the loglevel of
-its console once the per-console loglevel series [0] gives each console
-a directory in /sys/class/console.
+Say that each target has a console of its own, called netcons_<index>,
+and list console_name in the target parameter table as the way to find
+the console of a target.
 
-Let's a read-only console_name attribute to each target, which shows the
-name as /proc/consoles does:
-
-    # cat /sys/kernel/config/netconsole/target_beta/console_name
-    netcons_1
-
-The name is chosen when the target is created and stays the same for
-as long as the target exists, so it can be read before the target is
-enabled.
-
-Link: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name [0]
 Signed-off-by: Chris Down <chris@chrisdown.name>
 ---
- drivers/net/netconsole.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ Documentation/networking/netconsole.rst | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/drivers/net/netconsole.c b/drivers/net/netconsole.c
-index 54b70ff256c6..d208c6dd47d5 100644
---- a/drivers/net/netconsole.c
-+++ b/drivers/net/netconsole.c
-@@ -1011,6 +1011,13 @@ static ssize_t transmit_errors_show(struct config_item *item, char *buf)
- 	return sysfs_emit(buf, "%llu\n", xmit_drop_count + enomem_count);
- }
+diff --git a/Documentation/networking/netconsole.rst b/Documentation/networking/netconsole.rst
+index 82b5d169d200..efb1ed6eff40 100644
+--- a/Documentation/networking/netconsole.rst
++++ b/Documentation/networking/netconsole.rst
+@@ -141,6 +141,7 @@ The interface exposes these parameters of a netconsole target to userspace:
+ 	transmit_errors       Number of packet send errors      (read-only)
+ 	ratelimit_interval_ms Rate limit interval, milliseconds (read-write)
+ 	ratelimit_burst       Messages allowed per interval     (read-write)
++	console_name          Name of this target's console     (read-only)
+ 	===================== ================================= ============
  
-+static ssize_t console_name_show(struct config_item *item, char *buf)
-+{
-+	struct console *con = &to_target(item)->console;
+ local_ip is optional: if it is left unset, netconsole derives a source
+@@ -148,6 +149,13 @@ address from the egress interface when the target is enabled. Writing any
+ value to it, including 0.0.0.0, uses that value verbatim and disables the
+ automatic selection.
+ 
++Each enabled target registers a console of its own, which /proc/consoles
++lists as `netcons_<index>`. The index has nothing to do with the name of the
++target, so read console_name to find the console of a target::
 +
-+	return sysfs_emit(buf, "%s%d\n", con->name, con->index);
-+}
++ cat console_name
++ netcons_1
 +
- static ssize_t ratelimit_interval_ms_show(struct config_item *item, char *buf)
- {
- 	struct netconsole_target *nt = to_target(item);
-@@ -1796,6 +1803,7 @@ CONFIGFS_ATTR(, release);
- CONFIGFS_ATTR_RO(, transmit_errors);
- CONFIGFS_ATTR(, ratelimit_interval_ms);
- CONFIGFS_ATTR(, ratelimit_burst);
-+CONFIGFS_ATTR_RO(, console_name);
- 
- static struct configfs_attribute *netconsole_target_attrs[] = {
- 	&attr_enabled,
-@@ -1811,6 +1819,7 @@ static struct configfs_attribute *netconsole_target_attrs[] = {
- 	&attr_transmit_errors,
- 	&attr_ratelimit_interval_ms,
- 	&attr_ratelimit_burst,
-+	&attr_console_name,
- 	NULL,
- };
- 
+ The "enabled" attribute is also used to control whether the parameters of
+ a target can be updated or not -- you can modify the parameters of only
+ disabled targets (i.e. if "enabled" is 0). The two rate limit parameters
 -- 
 2.56.1
 
