@@ -1,103 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797258967;
-	b=Ghn6Jisn52rC7rSipvnrRPmApn7zFyBRl51iHww2ljYcZ7ifZXYA8DeUZ+UkOfyNqiwx
-	 jlYOkZENy+k8nqkgUk/jOt+bpaTD6U1iDOVGUsnScNhUP0AJT4GKcOaHQZyEMGz8PqTtN
-	 zgGhhLlhRV/bER+A5Zh5s3WdRBP6f+bggMl/XWBCm1ZLmnbXg7VXD6t4HXDGmo8ov1mMz
-	 b0JvqmAHycI3V0XXTn70RA5KXQwsOniFqbLeRrg7h2dhRCZqLIQIDkwo8xic47afJSfdX
-	 BawG0hTuEs8Xz6w5df/S6/7fWWnkF9MbNXA9lL5V4UOFbtnT954nA5nr/vsrZlXoAmg==
+	t=1797308298;
+	b=hnqMrWLqw5UZ7xmsrI0I+UgwNg+/Y4tm0yORRdzs0UZZBFQqTX2HE9dcOhiQT/2Bt/Hg
+	 xzP4k97pgdkgwa0LBr9ofofdGEKrW4hzBfGd2QMwrfIaUEt9B4HgsLrzZBHx4/8I2luQ4
+	 u+/AA80/TMPG0p2H3Dmlc31qRqhqVenCUIcD+/ygUtJXYOA3aMtm0h2sVltZgREIoVI+2
+	 JrF3osW+XdqEOYbxV0ZANOPOVaOY/bkfUvt0cx/ouQ7stdhOnT996DYMobZtj9H9WQ7Da
+	 23gx+EUB5Pro9knWDTjMsJuNBnhVi+r716/PnIUrXZ7d1BcD1zI1rCxoQM2HVugqarQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797258967;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=MmBUvh9dgQzFbBAoXGk1zviSp3rJl4l0dJuokBK+EJo=;
-	b=VSm1NuoUBWuVFshMrQyH0hd+Sfcjntx64L0RSgaz4qDcQ3CzZY1iDgAsfJyVLz6qV7ac
-	 H+pxicLsgHwgmSUCjj+I6zTH6zivZktvzlbxA3cuA4vPVOCx6gYyN3fSrTcg4qaA61GzB
-	 bBnLtu26CoNA6Dfl28ORxYB3AM5+8jam/x4ibm9+4swsnPtUFRdLM39FJcl5eK8s6vxur
-	 W6rzMxAEp8mQM9dA92VReYNSqo3Gp/1IOnhywCnGiVYeH3AlHUEHzJnbSkNpSIh7UNZTD
-	 hxTcoVUNnD8dzVGxz7Q2depf+IrMIIG4c4MjMuahrz7ZkGeyIK6AwWub7UudXva3WJw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
+	b=cRU9ulEWvquD3uDzbaygnfkPu/Bs8O7q/yCCKv1iKg0lZAQTFOxaWNBwB53dZI8jJDSh
+	 lA43IvwhdwCL80fscafw07MWfLY2gjzU0G9+zEXT3KGsmmYypZo05UWm7wAkEPYOG7Mb8
+	 yo1uiqELuYQUBtatLq5SkYTeCIqMbcGKKyjwNn7xgDJfmGKWoeybdCt0eFeN1jq+eEoCc
+	 mVxj93ffUH5bc/dE7rgbslCc+LKlOs/yv22tUQ5LyVM7mNFM4s+zZ3GOngIi4P0bJIBzh
+	 hGTPIHvYxPREb/wEsufakJcqE8FrjLhqs0VlUSs0WVZ9fcpNMwnpgIyVk5aHzEC092A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=czDznDrp;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GZDPq03u;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F5FD606A690
-	for <printk@lists.linux.dev>; Mon, 14 Dec 2026 14:36:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F5FD606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E5F606A322
+	for <printk@lists.linux.dev>; Tue, 15 Dec 2026 04:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E5F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=czDznDrp
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so29486975e9.2
-        for <printk@lists.linux.dev>; Mon, 14 Dec 2026 06:36:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=GZDPq03u
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921db6a9009so4355356d6.3
+        for <printk@lists.linux.dev>; Mon, 14 Dec 2026 20:18:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797258965; x=1797863765; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MmBUvh9dgQzFbBAoXGk1zviSp3rJl4l0dJuokBK+EJo=;
-        b=czDznDrp9ZpocI91a5xQqVfNiBdinDrIxo3UdDjkSxjDGBKT3SClKtizZLQzaAiCbs
-         lRVHw/Z8IvYt1U5DTCzMJKT7zpC2jA4dOJNwIUA/nGA8QOCEjCMel61hYFAJjexLBO67
-         UDNQ5F3SwEg1xn/muiICM2Zg5c91GnNmXfW9hcWInPuRCVu00ePLqtkbSGA+TU6uFcSJ
-         969VC9brzRvAuhS2kSLo1+e9tvOcv7+wPr8FQYJ2yjp+bqIS4YLwRtGf5EoP256ZJCrU
-         0EES8sUQNb3BRyHeEbRQAHxQypPYp8GyYgaJsuiG6q4EK3PB+1P3MDrsdoEyO8rHd4cg
-         cbmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797258965; x=1797863765;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797308297; x=1797913097; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MmBUvh9dgQzFbBAoXGk1zviSp3rJl4l0dJuokBK+EJo=;
-        b=qz7FeeavOw7tNx4XFqKBygkmDGeU2jdjiH/E4UdOSrgrw5VlBd1ZpJv2EJWb2fN1WF
-         GzqiDDFZCitDSLD0M+0fHbE0Oi/T0MyG9IM9m1EOLcJqmeBe9qHReOgRFCQ5cM7gcifm
-         AKuksXI451gXy1Ujp8m1KucWJRiCwUzjOe62f8lDh3VkOtz8vV0eL24BGU3yvAIkuAWG
-         4rEfNvukpVwHg1sm8elr09xzt2/6GrqwO6qgaFHL2CLn2N2q2LQjlFO9fsJMqOrLLJxo
-         esXcfvc90vcnHvQrJWU86UZpVEUbISnbJ7tPFaccX4BIrueVCmi5ipJNoA4VIzt68+zz
-         p+Vg==
-X-Forwarded-Encrypted: i=1; AL+hErG4uKzkx9baYWZW8kIYiNDGNYCWFhgSmLhjQJ472oVEj97sA5+EfyhFa6hM65aMsWXQFdzNvuY=@lists.linux.dev
-X-Gm-Message-State: APuU4Z8i40TLH8xi05mwGWfjPvYC0sNZqD63qcN22k2aDGFddzgOsc8I
-	2bqdZtjEIOXOdIgJcSlQ5kxkvx16zfddVnyvLmeHZKlaSvud3zZDmChGff36jQD9Ar4=
-X-Gm-Gg: AZFdTZdYS6Vnvkr/CVylQefZtfi1yRVUAFhNljHi1sfsBvbXl0qriIBZmYtcfH1PYyG
-	JrGnXJAgZ+lbCOSo64n1bbYpXBaYPxlNTtos0cGPxtpY+0oKXmTxvZl5ttPKPsFjodfw/khteil
-	fCfb4c09DPc236bEvND9uYgEvhX2sMhYI15DNn5i+/g3/s8jcvOMndIljZTnKk57zq/oXXuj6YP
-	V0zGfT7KtCSA+7e1RZI+fjRxTAzjT4tC86OxBSeFz+7LyB6f06L0VoPJTzrn6S2tmTHvQWrKGhQ
-	/imiaC+wQEMk0Xmf1fzr0ZEIFpSgdmEt35bE23U7+V2oF6XPIymuRmzlqrQVymBRKatNJe2f4wH
-	oEOxFpzp15RYwn9xO1DhTZxhRCdqlW1zBO9RHfDUZOEdOX8CdITkqOzqfMJAnTfNo8IU9pKgpA8
-	jVUss8DRaJ4HfptH2IJlUA+6hZXzJpsL8tvmjnPIrRQkZ1Xrg+2UJ2Oe+pAHudolUT3J0OZhxke
-	7M08/pIPGkZmHU1OeWw+N4ae4nOZ/pPo7QFuEUlaJtDWrAy9FHcYyBV6eSdqN4jWyL20pj6haWl
-	YknCZNJTSND4O2T4H1lOi21a+T5d4HI=
-X-Received: by 2002:a05:600c:83c9:b0:4bc:8888:bef8 with SMTP id 5b1f17b1804b1-4bc88d50b55mr82268835e9.35.1797258965586;
-        Mon, 14 Dec 2026 06:36:05 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm2791615e9.10.2026.12.14.06.36.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 06:36:05 -0800 (PST)
-Date: Mon, 14 Dec 2026 15:36:03 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: sashiko-reviews@lists.linux.dev,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
-	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 06/18] printk: Introduce per-console loglevel support
-Message-ID: <ax_-0yFytjSOwPhQ@pathway.suse.cz>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <1ca260445f025f239da5e2991d44bbf5a7aa670b.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253281@kernel.org>
- <axtvr25gWQdwHibM@chrisdown.name>
+        bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
+        b=GZDPq03uNteXsq1pGqIKjVv+OLPUAckyQOgdKlUwWJgpkhCRh5tkDTCS2paD1P7JWw
+         Zknxu9e5O/98jrWJqZJcWffU0ogSIsVQUI+9ecZAhQ/WE5mnbivmGHpgXMr4OB7DTh6c
+         iNzENKLx3dj9sfjGC71H7KZ//JhCVqjYx/CRAbAbXNXFOMUGscih2KabWBxzpJ3+eYZ4
+         zOthCaOO060vLu6kRt4nfaVXXGmPIWSZwsCE7SZqyN7MVNc4A0QKwe4vPz14jdVRDWQm
+         Wt6TnCIDGyUMYpx4T72PcU0sB9v+FefMEU+8l2Mb2SiUYP4AGcrOXL8Nc9rIPuhUFbHy
+         lalw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797308297; x=1797913097;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
+        b=hzJ/47NRpTPVL60rUUNECUSpwxPcvXA2oI5kTtnQWTbl2YbPsBAApAQ7zieoy40DqH
+         58lEIGFLg5qUJg371O5YQOJMCTjVW82wtPYFOhSXBH+OXOHNXS8HxAUtqCmhdPdyAfD/
+         wsClAsmXOuyoPUmqThyb5Xf4EZnrlJBiblQQdAoH4FzY4+JgElOzeHLZ2PZWBRPnAP1m
+         uMJjcwOMAUcEEOeZ2SIJuIIp3qOLIN5PZfmfc4yUQaej60ntNeSBvoJVKRvKKw0TiSIf
+         NMzXYb5r7OrDQLqc2L8zmQgeZu67GDSnkLYc/+6QBuPoBDDMwAw+Uxr+i01CmlRF5HWh
+         smtw==
+X-Forwarded-Encrypted: i=1; AL+hErHuOaU+yYu0sKHez6/vGzjEsOcHp/0v8biEYEimlxiculWS4eS5Vu8gSpw+TlBhPDQEVzdRFcw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uFGmGf63vqN306OslriWpGzF/JZgWhE+GjcLYsx63uNp4ui34dK
+	13FRZuuvuEkA4+h1w+o0j0zKFXVSj7YnM/ej+vaCiFCxd1HvHCZBam8kmkNwEVExbPOH6LDIYzM
+	u61o48DE+xA==
+X-Received: from qvh11.prod.google.com ([2002:a05:6214:d0b:b0:923:c140:a440])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:328a:b0:921:6595:a2c6
+ with SMTP id 6a1803df08f44-92423bdb55cmr16073806d6.21.1797308296597; Mon, 14
+ Dec 2026 20:18:16 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:18:15 -0500
+In-Reply-To: <cover.1796594604.git.chris@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -106,53 +77,79 @@ List-Subscribe: <mailto:printk+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axtvr25gWQdwHibM@chrisdown.name>
+Mime-Version: 1.0
+References: <cover.1796594604.git.chris@chrisdown.name>
+Message-ID: <willemb.3797069e8d1fa@google.com>
+Subject: Re: [PATCH v2 0/2] netconsole: give the console of each target a
+ unique name
+From: Willem de Bruijn <willemb@google.com>
+To: Chris Down <chris@chrisdown.name>, Breno Leitao <leitao@debian.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Gustavo Luiz Duarte <gustavold@gmail.com>, linux-kselftest@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com, 
+	john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, sashiko-bot@kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-On Thu 2026-12-10 22:36:15, Chris Down wrote:
-> sashiko-bot@kernel.org writes:
-> >Does returning LLS_LOCAL whenever con_level > 0 break callers that set
-> >console_loglevel to CONSOLE_LOGLEVEL_SILENT to suppress console output?
+Chris Down wrote:
+> 0d97bae9abbe ("netconsole: register one console per target") calls the
+> console of a target netcons_<target name>, but only 15 characters of
+> that fit and a target made through configfs always has index 0, so
+> targets whose names start with the same seven characters all register
+> a console with the same name and index. At the moment that only means
+> that /proc/consoles can't tell them apart, but with the per-console
+> loglevel series [0] applied on top, the second such target fails to get
+> its directory in /sys/class/console, and the replay trigger planned for
+> netconsole [1] would go by the same names.
 > 
-> It does for vkdb_printf(), which is the only place that does this. With
-> LOGGING set in kdb, a legacy console with its own loglevel can print what
-> kdb_msg_write() has just written to it a second time.
+> Patch 1 gives a new target the lowest index which no other target with
+> the same console name has. Two such targets then become, say,
+> netcons_target_0 and netcons_target_1, and a target with a short name
+> like foo is still netcons_foo0.
 > 
-> As far as I can see this already doesn't work for an nbcon console with a
-> printer thread, because the thread prints the record after vkdb_printf()
-> has put console_loglevel back.
+> Patch 2 adds a selftest which creates two such targets and checks that
+> /proc/consoles lists a different console for each, since no test looks
+> at the console names so far.
 > 
-> Petr, John, I can think of two ways to handle it:
+> Breno, 0d97bae9abbe says that names can collide, so you may well have
+> your own plans for this already. Patch 1 keeps the names you chose and
+> only uses the index to tell them apart, but please do tell me if you'd
+> rather go about it another way.
 > 
-> 1. Have console_effective_loglevel() use the global loglevel when it is
->    CONSOLE_LOGLEVEL_SILENT, so that 0 also silences a console with its own
->    loglevel. kdb then stays as it is and the same would then go for a 0
->    from loglevel=0 or kernel.printk.
+> This is based on net-next, since 0d97bae9abbe isn't in mainline yet.
 > 
-> 2. Leave this series as it is, and give kdb a way to store a record
->    without printing it, eg. a flag on the record like LOG_FORCE_CON. That
->    would cover the nbcon case as well, but it's a separate piece of work.
+> v2:
+> 
+> - Find the index in a single pass over the targets, and fail mkdir with
+>   -ENOSPC once a console name has no index left (Sashiko)
+> - Use Link: tags for the references in patch 1 (Andy)
+> 
+> v1: https://lore.kernel.org/r/cover.1796410817.git.chris@chrisdown.name
+> 
+> [0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+> [1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+> 
+> Chris Down (2):
+>   netconsole: give the console of each target a unique name
+>   selftests: netconsole: check that targets get distinct console names
+> 
+>  drivers/net/netconsole.c                      | 65 ++++++++++++++++-
+>  .../selftests/drivers/net/netconsole/Makefile |  1 +
+>  .../net/netconsole/netcons_console_name.sh    | 70 +++++++++++++++++++
+>  3 files changed, 134 insertions(+), 2 deletions(-)
+>  create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+> 
+> 
+> base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+> -- 
+> 2.56.1
+> 
 
-I personally prefer the 2nd solution. I would call the flag
-"LOG_IGNORE_CON". I think that we could set it automatically:
+Please address the shellcheck failure in patch 2/2 (SC2154 on ksft_pass
+in netcons_console_name.sh), Sashiko's Medium finding in patch 1/2, and
+Gustavo's design feedback on Lore in v3 (with an explicit net/net-next
+prefix).
 
---- a/kernel/printk/printk.c
-+++ b/kernel/printk/printk.c
-@@ -2548,6 +2548,10 @@ int vprintk_store(int facility, int level,
- 	if (is_printk_force_console())
- 		flags |= LOG_FORCE_CON;
- 
-+	/* kdb writes the messages to a console directly. */
-+	if (kdb_printf_cpu >= 0)
-+		flags |= LOG_IGNORE_CON;
-+
- 	if (is_printk_ignore_con_level())
- 		flags |= LOG_IGNORE_PER_CON;
-
-Note that I did the above change on top of this patchset.
-You might need to rebase it for this patch.
-
-Best Regards,
-Petr
+pw-bot: cr
