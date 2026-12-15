@@ -1,105 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351528;
-	b=fBKAJAb3yEn8WXnXz2yRVbGopujT5nKsp8yj9HVxY92+BEzNleQrOn1pnAoi88HJoNYn
-	 QVqol6tvIjZ9ENKf7fO1pI8vOXdgslzq80zqVaGxU+29gHBAtHV6bCE+cIwmI43uFONSj
-	 jSfNRLMhDkv19Vq0Zewpnsmc7tfG8MnLscPK9I6VEG7Sq2aVL08/VkaNaPqa03+f7DZ8J
-	 Df6LaAy7tTbQDZFtlcKryMHJZQJxttbaTS8h1glQVpTEQ8SDl//nr6UmFu9/j3SIFlycr
-	 FoIvRAUgIg81514/AaMOqLBRkzJMq6IsudEzHGEBW7chQ9lpZQW/etYXt7zAzCm6zGA==
+	t=1797363861;
+	b=eQgKOdZTySGvdiDoMpR6KMKkxlXVnysQNG2rK5KijkL81A6JFCy10DEcFDa0MZLbugGS
+	 YXcidP0MoF/L1r+6Z57PZCXWoCMVYGpPMvMbtsTbKlnq61muLYRGXLhMEWfdaVPT3Zcv+
+	 4btSqHG7GMGaOnbH2/iaWYEwMsz+xi6rreJdFDi4tV9fwPuMnCclpeOjx7w8apIcofrGH
+	 kSQI7QetBi4EYehayxnAYr6Qw8nNs6eV9BujncdE45hYFyFUXMbdzQeC71TFuWNLW9pIG
+	 oBS0QIF8XF1NDqIcoyXo8C4rPzcq204GTEcjFO7Zi8bn46ZBuC/GFGLirTPz/S1zvMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351528;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363861;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZXtLHucoIuP3YnGNfyHdcOetjNLFvbAF63hvUHaQYMc=;
-	b=C0saqIAp46vzAbDlhx9sXnjKej0PaECyO9T8RLLvutpSywrAlOL8gI54fenHkhPj0WYr
-	 7pYOhHWBeNzEoAndhONjWZDJrziPshtNwBh8oq4rMJ7jC3pkzKSwKmqy/WiKx/u8jTors
-	 qg+PZMPlaE7btehcfkcS/OD4awH3KgrkhMwYiGKhv+HYXyEKUas8y/syprVeKgNMFIKNN
-	 vbBc3jyskliaHmRmXVFzbRbXuiWe0N+9XITKH5unma5kxt/4J+vCFh/2PBUtGlHAuIITH
-	 R7xkTOVmr2h60IPcvvvrNeACvY8b1mRmtlwGPUtohIn0ksbyDVPfsvMhH7X88WubN0Q==
+	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
+	 Content-Disposition:User-Agent;
+	bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
+	b=jOaLYHTjA7d9ZqxjJeopcyGxY3y6MT6Zvt025dmgfX8oOC1EOyLOZXJWDNEc3ddoIfF/
+	 twfhu+554kZgModm88e53Ov54l9DM6APhCjKS/Xu7FsWX5MiYEB8Eh47qNLqeD50DXoWr
+	 Z7QdevpxunvkpSSifefHkYUc+RsZ8at2AGxv0LWARrMViAvOjwbw1RV5JHDkTUja747WH
+	 +AYrBICTrCyJbeR3FFGzsVRmrUSrBatonIwuHd5ojapomLWYp/BMw3DF+4IjtoRDERW2R
+	 yuJfLsE7UPplQaXBSTxFeu8Rj++CMayTvn9tWYPBqNdZzQaw3C94K/yu7xaq68WWkVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G4uUmQlL;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="Hv/Z/0IW";
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B38B606A31F
-	for <printk@lists.linux.dev>; Tue, 15 Dec 2026 16:18:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B38B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82A82606A322
+	for <printk@lists.linux.dev>; Tue, 15 Dec 2026 19:44:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82A82606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=G4uUmQlL
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bd84544573so6999325e9.0
-        for <printk@lists.linux.dev>; Tue, 15 Dec 2026 08:18:48 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Hv/Z/0IW
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so8234235e9.3
+        for <printk@lists.linux.dev>; Tue, 15 Dec 2026 11:44:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797351527; x=1797956327; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ZXtLHucoIuP3YnGNfyHdcOetjNLFvbAF63hvUHaQYMc=;
-        b=G4uUmQlLMgMXWTGLjCGlUQbs9GqdCAyUKx9BH0xceN3O5IEkbnS6+xiFYIkD7ShyqQ
-         R4HZ4ggUm86f9mFAa6b5ISa0zTHGX0w7Z89ZlSS2WwM+whmnfpnrVfI6acPhLRqbljMx
-         +HoGJJPNnw0nZccT+TXcp+j5CKx9wOoJ2P99PgAuRxbo0KQLFP98WhINRUk5xBwLODzW
-         N/2t95a7FokWBhHMSNU76lBISosKXslkoX1Wu5BMqg6KcQzQYhrugHo22JwhN07+9FNc
-         PA+OnOUK4irAzTkElKXeIkj16BhU0O8Xei6lNPh1G8y/HJLKeQO2G3oY4ZOO81MCt03E
-         45lg==
+        d=chrisdown.name; s=google; t=1797363860; x=1797968660; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
+        b=Hv/Z/0IW26BijH3E4iLFmV33iXPGXVExQfszH6ylS7PJi6wFbYhMdvniyFVs5HJerE
+         jIsp3j2vOOR7i/dg+0yspsxTomsP4NKYl4h6HMRaCENtpNYHSQiW3O7+aXi8gbt+/Nqe
+         XXODrimFSczmYvwa5shHWMzaQMAyA0bRKj+GM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351527; x=1797956327;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZXtLHucoIuP3YnGNfyHdcOetjNLFvbAF63hvUHaQYMc=;
-        b=I4o0ahdt1ZDCiCk9wBQgLRRQhmJHOgoC2S0yNsQ2ZjM+nKAbUgpGXVVbqBpMXtSLLh
-         q08y77LNVncYCE+GBbGYSrJ1C3pKb1ysh6txg+aI+vgS6w6oAD3NOx7XM3Aui1hUqaep
-         x1e6lw75JmMvQERXVo4HdrOszAGecUeJpQsmdWQyvbSxVMNvgUyCisEOXgkwKmrpnJqI
-         xDZuNZwLtyZzWFvHDJc0mDr59qFloea+sJ0XVbKbuwcGIrutglhUQr1r3MkgpvZDC6Nz
-         1LUcgUahlAEox/jGG1wX198OItgSgB7Qv8zenC8FrrrmGhoa+eCL2uRWrkb6z2UGpJI0
-         ZZeQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPf6fuaL2LLQhXpmmGbIyFhJchsJk47QRcpswlOqKLAJfUmeR46iSlVTKf6jMlsofWhhGONO4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uF7qlLddsYk0mrfxzwIa/Y25VmW6A309v/Poy2UQVQZPOtXCarI
-	ZCxi6IBqYHbjKKZZbe7Wh6RfgWkMJsC8yZpEx8f0al27l7KUc8xry0V6bnRWkirWgN8=
-X-Gm-Gg: AZFdTZfn9YOKYEBFNcay+s5qgIZajUaPtsBDa+CMlqUDLsLWEyHPsOclso1xOiimAtZ
-	7hNSvXwJozD0YPd6Rlh5B6Agl9RXsAByKmG91u7+JBeTEva0OYghBAd478UOWKvv5i6lTvGwB92
-	+QSlL65HJb8ySmIxtiQi2qzyZri4isuU8e9TJ/AtJ/Fo5DfZMXmmA+8eYWImbDyaPStimhOEHgU
-	BQ0mrCh5gr+5SpmzLoK8SaaCqKW3++8bApMoOK33nLvk2C0GJKD7jApsU+KY0Ys7OFOxd80KgSC
-	Bi5VywXj+JwcpgBHWlSR4n+gABUJEv4wX+oF1EnzBEOQftxwLfbH3v2F1L2GhyyElelPiE9XmQZ
-	ZrSWPK7vk8jcgF6iDbHO0Y+vTq49sULhpKnjm2V6MpMlqFKnyEajKjminTXpA74ZxEtekuTY/fO
-	//TnEW/T+Ou34QNh+wjlJIkSY26dps7wLFaSq/LVahsMNGMgQpMf0XYmWmpYZliHrxuW3rk0ULa
-	3o4tUwS/PVLNYF+dh2ei1p9SiCiBoWALV5dxYR0gVl41PFVYlCtEtnn7GXHEICYUDTMX2IaaKbh
-	n3VnPF4GuHkcg1+Fw/3zO212OJOvmS/0j5PUSFN9D52hxgNv/bDJQz/3Oau4TwNNMZbks5nvhH/
-	5R891rPJoWe0D
-X-Received: by 2002:a05:600c:620b:b0:4bd:8c55:bca6 with SMTP id 5b1f17b1804b1-4bd8c55bd6amr46417185e9.3.1797351526733;
-        Tue, 15 Dec 2026 08:18:46 -0800 (PST)
-Received: from pathway.suse.cz (nat2.prg.suse.com. [195.250.132.146])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95edc6ccesm4669780f8f.38.2026.12.15.08.18.45
+        d=1e100.net; s=20260707; t=1797363860; x=1797968660;
+        h=user-agent:content-disposition:content-type:mime-version:cc:to
+         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tQ0HnBPPYjS2BnJ47Tfh65TaFYni/teGTAbC5AGuA/A=;
+        b=n8WXUPtF6CZZ+DXeFp7JDTiB7tTMwDQo79G3QFZvRM/YQmOvzinH+d6ih5d/LTbLqF
+         Ro64tSCcVQNPD1jXyIEgBH8A/N0YtobBTyP2kKcZkn8LRpz2dwhMDrJdHufVjGPztTwX
+         +VHSZ92Wht9c4F8GO3gmsJoNIbwaaJVo5Pzp2Ueom34qe6PGWJkdICUILHCV+4lC7cEc
+         qGmPCcvfG8Yx9UFhMPam7F52M6J11PKGD5XG7MGx36vsqUr0KiO3UrWQTRMHjD8qycNg
+         l4aIAxACwByHawG5m0DUNkf/SWHWuasHGTW8sVYDd5LNjm0EwJDD4zL76MKQ6FE+DrgS
+         q/jQ==
+X-Forwarded-Encrypted: i=1; AL+hErHtTEy8U62Rv75OMrsDnvvb9FP9A53enMxk5htjW9Xu68MNzeCepdn4qojjDvp+nJzzqn9tx2c=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHvXfjDm+rJyxwqGZcZs8iClElsehkPo00L+hbfonA6dME1ed5D
+	OoLfIUaI+ikRbaVS11K7pTvFFGsGQeMQjYoFAuk3JSm1OSvdHjBYXw1Zl78W23C3BTw=
+X-Gm-Gg: AZFdTZeUOAuoB1aB2irkyd9iuORgA/LNIx4lG4nwyUgzMQ9eI4uWqMDUPgDKl1wMMw0
+	zvWvonSdCWql4hm1vdJ1sMzRHiAfUtFeNtFtFG0PTGyTuul3d+m3H8gH6gRgWDJV4Unvz+1EKI1
+	kZTCvMGHPO8KCpwx9KpBKyFnHBykJaLCZeLj/kxShdKLAyMwujmFYo9DqRPpIQ0p5KanEja1d4s
+	HkPT5lkRUL8e56IH0JMqpANt7cNcornik5Lfzan1ytIn5lORM9e/w+fyBsfWDkn7BqCMQkLkXWQ
+	vgGv9brPFuVv/qp/cLWPx2GixyDLvSlYYNFJoLM0CfeMFLhA299a+YtPkM1WMKR33Zgv/LAb4pP
+	OzU+SWUNrxrqWo+t1umkU5f5y9p2RFWTy/8KKqXH7tktk8qpHDMw2onrqYW4eMDXwjbMiViIpXX
+	U9OdEicgLqEAuGebEl59YouRFuCWUBxWkpzEoITjiTXa4DRhraEDQPDtEEu3C4cF4uyiLS/9ib8
+	X/JKa9n0ih31ZFJDcXifN2AJ+goWTodmzJE4JcdlhqVEvyybOKwtWNym9TmeCGLhPe37QJmKOXy
+	lakx/4VzWLagN91Poj6w9Cbqr/PTXyURVBHToDhV7PZGTZYWUIgjeASShnplga2tQwq0VzwFEJx
+	Tj8w0vEs75VQCeBagxrJhe5V8CoqS26TwsOf5GnSnf6UHpObFB4d0+GWeNG6LiqECwFmeyHZmif
+	N+w2zrwxQuytOdUw8MsFan+wV4OzikGX6ebv3xh3gsKVY6xGYYOX+OHZ1GPPl/3nx4xdbf5PLAT
+	m6UTr20A3gMWkTasdvJZG5jxBi4UNDDsjUGHXT4Mm0=
+X-Received: by 2002:a05:600c:1c29:b0:4bd:906b:7e12 with SMTP id 5b1f17b1804b1-4bd936b1f01mr348675e9.21.1797363859959;
+        Tue, 15 Dec 2026 11:44:19 -0800 (PST)
+Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9287041fsm9735505e9.1.2026.12.15.11.44.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:18:46 -0800 (PST)
-Date: Tue, 15 Dec 2026 17:18:44 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: sashiko-reviews@lists.linux.dev,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
-	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 11/18] printk: Toggle ignore_per_console_loglevel via
- syslog
-Message-ID: <ayFoZJioar4n1xwr@pathway.suse.cz>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <5e68fdd58a841dea5cff7faa05b052d95dd532cd.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253279@kernel.org>
- <axtvtjQxUHF5bwpK@chrisdown.name>
+        Tue, 15 Dec 2026 11:44:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 19:44:17 +0000
+Message-ID: <cover.1797363782.git.chris@chrisdown.name>
+From: Chris Down <chris@chrisdown.name>
+Subject: [PATCH net-next v3 0/4] netconsole: give the console of each target a
+ unique name
+To: Breno Leitao <leitao@debian.org>,
+    Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>,
+    Jakub Kicinski <kuba@kernel.org>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Willem de Bruijn <willemb@google.com>,
+    Jonathan Corbet <corbet@lwn.net>
+Cc: Shuah Khan <shuah@kernel.org>,
+    Shuah Khan <skhan@linuxfoundation.org>,
+    Gustavo Luiz Duarte <gustavold@gmail.com>,
+    Simon Horman <horms@kernel.org>,
+    Randy Dunlap <rdunlap@infradead.org>,
+    linux-kselftest@vger.kernel.org,
+    netdev@vger.kernel.org,
+    linux-doc@vger.kernel.org,
+    linux-kernel@vger.kernel.org,
+    pmladek@suse.com,
+    john.ogness@linutronix.de,
+    printk@lists.linux.dev,
+    kernel-team@meta.com,
+    Andy Shevchenko <andriy.shevchenko@intel.com>,
+    sashiko-bot@kernel.org
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -111,45 +117,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axtvtjQxUHF5bwpK@chrisdown.name>
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-On Thu 2026-12-10 22:36:22, Chris Down wrote:
-> sashiko-bot@kernel.org writes:
-> >Can saved_ignore_per_console_loglevel hold a stale true value when
-> >saved_ignore_per_console_loglevel_forced is set?
-> 
-> Yes, I can reproduce that. Will fix that.
-> 
-> >Should ignore_per_console_loglevel be restored before raising
-> >console_loglevel?
-> 
-> Yes, that order is better.
-> 
-> >Can this pr_warn_once() fire on rejected calls and miss valid ones after
-> >SYSLOG_ACTION_CONSOLE_OFF?
-> 
-> Yes, the check belongs after the level is validated and the override is
-> restored.
-> 
-> >Can ignore_per_console_loglevel get stuck enabled when console_loglevel
-> >is -1 (LOGLEVEL_DEFAULT) before SYSLOG_ACTION_CONSOLE_OFF?
-> 
-> Also yes, although one has to write -1 to kernel.printk first, and
-> CONSOLE_ON doesn't put that console_loglevel back either, with or without
-> this series.
-> 
-> For now I'll keep the saved state with the above fixed.
-> 
-> [0]: https://lore.kernel.org/r/axhNCyVB6UzOxJe9@pathway.suse.cz
+0d97bae9abbe ("netconsole: register one console per target") calls the
+console of a target netcons_<target name>, but only 15 characters of
+that fit and a target made through configfs always has index 0, so
+targets whose names start with the same seven characters all register
+a console with the same name and index. At the moment that only means
+that /proc/consoles can't tell them apart, but with the per-console
+loglevel series [0] applied on top, the second such target fails to get
+its directory in /sys/class/console, and the replay trigger planned for
+netconsole [1] would go by the same names.
 
-[0] points to the discussion where I proposed to introduce
-the global variable "force_minimum_loglevel" instead of
-messing with "console_loglevel" value.
+Patch 1 leaves the target name out of the console name, as Gustavo
+suggested. Every console is called netcons_ and takes its index from an
+IDA which all targets share, so the consoles are netcons_0, netcons_1
+and so on.
 
-It should remove the need of adding saved_ignore_per_console_loglevel_forced.
+Patch 2 adds a read-only console_name attribute to each target, since
+the console of a target can then no longer be guessed from the name of
+the target, and patch 3 documents it.
 
-So, it should simplify the entire logic here and hopefully remove
-most or even all the above mentioned problems.
+Patch 4 adds a selftest which enables two targets and checks that
+/proc/consoles lists the console of each of them once. Breno, this no
+longer keeps the names you chose in 0d97bae9abbe, so please do tell me if
+you'd rather keep the target name in them.
 
-Best Regards,
-Petr
+This is based on net-next, since 0d97bae9abbe isn't in mainline yet.
+
+v3:
+
+- Call every console netcons_ and take its index from an IDA shared by
+  all targets, instead of looking for a free index for each console
+  name (Gustavo)
+- Add console_name to configfs and document it (Gustavo)
+- Make the selftest find the console of each target through
+  console_name
+- Exit the selftest with EXIT_STATUS, since shellcheck warns about
+  ksft_pass (Willem)
+
+v2:
+
+- Find the index in a single pass over the targets, and fail mkdir with
+  -ENOSPC once a console name has no index left (Sashiko)
+- Use Link: tags for the references in patch 1 (Andy)
+
+v2: https://lore.kernel.org/r/cover.1796594604.git.chris@chrisdown.name
+v1: https://lore.kernel.org/r/cover.1796410817.git.chris@chrisdown.name
+
+[0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+[1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+
+Chris Down (4):
+  netconsole: give the console of each target a unique name
+  netconsole: show the console of a target in configfs
+  docs: netconsole: document console_name
+  selftests: netconsole: check that targets get distinct console names
+
+ Documentation/networking/netconsole.rst       |  8 +++
+ drivers/net/netconsole.c                      | 42 ++++++++++-----
+ .../selftests/drivers/net/netconsole/Makefile |  1 +
+ .../net/netconsole/netcons_console_name.sh    | 54 +++++++++++++++++++
+ 4 files changed, 92 insertions(+), 13 deletions(-)
+ create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+
+
+base-commit: 078098e3d3c79b629bcc59bec0ee7f3f260b4d93
+-- 
+2.56.1
+
