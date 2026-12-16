@@ -1,105 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418796;
-	b=veBM5IsIHvHhfPdxbwdeQeRVLLI7RF8hSQx9iSL6UH/tnJblL9oQymJ59tBeveN5FUWB
-	 LpKnHrjv2SaTb2DpUvQXadERvnwUUBve8+rB+GObO7FiWQMhH574w1bBGTRCuIVgbTimF
-	 rFSUiraXXxN/tAWOz1cFMG47yGVPKLAZkriiMT4CIcISuXch2veLC/CBmdvSJE7gmUAAC
-	 kJwFqTqzuuj1dZj77PYCU3rRC0FEpKEyvuI+1E9UH9lqa0GV1MMbGCObE07eXezLaF8EW
-	 crmdbPhPn7vceDWxatxvC3P7o5gWEx6ebQvHBxdd4FIpTsMz6uFeB692VD05fN5aEFg==
+	t=1797420955;
+	b=hmsxsl2mRv5ZHM6E5NovCOPmkvxd2ow7t23XGueYuZXtRmyoH0p4O9plPXU4DZEQ2OKJ
+	 qfQ0IKNDGTmIv8O4HeYEM4eHuPpxQgGHZGyCVQZydnT1g4utAX9de5atpuLnJAiRL1m2+
+	 qP0/QQBXfwrs/YvTpJpRtbsLIoRgXKZFHrs13QytLvjOOcTze84gEv2QLLePdnb+wjUGm
+	 ph3Tb7CWoYDyLaNU/xv+8qhigCaCi0ucwqVdle2BMf3eMM4ttaUtq0mOzc9ze5Uaikgqx
+	 D1kxQIXeQI9LmQpmy5TIqtPjCTSOulqCFDVCjD/D0uhbRDfon5LioKlG9jNWHaTT1cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418796;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=6exmdErWg68f2BBR7qd0vyxxf/cMltqTG7vIQPLtaBI=;
-	b=Se2kgD/jHSUPu/LdGz28YELRHP1ftw9T/8QSpa72OoNlJ0W/3ibiejGtnfBUlURct1I4
-	 f0n/qnfCEZ5ZyqbkiJF3cdze83sOr4tlNcp4w/aQF2knV5b9Du3LCRup5W0Uomg/upaEc
-	 qhzhm5DWK0srxlIV78wbal8pjwaRgSW3TDu7L8d6svz/OoiSxvA0UFVp/cBkREDldQs3w
-	 tF7tWuPK5pm07d9VKXn3HrbS1fsyRgHFzYzSkDtaN5Xi4Ue2fwWoXmr44NLrvL0Nj83LJ
-	 74p3A+M57ILW4Kt5kqvXuCHu9UScTXTi3CUagZ5AMVmdcs7vQ4006OMicujp/9GUsHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420955;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
+	b=xLXcos+Is+2vIGyXEbl5Q4ztulcazHKs2y0PvS38gV3PrM+zvX0vjRu6zntF/lR6fXl2
+	 Epa5N52IZjlQHsKKBH7CmqyctDV6pxM98E4hzjxDDh/UEW4NGaZvFTEvODnDu1WSYGeDH
+	 KrbNsQxkB4u1z2Mh8XW4nP2Y3bPYYf1GujkeAit5sUoIookdf7e5BfVHeJr7Oko8wbsUX
+	 Z2yDUSlybf/PgKhsa+BfRnW2GCFue7DuMTer4gmCHxTBxMfnH4uzoT+s35KHy1+UyxDc/
+	 /IsgmlxYBx5miwGsz+ROxk30pN0xnC7PfWpDYzqGzeXn8rbnKKUp95XixQ91Aqmhpnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UbfLXuWn;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9565606A33A
-	for <printk@lists.linux.dev>; Wed, 16 Dec 2026 10:59:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9565606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7D6606A320
+	for <printk@lists.linux.dev>; Wed, 16 Dec 2026 11:35:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7D6606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UbfLXuWn
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so13290415e9.2
-        for <printk@lists.linux.dev>; Wed, 16 Dec 2026 02:59:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797418794; x=1798023594; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=6exmdErWg68f2BBR7qd0vyxxf/cMltqTG7vIQPLtaBI=;
-        b=UbfLXuWnxl4/bcPXSC6qYm+wMP1C0sDfwVf9gxYoF4YKUNlPCYMvj+fs64mQZ1Ettd
-         StuwloPvdiJDCuqbfAT5hVlcw9wyBt6aqE3YNWHUzqEACvzNJQCYDjGMjeKub+M8Uxze
-         en/5zffshfCghsrPIt+0LQ1Q4wvxn3JqxtoAXK3n0uk/+viBrc18sLJmk0VtGh4Z9cvK
-         pN3YU1u7MQwrRrySoIlY0Y9glgDsav5ucFBlVaxtdCMvQ6dY06hwNbBcZCJCSP9Bajei
-         LvYn5/FD2dcnU3QcBT3XiNLQ3hv+zGOh7AU1mD8I1N/0oTv4N7CPhfM8+9S9Q6MUGD6G
-         uYuw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418794; x=1798023594;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6exmdErWg68f2BBR7qd0vyxxf/cMltqTG7vIQPLtaBI=;
-        b=qL2j9/k6fXVgIWtcDYU5R6RW/iGgiDy0+KmIInrUaNDXkMAuriUi9pBlmRmk4ssvVd
-         zxOsOfeQvO4pHeu7eKGMc5v3u5Cnx1BJXkubUJgiCSDsQHL/Hw67MJ/U+VABaJDGk/5a
-         DJO1oGCw93rqj9x4owpKoYOIgiyDHk5W7j/UouvB51bklOQLkze2IQbQf9FC0uRJ/08v
-         oF02tAP0Ez9AxAJm64zmt6CIFoHEIY+hLMyHgAa+tsjr25H3RN3goEinBa8ZVa74nFgQ
-         K4tT08b0Nfqq11LKQt19MSs96s9stoMGhHkepebQbjq+oxlC1x9BwDs56bTLX0A6UFAc
-         68Ew==
-X-Forwarded-Encrypted: i=1; AL+hErGgpKTcD8wURg3ctRYgHEhnWpAAUOWq5ktp3mwEdfbJew8Pdw0H/ZoI25lCkf9M8GzIhiwA6kk=@lists.linux.dev
-X-Gm-Message-State: AB4q+uFvCPp71W+RGJr34j67+pqfxy90SgICcYUNAt2bauWJ83IPM2CP
-	JBkUqMV0IZWf0wYl9PQMR+M9qUmzH3/KWuY+kNrW2pGVTageS/VdVT7cUTKPeM3Gksps/KgE0wp
-	yXoY/Fag=
-X-Gm-Gg: AZFdTZfQyxY5fpNbuFEyrY7LFgaYudtoafyQUCTOBXsqu3RukCBIL9TqjC3qhxhQhaU
-	irKqN6vBJSZhQ0zbjq3ux7HfU6gzT5qDKHGVG4jFrTRG/s8PMvB011nvjybMq+Beu30JN01D5eJ
-	58+yuFh8ZD1+3G39JpOY9ZCQc96ZwaZzr2KzRvfGKEtXOH1Lo4tEd2/53NVLbVFAERimYe5kZHw
-	Ek1ylVebCoxYa5pgcTDKY5U3K4nbgGszl86kpwpLpvmWe0FErLYfMrCGFL9YUlcU6uU4sOaeauP
-	iYDnT3Wi6kA+0PdDXDMHj0LQhefRjtQ8kzeeMRtmUvE2XBR7gboMeCWkYcvXRiR15MvWu4khp+a
-	ApOiFb7ixGQMVDiukjGKnLrEVrdg1jww8B59IeUHg9Z9t6r4W0hlipPnxAt1ZJ7LULgp01feyxF
-	0+XUQKrRCl++HrXxcSyMj+y3NZTcTS4ZDs4jtJgCp6TgUv23B4jg5DtQ6YsRKfwL7NOPfi+uuoV
-	1bxqj/aeLefvXLo7NkeYPL7HmZhSSXqW3YrLflcDiNzMor+HyaP8+oM2i3f6NXvwnsAhiWLCZ0o
-	qmcbEg9cIo891VFAqwpK3lLop9H6PH+QLl2ISgm/ab39NSA6Hnte
-X-Received: by 2002:a05:600c:474a:b0:4bc:2433:520c with SMTP id 5b1f17b1804b1-4bd936cc65fmr33365015e9.25.1797418794205;
-        Wed, 16 Dec 2026 02:59:54 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c8d4sm182648105e9.4.2026.12.16.02.59.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:59:53 -0800 (PST)
-Date: Wed, 16 Dec 2026 11:59:51 +0100
-From: Petr Mladek <pmladek@suse.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797420956; x=1828956956;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
+  b=T+4WXj3eKTCmZ6nBBHd6HcX7kXsE0ZPH1jvuQGoMzIEtFQq1zwUEHU8k
+   LLnr448epaeZy3n4RfFxfTZGn3FTV88ilM5wwW8TsXgouolKcX2ZBKUpn
+   BnVrq/YGIVMY7Y0lCGpl3MAfGtdaMqD3mj4HNKAj/lq0WnGxIMoMJFfLk
+   Y61cF2+QlerbOc6bvYwLcVtawQkTl4wiF7U7EjdkiE56vdBoQPj7OGoSN
+   QeUL3kVZ+QeXS+Kl8hVFQ2sLFeN1yfbvQy8mM9C7a7hM9Zi3dPJJJYB27
+   lNHgr/zstMaOtgt5yfe0VoF+gBcFLRWrilAISVTnZ2iqB2G9gWsOPXozH
+   w==;
+X-CSE-ConnectionGUID: pDPGj2bCSO2VpcJRYqOqlQ==
+X-CSE-MsgGUID: IWqerR7ARFaA4eDgMuuRfw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6526795"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6526795"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:55 -0800
+X-CSE-ConnectionGUID: yuWwBR48SXeSQNdl7w40OQ==
+X-CSE-MsgGUID: AFEz1r9pRF2iafi7mSUFjg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17816702"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:49 -0800
+Date: Wed, 16 Dec 2026 13:35:46 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
 To: Chris Down <chris@chrisdown.name>
-Cc: sashiko-reviews@lists.linux.dev,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
-	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 14/18] printk: Support setting initial console
- loglevel via console= on cmdline
-Message-ID: <ayJvJ51_WsJ769ZF@pathway.suse.cz>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <dc21472046df808e1897c1042ea1379816537df5.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253313@kernel.org>
- <axt0IsJAYH38hv8E@chrisdown.name>
+Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Gustavo Luiz Duarte <gustavold@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
+	kernel-team@meta.com, sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
+ target a unique name
+Message-ID: <ayJ3kk6knKngb8NR@ashevche-desk.local>
+References: <cover.1797363782.git.chris@chrisdown.name>
+ <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
+ <ayHftEEAiiK_Qp8q@ashevche-desk.local>
+ <ayJKpBwWfTEwUjnf@chrisdown.name>
+ <ayJXFtReS0gBtPGd@ashevche-desk.local>
+ <ayJbtNe3XTUDfMOz@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -111,83 +98,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axt0IsJAYH38hv8E@chrisdown.name>
+In-Reply-To: <ayJbtNe3XTUDfMOz@chrisdown.name>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Thu 2026-12-10 22:55:14, Chris Down wrote:
-> sashiko-bot@kernel.org writes:
-> >Does adding loglevel:<N> to the ttyS console= options format break the
-> >earlycon console=uart[8250] alias?
+On Wed, Dec 16, 2026 at 09:36:52AM +0000, Chris Down wrote:
+> Andy Shevchenko writes:
+> >So, everything that depends on it from user space will be broken.
 > 
-> Yes, it looks like it. earlycon gets the string before console_setup()
-> strips the option.
-> 
-> Let me rethink this for v10.
+> Hmm? The renaming in general comes from 0d97bae9abbe ("netconsole: register
+> one console per target") and not from this series. Or are you referring to
+> something else?
 
-It seems to be a rabbit hole:
+So, this series renames it again, right?
 
-There seems to be two main code paths:
+> The commit message for that series already says that console=netcon0 no
+> longer refers to netconsole and shows the new /proc/consoles output.
 
-A. earlycon= command line parameter with some value is
-   handled by:
+But does it clearly say that it's a deliberate ABI breakage with expectation
+that nobody relies on it so far? Sorry, the thread is gone from my mailbox
+I need to retrieve it to read again.
 
-    + param_setup_earlycon()
-      + setup_earlycon()
-	+ register_earlycon()
-	  + parse_options()
-	    + uart_parse_earlycon()
+> Or did I miss your point?
 
-  I think that we could call find_and_remove_loglevel_option() either
-  in parse_options() or in uart_parse_earlycon():
-
-     + The value can be stored in struct earlycon_device *device,
-       similar to device->baud.
-
-     + The option should get removed because the "buf" is later
-       passed to to match->setup(&early_console_dev, buf) in
-       register_earlycon(). Where match->setup() is newcon->setup().
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
-B. "earlycon" parameter without any value might by handled via:
-
-     + early_init_dt_scan_chosen_stdout()
-       + of_setup_earlycon()
-
-   We might want to call find_and_remove_loglevel_option() in
-   of_setup_earlycon() and store the value in early_console_dev.level
-   similar to early_console_dev.baud.
-
-   My concern is that the "options" buffer, in
-   early_init_dt_scan_chosen_stdout() commes from the DT framework.
-   I am not sure if we are allowed to modify it. I guess that the same
-   entry might later be need also by console= parameter.
-
-   A solution might be to copy the *options string into some static
-   buffer, e.g. add "char options[128]" into
-   struct earlycon_device early_console_dev.
-
-   Note that there might be only one early console registeted, see
-   the "if (console_is_registered(&early_con))" check at the beginning
-   of of_setup_earlycon().
-
-Alternatively, we might ignore "earlycon" until anyone is really
-interested into this feature. I hope that "earlycon" is used only
-for debugging problems during boot and nobody uses it in production.
-The per-console loglevel feature is less important here.
-
-> >Can resetting found = false here leave an overlong loglevel option
-> >unstripped in options?
-> 
-> Yes, also needs fixing for v10.
-
-Great catch!
-
-> >What happens if a single console= stanza specifies loglevel more than
-> >once, such as console=ttyS0,9600,loglevel:3,loglevel:5?
-> 
-> In v10 I'll strip every loglevel option whether or not its value is usable,
-> and the last valid one will win.
-
-Sounds good.
-
-Best Regards,
-Petr
