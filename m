@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524318;
-	b=Bkgd/NdBimskCfcwDcVzra+1dUQEiH9otQYTDB8r/BvrzjA1ifWySd6njzwela/vh9BQ
-	 6iP7I9cZm/CeApRENLnXP3Bhiq5rbqpht3xh4hAdMVBTHiD3gI9jwdynBu8rbNwKPoI9e
-	 xeBmsNBLgoH7wpO8H+y6VrwZ04EGTapDgy7Bb9xhDW0V0w+rOl05EpXTAfRDsFHo027vE
-	 urG9v5o1a6T+rk+f6/qwgQ4xxOJIoOlGYRf1185GLc9lbgjg/DHkIncxBcFBlFJ17UDGE
-	 XqLX9eg9U6qLKF6ZoVidE5+DfZloqBkPRNX7d6mgUz23S/j6/GClzRYbUkpkISIvZow==
+	t=1797524831;
+	b=AFwpC7TCg1sPza3c9iUG8kvCUHYJBx1XHP5XAo94zgqyV0yjCR2HlgqeKHKaiMZ9h1j5
+	 60nHDx7VGbi0GWx8Z2uqJDVfx89ydWz4q45U78vjnn7ZR69MtrC1UZvDS/8uwEVCH09X/
+	 v5czqUA3gb5+qCqtDeq3LfZWejGCpbeI8odEHrb9+GH/y1qA7aNa8rxdx7xMfxpx0F67Q
+	 J+/tBsIJPucfulBsVCcnKO5x9Rw/wK0SdjqQx3SqJYQLKxW6/Y0+JT3YH+B/5yUbqXKRa
+	 X/hTXTQIn2vRUk16cn+isUO+dcRdgQsDOuDijXF+0z8o33bs5fzVNOAGq4u5cLtJIXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524831;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=zjFu6+ADNJH/Zoyxvos3ZXQ7t7177fZcJAm6dPWo2eA=;
-	b=u9/sk3qj6zUcxrybhz0507oq9KkSAkRwIe1TOJzDVZh2v+PUfzJRjAnrybFlCuX3x0dL
-	 qW5PA6mrTbAX8+OFvOL9/vLqX/cHJMkpwZHn7U/ItBvAHXRTTFOn9/XtUSaTtJuSQiALo
-	 SGUOi/SahlH5x8Lm6d+fGp4ajV3B5LbvhKbqtD17X6k3McQvahwclCey21kQnRudRwxfu
-	 ipcF5msqTTh7C7THjjIg+3bBIJZihdj8mWiHTZRksxIeEFk+wIYdb//LmCeV81UfODmVL
-	 yp1h0aBUoN7v/JBcl+d5RTuWMBLaeanzUqc6jbYjCv8RHijcZ62fFQbCAmNodGqC31Q==
+	bh=NcAJWoYlY5weedFz5B8jeLSh4Cx84wrk2ber2RN5jzI=;
+	b=Snd3ly3DyUU9vdGG7X8yu3tM4wyz0X3/+lYHKrr0LPldXmcgGYvVUciZr0v1+Itg6S3q
+	 S8pJjJj/wwp3EoSJg3xa5VcHo4Ejq4OB1CcaW82f2rlwh0BKDAYGmRll2c630NYMjqg7U
+	 avHU0js9/wwO1k3uYXtvPnR4VUoJfnv5cF0UPklrQ1hv8qdjumFIA9XB0/XGxLQ2jIXDI
+	 w38r163LuJhXH/dEM8vvfhpka7beWwTZhq9HEup8m4nZSqEjdizzgJ7xC1df6EE4gRmxc
+	 WWrw0H5UUBrIJt1Tm7y3iX5dwkoId5ZfADOvLIf4osmwwS+9nug69t3vhuiJBebIqkA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=g5B34+UZ;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=QCyU9pWV;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38C05606A31D
-	for <printk@lists.linux.dev>; Thu, 17 Dec 2026 16:18:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38C05606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61379606A31D
+	for <printk@lists.linux.dev>; Thu, 17 Dec 2026 16:27:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61379606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=g5B34+UZ
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc28257948so7732225e9.3
-        for <printk@lists.linux.dev>; Thu, 17 Dec 2026 08:18:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=QCyU9pWV
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd8154f27bso8611015e9.0
+        for <printk@lists.linux.dev>; Thu, 17 Dec 2026 08:27:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797524316; x=1798129116; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1797524830; x=1798129630; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=zjFu6+ADNJH/Zoyxvos3ZXQ7t7177fZcJAm6dPWo2eA=;
-        b=g5B34+UZwRxEp92BYbH6yKoTvOSlPK5Z7Yx6KuWi3xRj/YuilsTabNg3FfpkILfsSM
-         8hg/AaUwFVNDEvZKr45WPxUJ0FNs+Spn7E7/4/UTqqzKrf8r0iRyqtqqhXwRmy/8SpOO
-         VB8cKleyC51F56aDoPEVaM83r8h7vSNLeNppCuH5LsQjp5azPx1j4/uUFQSnTUHRH6wc
-         oVks/K073EvT+jkWCDWsATiClHxC/LUohpX+fQpX797Qtr1D2kXUo9kAnAPKqPQxIvNW
-         rcJmInSH+fQlw3wkIcWFN4gymRYLSBCgDRivROihpaDc8mis/VhGEGPqdElvTfrkBZCy
-         7UFw==
+        bh=NcAJWoYlY5weedFz5B8jeLSh4Cx84wrk2ber2RN5jzI=;
+        b=QCyU9pWVQiJWvlGKuNC2QfNzvgX3YeEGguHEQseO5yIYyvmRKbaXeh6eAKZnVv1Ww8
+         OkSjqEGkSJ7PSKUwKGKJD9dhldDQZMZ2JluBgML+3fLTwYab3GwprqmP0CNNupnfkG3d
+         PE9r9ckbAr24N+drNwQ+e+xvESMd5997VkThhJGGKGX46Ws+VMzNU93OvKtnzeF6Wqon
+         YYxObGBNJiV3UzxqHzsYGiKnbZpALPM5MZYNF5dw5RN6Cz+XZAA69xd6snkwzE5BPfR9
+         dBY9KeWv/yQLhEce+ODHMG15qza8wlcn40+GzRMXPF/5JLYpx1uC+WbskU7heoXuap/T
+         FZSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797524316; x=1798129116;
+        d=1e100.net; s=20260707; t=1797524830; x=1798129630;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zjFu6+ADNJH/Zoyxvos3ZXQ7t7177fZcJAm6dPWo2eA=;
-        b=yr7I40ZrRFbGDdkunRMU+y07IC7NyS3RloUg1eKw/z+S/u3AwazR/FyfuH3hA8Dm88
-         Z//OWPvcSFnJTsgwckr3afg2TiCONg1HhnK19dV7rD7o4SYrEo2IvY+RbRw/A4H/IOXC
-         mHUgHqhkHxY5yghxiqTT+iitKolZlu7URdmefCKPvAOwiheW/fy6ynZnZFModTHE8/9k
-         ubdF7LFj5zSTbanbaC+8BxIfBSwdbgPq7xWsLqnkxLvcIeW+7rr4cirn54zGPBvQrhVd
-         Q3CZAHfTJu0HIMrQ9GZTYl0WunNzDLDZKZ4E7oArEyrDRmcJSqmKBX3/z+AJA3tewcwN
-         1aAQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3XtGAsuBNoY33gDv6Db9ee+7lQTIbjAzqchmNVLoMb7FZ5+68FQcwsjTbID/4JliM+7cZ5YM=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHG6K/6J0vQuoA8K8Ir6B22tJhxDMm8Oc95/+KsIXOe376Op4cx
-	zDuAuE7ZEl1iJcZ0XlvOovA7W0GekmpJiJlTn7c/pgtw8HgXmJEuhbcywCVNMgklFcA=
-X-Gm-Gg: AZFdTZd2cghzfsJbmo09J25CWd6u03Ar32bWodRNTQW8tk+FeXoGz1KUrD8iExyxgKq
-	55fa0S1FYDM4mkn1jLSpwQUfeH6Hc4yhH1uvx85EBw/ORNR4ExF+gO3wnC9YDBB0CeQiNSmoY7s
-	FPaqJCbHvIkR/RXz5s4vIe3XU2LTH4adl4VO/qzDrD/EU+Mts5aLbmFs8jE3wK8JTqCyVIFITAN
-	ls/1bZBRPHYgYGZ89OEprLruoP0TJQ75MSy8xPZZTOZOTAHOZj8tpYsANpA01CqW3cXeIIwR7a4
-	vaqeHxukWfCjlTlUNaJHEb/5EfJBHoGRSYE/BW4ol6ONqxRsgVvc/doe0YJbSYxZvBK1c/EnQ4S
-	X81UU5JM/wEa5XPS/hiwKWCYupOcLf68hClvUJURrSYad21ZRSiCq6erQYJNtbzVR39N3UW8qHP
-	05n4eH3BJ8Ry5qeo0v9JC7UGzJTd2fxR2EsdXmwi1bjKZGeqkx9Uceu3LbbNsrRfxWppdsM2pgL
-	olIrEmgrnCUgpN8CN6jJ/xeXXkeQpfTdkeWOm47B60T1un6JLuSEMhXLbDPK3MHBEp5hYG6Sskw
-	i/D6I8ZChe830zKrG5WXTvqS3sUPCaykIEYUJx7bi5bojZhOypkO3iud0XR8lFiZlRhI9qkpQw=
-	=
-X-Received: by 2002:a05:600c:1388:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bd9e0fb8a4mr46011545e9.32.1797524316593;
-        Thu, 17 Dec 2026 08:18:36 -0800 (PST)
+        bh=NcAJWoYlY5weedFz5B8jeLSh4Cx84wrk2ber2RN5jzI=;
+        b=lvMXosG9jQB2sN6mWgTc8D4X+SWKEWX8mYoC13p7K18NUym7qKa2x2gZ+B8KcK02gW
+         /DuSUyL8NQuNSg7r9KGNOmS6yGSr2IPXQYWywSOcEArJ3WHn0MnMycUSPUHwlQLbJk+h
+         JgWnmHBIwSlAWmE/I+geCZhMquGuQlWT4a8jozZXaNz/KD0ZPLkwIg2/tZl9tizVy3kq
+         CMdSMqlIWXBhrBvicxd1U1dqQXVU0OXFZwnGAROzxCqHyfQRHjBGXGmM7HVRxEsT7Zdg
+         9yUErkePiaORePgK4pNFz5haCOYqYeVJecXrXCRzVOvIij8imF9+lgyEex5pvtPKLI50
+         o+sw==
+X-Forwarded-Encrypted: i=1; AL+hErGi7blvwTJQ81gPA1ETG1/F3ecb35t05rCfqhFQxeL37BuECboVVuoay4qPla6PLEYLgInvfP4=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEiQnGwcjf377oC54m3np7sHY5jLFC/kwMMNzT8BkcRoutB0i0U
+	4LFNC+YGNtp+iPWY83MhBoymeB29syIlGjYs/8Lqke+WU5eH4LKC7jFYxxFtQ9N8DC4=
+X-Gm-Gg: AZFdTZd2ujwm6lvNXGAfmVfthx4rnAz2Dek9lNuiV5xAdrK0wRaAcO8cFmMd8nCizR/
+	bfUso4XnoaQ8EjAPe9uPeL6wOFcQPIdt8+RHD4+ghhEPpwtRkKE0prByeOw6Ouinn6VH3llfbvY
+	ZleiFLJoqRfY+I26Ty7qKF0RpSK6T7/xx7nbubaWti6PzRdQhuVXAw0hjRAD6eTmaq1YSEx3c6V
+	E0dMqDloR4vB90tjuu09LnVPLIN1F2JhvIFpNfQgrVbdK/ykhz5SXwHTSkd9PW8Z/54h1RXgKCv
+	Cn+HWwzuX7kDWiU1qZ4/uqR6wiwwdzR2Ul1VI43arA3fD9/2Fp08p3suJGuqvXf9UWbPdELh/mA
+	P90CfM0b8+caD0dipD9hEMerZilP9MJle6bHdVHfTcpYsUEaq1KIBf3SzkfLlw7/2g/a4X4NzCM
+	dWJWRknwR8fq+vv1RmFEocdQ9qRcB29pyhvewE+BVFtv39rMIZjX8CgdPln3M2YXoV46+auTZGu
+	3SzvnELW6iq2rSEnysMTHReG8fyCd5EBWPQaemX9Gpkp9kBeuIxBJLWhco8itRiDTUUJcr2jVNt
+	14GzFDuE55NNGOU3y3gU0G9nu4SIE2dpZ0cKqOa6yh7LNARQBRxR
+X-Received: by 2002:a05:600c:64c8:b0:4bd:93ff:caad with SMTP id 5b1f17b1804b1-4bd9e0e58bamr38709115e9.33.1797524829479;
+        Thu, 17 Dec 2026 08:27:09 -0800 (PST)
 Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec9c60c76asm3001819f8f.6.2026.12.17.08.18.35
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd31e9sm233366405e9.14.2026.12.17.08.27.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 08:18:36 -0800 (PST)
-Date: Thu, 17 Dec 2026 17:18:34 +0100
+        Thu, 17 Dec 2026 08:27:08 -0800 (PST)
+Date: Thu, 17 Dec 2026 17:27:07 +0100
 From: Petr Mladek <pmladek@suse.com>
-To: Preetam Sundar Das <daspreetam4@gmail.com>
-Cc: rostedt@goodmis.org, andriy.shevchenko@linux.intel.com,
-	linux@rasmusvillemoes.dk, senozhatsky@chromium.org,
-	printk@lists.linux.dev
+To: sashiko-reviews@lists.linux.dev
+Cc: Preetam Sundar Das <daspreetam4@gmail.com>, rostedt@goodmis.org,
+	andriy.shevchenko@linux.intel.com, linux@rasmusvillemoes.dk,
+	senozhatsky@chromium.org, printk@lists.linux.dev
 Subject: Re: [PATCH] lib: add KUnit tests for num_to_str()
-Message-ID: <ayQLWlpVk0tDlgCL@pathway.suse.cz>
+Message-ID: <ayQNWzT66EcYukdJ@pathway.suse.cz>
 References: <20261206061218.114152-1-daspreetam4@gmail.com>
+ <sashiko-outbox-252213@kernel.org>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -100,140 +100,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261206061218.114152-1-daspreetam4@gmail.com>
+In-Reply-To: <sashiko-outbox-252213@kernel.org>
 
-On Sun 2026-12-06 11:42:18, Preetam Sundar Das wrote:
-> Add KUnit tests for num_to_str() to cover boundary conditions
-> in decimal conversion, width handling and buffer validation.
+On Sun 2026-12-06 06:16:36, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] lib: missing num_to_str() export breaks modular printf_kunit
+>   builds
+> --
 > 
-> Test zero conversion without width padding.
-> Test space padding when the number is shorter than the
-> requested width.
-> Verify numbers are not truncated when their digit count
-> exceeds the requested width.
-> Test conversion of the maximum unsigned 64-bit value.
-> Verify conversion fails when the buffer is smaller than
-> the number of digits.
-> Verify conversion fails when the requested width exceeds
-> the buffer size.
+> commit 8f2a0b4a67d8a13f9798af8957d6af1b7884b5f9
+> Author: Preetam Sundar Das <daspreetam4@gmail.com>
+> 
+> lib: add KUnit tests for num_to_str()
+> 
+> This commit adds a KUnit test case to lib/tests/printf_kunit.c covering
+> num_to_str() decimal conversion, width padding, and buffer-size checks.
+> 
+> > diff --git a/lib/tests/printf_kunit.c b/lib/tests/printf_kunit.c
+> > index 11281addf7afd..065ffb96847f0 100644
+> > --- a/lib/tests/printf_kunit.c
+> > +++ b/lib/tests/printf_kunit.c
+> > @@ -828,6 +828,43 @@ errptr(struct kunit *kunittest)
+> >  #endif
+> >  }
+> >  
+> > +static void test_num_to_str(struct kunit *kunittest)
+> > +{
+> > +	char buf[32];
+> > +	int ret;
+> > +
+> > +	memset(buf, 0xa5, sizeof(buf));
+> > +	ret = num_to_str(buf, sizeof(buf), 0, 0);
+> 
+> [Severity: Medium]
+> Does calling num_to_str() here break modular builds when
+> CONFIG_PRINTF_KUNIT_TEST=m?
+> 
+> num_to_str() in lib/vsprintf.c is not exported, while PRINTF_KUNIT_TEST
+> is tristate, so modpost fails with an undefined symbol error for
+> printf_kunit.ko.
+> 
+> Since printf_kunit.c already imports the EXPORTED_FOR_KUNIT_TESTING
+> namespace, adding EXPORT_SYMBOL_IF_KUNIT(num_to_str) in lib/vsprintf.c
+> would fix the build.
 
-The above blob is hard to parse. It would be better to use
-an itemized list, e.g.:
+Yes, this is needed as well. Otherwise, I get:
 
-  - zero conversion without width padding.
-  - space padding when the number is shorter than the
-    requested width.
-  ...
-
-But we actually do not need to describe these details
-in the commit message. Much better would be to add these
-as a comments above the related test...
-
-> --- a/lib/tests/printf_kunit.c
-> +++ b/lib/tests/printf_kunit.c
-> @@ -813,6 +813,43 @@ errptr(struct kunit *kunittest)
->  #endif
->  }
->  
-> +static void test_num_to_str(struct kunit *kunittest)
-> +{
-> +	char buf[32];
-> +	int ret;
-> +
-
-The meaning of each test is not obvious. They would deserve a comment:  
-
-	/* Zero conversion without width padding. */
-> +	memset(buf, 0xa5, sizeof(buf));
-> +	ret = num_to_str(buf, sizeof(buf), 0, 0);
-> +	KUNIT_EXPECT_EQ(kunittest, ret, 1);
-> +	KUNIT_EXPECT_EQ(kunittest, memcmp(buf, "0", 1), 0);
-> +
-	/*
-	 * Space padding when the number is shorter than the
-	 * requested width.
-	 */
-> +	memset(buf, 0xa5, sizeof(buf));
-> +	ret = num_to_str(buf, sizeof(buf), 7, 3);
-> +	KUNIT_EXPECT_EQ(kunittest, ret, 3);
-> +	KUNIT_EXPECT_EQ(kunittest, memcmp(buf, "  7", 3), 0);
-
-...
-
-> +
-> +	memset(buf, 0xa5, sizeof(buf));
-> +	ret = num_to_str(buf, sizeof(buf), 12345, 3);
-> +	KUNIT_EXPECT_EQ(kunittest, ret, 5);
-> +	KUNIT_EXPECT_EQ(kunittest, memcmp(buf, "12345", 5), 0);
-> +
-> +	memset(buf, 0xa5, sizeof(buf));
-> +	ret = num_to_str(buf, sizeof(buf), ~0ULL, 0);
-> +	KUNIT_EXPECT_EQ(kunittest, ret, 20);
-> +	KUNIT_EXPECT_EQ(kunittest,
-> +			memcmp(buf, "18446744073709551615", 20), 0);
-> +
-
-The same pattern is repeated many times. It might be better to hide
-this in a macro, similar to the "test" macro. Something like:
-
-#define test_num_to_str(expect_str, expect_ret, num, width)			\
-	do {									\
-		char buf[32];							\
-		int ret;							\
-										\
-		memset(buf, 0xa5, sizeof(buf));					\
-		ret = num_to_str(buf, sizeof(buf), num, width);			\
-		KUNIT_EXPECT_EQ(kunittest, ret, expect_ret);			\
-		KUNIT_EXPECT_EQ(kunittest, memcmp(buf, expect_str, strlen(expect_str)), 0); \
-	} while (0)
-
-Then we would do something like:
-
-	test_str_to_num("0", 0, 0, 0);
-	test_str_to_num("  7", 3, 7, 3);
-
-And the comments even won't be needed because it will be obvious
-what is the input and expected output. It won't be necessary to
-search for it in the maze of commands.
-
-> +	memset(buf, 0xa5, sizeof(buf));
-> +	ret = num_to_str(buf, 4, 12345, 0);
-> +	KUNIT_EXPECT_EQ(kunittest, ret, 0);
-> +	KUNIT_EXPECT_EQ(kunittest, buf[0], (char)0xa5);
-> +
-> +	memset(buf, 0xa5, sizeof(buf));
-> +	ret = num_to_str(buf, 4, 1, 5);
-> +	KUNIT_EXPECT_EQ(kunittest, ret, 0);
-> +	KUNIT_EXPECT_EQ(kunittest, buf[0], (char)0xa5);
-
-These would need another macro which would do something like:
-
-#define test_num_to_str_fail(num, width, size)				\
-	do {								\
-		char buf[size];						\
-		int ret;						\
-									\
-		memset(buf, 0xa5, sizeof(buf));				\
-		ret = num_to_str(buf, size, num, width);		\
-		KUNIT_EXPECT_EQ(kunittest, ret, 0);			\
-		KUNIT_EXPECT_EQ(kunittest, buf[0], (char)0xa5);
-	} while (0)
-
-and it might be called as:
-
-	/* Converted number overflows width. */
-	test_str_to_num_fail(12345, 0, 4);
-	/* Width exceeds the buffer size. */
-	test_str_to_num(1, 5, 4);
-
-> +}
-
-Note that the above code is just a POC. It is not even compile tested.
-
-> +
->  static int printf_suite_init(struct kunit_suite *suite)
->  {
->  	total_tests = 0;
+  MODPOST Module.symvers
+ERROR: modpost: lib/tests/printf_kunit.ko: symbol 'num_to_str' undefined!
+make[4]: *** [scripts/Makefile.modpost:147: Module.symvers] Error 1
+make[3]: *** [Makefile:2194: modpost] Error 2
+error: Bad exit status from /var/tmp/rpm-tmp.i38RWg (%build)
 
 Best Regards,
 Petr
