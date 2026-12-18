@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594727;
-	b=wA+/wimGzCa4Ou/+tBB3f8okmuZpUjrkGRMy7v4Ss/jfV3Uo+BCMaC3diVIwo9SVBql5
-	 aR0kzM3ywM+JDnrWQZGhATUMIlTt4k1hTdPCCNLEVZUDGdYquMIYWfiXMEHPoMg2H0puT
-	 +E3fcreEBwGPwyYqbtLT1rrL5OpOj1p8NuRmc8zA2B6bIjli9ixmzeRGt88c/hSJsTHAY
-	 9HjUGZZoR9KbX0dLGLwOGWE0z4bg9D8bRjD7mVhxOe5M/Mbtneh6c1OTc2Z2lLTc+L7nA
-	 yfygW12xOSt+ti/rMp7L2fpkO4V6sxyxoe/JmcW+sJknLadtrL35ksMm637ijQgGZiA==
+	t=1797596831;
+	b=4BXJBqqLtR7KkxYytxyziSTJ+TFJFogOEGHzw3fJoFEz4gi3PmLUct2gqo5ZE8G8LS0Z
+	 nMMDFwEew2ZFkyfmgAUoxf5H3PCDv3eixUo/ybYfkdhiEdHPlYQTjDqyPuo5KpzIZtDnH
+	 sr+Z2NOLY/xZANTEEPOiH+JM9WA6SXDvRo/JlGHSW2Ox7gLdWwqzYcbEu3Dkxfemp9Iga
+	 aGuLZlRRAdaOoVtXAH8tnZ1uCrq703zVZGS9N7udIgi14Xq9S1cKuFc1bcL82F1ZtOz8p
+	 f+XDJPn20TfPC9YJrDWzQBAEKqqaMI6/PRtWsE4GF1AYHSpu5MwrHtk438//oKeQXrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594727;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=t5rnJ+YVfN2JbcYXwQEUzCUT8hkK0Z4e9iIJePNeoU4=;
-	b=BobrSZXK7+O35J2GKk8W+bA56Tj5PD43s5fVPFn0ON0PhbNrSDnDbaEnW4Ec91qrmSKl
-	 yb9qpbd7nFC26cd1wQ+jR2nZUKSSYJIWzBnCt4ryahPO/+kcNwqT2l5AHX8qt8gvy8ZbS
-	 URaMOGWHCZf/niDVsDASMtimvACLKg2YC8dj2VIb6NL3zsCdkfNmrakMxCbCXUGIylT+y
-	 U3qzqdrqqxkJVqRWNg6NEYaCf4ctK9Xrnu+PyJUTDGSbG5ci9sxpSPhsWT5jtpw/fadC6
-	 DW7xNiKOpNmmuXtcwW1O6V+vabepbWROgvwmdbq/NpjhRA7ingKzD05XUs1g5+dvj8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797596831;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=b683GlmvF3QcTxSmPjCVEbJQ3cKADAivNVSsUDuAmck=;
+	b=W1ANdO6D0TIlGILMXivw4EOT786/xe25983UqyLE3aKCleXbTE+me74pkPu17zOvt3El
+	 3+3ell+YfHN0dRB9okyjXlg4zJSttxtdEKVfft0RTKza0VyWL0eT1uHMhFKL948kpMcdr
+	 hhov4PSuxrwIV0vJ7m99Yj3wqSbS+atxXwefw2UzfdtFi2WsFbpHmIH1R68cl4EjoXEB6
+	 NNW2eRzUuCk/4oISTlfRwOjEZyoH3lVfOPjOtsCkBCBkMc94E+7rrrIndcT/yYiv2vID7
+	 rN0g1U4qXqAX0igePQ3DGkzZLbh2SaiSeq9VdQUi49ZVq9aQClrNY5jodkSlq9j23Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DK6eV3qN;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=gEkf2b47;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jpNhPhvb;
+	arc=none smtp.remote-ip=192.198.163.6
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 490D1606A32D
-	for <printk@lists.linux.dev>; Fri, 18 Dec 2026 11:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 490D1606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391BE606D51D
+	for <printk@lists.linux.dev>; Fri, 18 Dec 2026 12:27:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 391BE606D51D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=DK6eV3qN;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=gEkf2b47
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797594725;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=t5rnJ+YVfN2JbcYXwQEUzCUT8hkK0Z4e9iIJePNeoU4=;
-	b=DK6eV3qNHpuiKPHOK8Iu5HAe76XSIhGNOg2+dPm4ZWL1KgTiqr4Y7oaWmllru8L8Gp1gEV
-	lK097tF2QfUYZytoeDb6vc0AXjquN5RKNCPi5XqXaf2XHUTvmBP4pHbbZc2Nag1jUlKoN4
-	OQDBSh/ECPXBth25voUbPSMZV3jk7MaeNLmT+mMeojDS4Gb3I+itS2GEkAQ/jdrklGsaKh
-	Lv02tz2oHdQrMPZ20TLjCJpJ6WN2hrp1QWX6IE7UUw5DBCjsOoxnBgVD9kd6LRBFjb2iPC
-	u6YYIvfTrxI7GrqJcHtnSPgJ9YSTdG1B5o7xnAGLkz2jgYMz0cZd4GzwsjbN9w==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797594725;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=t5rnJ+YVfN2JbcYXwQEUzCUT8hkK0Z4e9iIJePNeoU4=;
-	b=gEkf2b47XFe1THkaKHPpAw8noyu4zVWoyPxdoQykDlU1aXcdWuT5TQE2urOpuS1pY/CFq/
-	coKmXPsh22HTvpBw==
-Date: Fri, 18 Dec 2026 12:51:57 +0100
-Subject: [PATCH] lib/vsprintf: Correctly format negative timespec64 seconds
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jpNhPhvb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797596831; x=1829132831;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=qeOOH9plMlJdj+FdmAXCaLiSxCcrGoyCBo15qw6Bes0=;
+  b=jpNhPhvb72Dayx4KqAN7+EvhKer/XH1aDW01HAWq7RDb0nfYtQHz723m
+   bbyljylqvT+gqQm689M86TV4pWNVijJoiKXdTc6Dd3J2BXpwPMk0bg9a6
+   ORuUl047e21R9t6bn4SgJ7CaWPkUd/zSGBEiE7zqfmhrUisqWKb5jL+Z1
+   3dAOdG8kC68tMddZAsUJ+9SM2Sxb4kjb5PMWdbhdDYWGA6FmEjsiV+Wly
+   Sdgt1UEqs67m+cPmZbipNk4FZYV4KrNrtm0ZvZ1nUOBod9fG7zTGPmZdH
+   QOWntBQYfqCAivXKYuxj201Thrz2eGLP+UnsYJIIZM5xw3pVlnJeJqP+A
+   Q==;
+X-CSE-ConnectionGUID: MJ/Bgs8NR0K3NdMCWwqnzw==
+X-CSE-MsgGUID: i3Ftp28QTiGhqRrCSAH4+Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="185257"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="185257"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:27:10 -0800
+X-CSE-ConnectionGUID: qZ7tEstRSpagb1nxj4OgQw==
+X-CSE-MsgGUID: gbtgsMS3TwC+If90hs2E2w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17885653"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 04:27:08 -0800
+Date: Fri, 18 Dec 2026 14:27:06 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <thomas.weissschuh@linutronix.de>
+Cc: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>,
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Andrew Morton <akpm@linux-foundation.org>, printk@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] lib/vsprintf: Correctly format negative timespec64
+ seconds
+Message-ID: <ayUmmvjo96-SwYdE@ashevche-desk.local>
+References: <20261218-vsprintf-negative-time64-v1-1-8f84ce18302b@linutronix.de>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -67,93 +83,53 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-vsprintf-negative-time64-v1-1-8f84ce18302b@linutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDuQBBvSXqV0YXSiU2gqmRgE8
- e6NunyL/zcQSkwCz2aDRIWFf7FC3xropy6OhDxUg1HGaqMdFpkTxxww0thlLoSZv2RbVF65u7d
- qcI8ANZ8TBV7P9et9WRb/oT4fP9j3PyYCsDF8AAAA
-X-Change-ID: 20261218-vsprintf-negative-time64-0b085b60d89f
-To: Petr Mladek <pmladek@suse.com>, Steven Rostedt <rostedt@goodmis.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
- Sergey Senozhatsky <senozhatsky@chromium.org>, 
- Andrew Morton <akpm@linux-foundation.org>
-Cc: printk@lists.linux.dev, linux-kernel@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797594723; l=2088;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=FZv6VmOplGK8zvGS+SxGci8C+G1khaVPTNEcnc47Rpo=;
- b=qe1c6KJFHtkVc+H387f6aJO9e5Nk6UaLBV6FJeF3/ie5Qf4ky5xmlLErLJRBNNdwfeE85tTZ8
- gL0jeuMedD/AG8CcrAu0D4ayk9MAUp7HQjt1gqpedGM8CfEp6Kxfqtb
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+In-Reply-To: <20261218-vsprintf-negative-time64-v1-1-8f84ce18302b@linutronix.de>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-struct timespec64 can contain negative seconds. Currently these are
-formatted as their unsigned underflow equivalent.
+On Fri, Dec 18, 2026 at 12:51:57PM +0100, Thomas Wei�schuh wrote:
+> struct timespec64 can contain negative seconds. Currently these are
+> formatted as their unsigned underflow equivalent.
+> 
+> According to the documentation:
+>     The %ptSp is equivalent to %lld.%09ld for the content of the
+>     struct timespec64.
+> 
+> Fix the formatting to print signed values.
 
-According to the documentation:
-    The %ptSp is equivalent to %lld.%09ld for the content of the
-    struct timespec64.
+Or maybe just fix a documentation? Do we have real life examples of something
+went wrong so far?
 
-Fix the formatting to print signed values.
+> Also add a test.
 
-Also add a test.
+...
 
-Fixes: bccd5937447f ("lib/vsprintf: Add specifier for printing struct timespec64")
-Signed-off-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
- lib/tests/printf_kunit.c | 4 ++++
- lib/vsprintf.c           | 8 +++++++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+>  	test("2019-01-04T15:32:23.011235813", "%ptS", &ts);
+>  	test("1546615943.011235813", "%ptSp", &ts);
 
-diff --git a/lib/tests/printf_kunit.c b/lib/tests/printf_kunit.c
-index 290d59b22c29..0fa41c00778a 100644
---- a/lib/tests/printf_kunit.c
-+++ b/lib/tests/printf_kunit.c
-@@ -572,6 +572,10 @@ time_and_date(struct kunit *kunittest)
- 
- 	test("2019-01-04T15:32:23.011235813", "%ptS", &ts);
- 	test("1546615943.011235813", "%ptSp", &ts);
-+
-+	ts.tv_sec *= -1;
-+
-+	test("-1546615943.011235813", "%ptSp", &ts);
- }
- 
- static void
-diff --git a/lib/vsprintf.c b/lib/vsprintf.c
-index f44c4eeb6629..199f2acdefdc 100644
---- a/lib/vsprintf.c
-+++ b/lib/vsprintf.c
-@@ -1989,6 +1989,12 @@ static noinline_for_stack
- char *timespec64_str(char *buf, char *end, const struct timespec64 *ts,
- 		     struct printf_spec spec, const char *fmt)
- {
-+	static const struct printf_spec default_dec_sign_spec = {
-+		.base = 10,
-+		.precision = -1,
-+		.flags = SIGN,
-+	};
-+
- 	static const struct printf_spec default_dec09_spec = {
- 		.base = 10,
- 		.field_width = 9,
-@@ -1997,7 +2003,7 @@ char *timespec64_str(char *buf, char *end, const struct timespec64 *ts,
- 	};
- 
- 	if (fmt[2] == 'p')
--		buf = number(buf, end, ts->tv_sec, default_dec_spec);
-+		buf = number(buf, end, ts->tv_sec, default_dec_sign_spec);
- 	else
- 		buf = time64_str(buf, end, ts->tv_sec, spec, fmt);
- 	if (buf < end)
+Needs a comment here to make sure that the below tests are all for negative
+time.
 
----
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-change-id: 20261218-vsprintf-negative-time64-0b085b60d89f
+> +	ts.tv_sec *= -1;
+> +
+> +	test("-1546615943.011235813", "%ptSp", &ts);
+>  }
 
-Best regards,
---  
-Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+...
+
+> +	static const struct printf_spec default_dec_sign_spec = {
+> +		.base = 10,
+> +		.precision = -1,
+> +		.flags = SIGN,
+> +	};
+
+Isn't it the same as default_signed_dec_spec?
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
