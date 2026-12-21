@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797866162;
-	b=sWhlq82A2K/WbENOdGDwaTz3XKfkj0DLlMj14fJG9CNcUqzs18yvBYDysnfLE0C9tfpm
-	 XIxq2NjMEZKp1WEsryMHH/9MwYvGT0189VIysiRX31H6d5tnrZeJ2oxQWM0S3jHfa2KmQ
-	 8X9KrZ6zGgFYouxCbXirlHEber3oxckFs3BYEeto9CosRQcoWkX6+JQtEN51pi766jjS6
-	 Ry0UP4JvtOoSqgSkHnGgQvgVqNJ1jvyZ40vAux6NUHD+0WXLfJ7/YcuXxRtEU6WbvXXio
-	 4C7MmmV0Ro2OCTWH+fPXW7nd/18PHfTGuHqn63cFD3wYuTmpXnE6bQxZcR0wfU5/Eqg==
+	t=1797866164;
+	b=yBwE0jJ0itD3TYzlmUqps1X7G2P+5zaZryyX9qpCdpzqvGdjfD9uztlnBA3UvEODMY7C
+	 ubDi97YlaT4UToHIwycgvOJVnr1DSrN84TjhzYI0TVvcrDbQGLpoivT8OAEquYo2u5jXG
+	 CVX8eVbVwqXEs/QpX7N22gLnsXVCpc2LqXnJmSialN3T2M0sqNbNRmGai4U/n/NcWxkBK
+	 HeJ1kzTOFHO96FCy3UKthI4ieVGGXQtZ2B4gpH5+pqnDB+gE26K2D5zREJXT9S9liCaQU
+	 uUopjwVKJK3GEITkpyLlKuKkzKLNWM1PGyC/LGr7CcIBCJO46VYawEE2sDJZNhReWEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866164;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=QEjibs0w54k6Ks+yyJMdKUQV+/krx3F9ekOpXNs2zuU=;
-	b=YUJ4pcOzBnq2VLmfZmCDg739aKqixio+fzQrJ9FUumTkGntkyR7F7ssuwoLBd/jRyIfC
-	 u1x3dcKSXjvrV6Nuzjgy8kyJUNutCrnV0bRBlKcn5yqujBoj9nexQckyPAlKMJswBmCh7
-	 YsicTOgG6PLHInCx12KFyvwaf74rmTdGQuxCkyIDAAqFKR8Igguhzf45ND2BH3d9/AVhx
-	 EnfyS6pEvtshwm6CPfxoew4+tsOJanLNIusWj12L2x90q9ZcvwQPrJ8Oqv6mvmLksPjqX
-	 EEBezo4Bxn56b46iJYynXVA+wtI3IpbH8c5blE1Z2kQ8xYHa1E1Peo/4ObQvUqI7oMw==
+	bh=4OzXBE1sajNKlpubf2mBrokrBURoQHbZa6un5YO6V94=;
+	b=DuocT/Gf6CEGEmT0Q5iElo36DtBTncqUdgtoC2tHQTjAjMy/4zyfCNtviva61o4uHcie
+	 Yo2DpkwWet5m78di9DN/EtfKw7VnoLmzVtMuFscLGzh9yaQIilTyv6cPmg01JBIBzojon
+	 WDCLnagyHhrC/B/T9jGQktsvc6sSYi4EXRjx875gBkuDCU/farMSOgHedFFk/OtPwirHo
+	 +GWj+Ajg/JOceW1fDD9P+SnENyW+mrjN8HF0H87ggJ83N5MkwC7q8yai6uovvalGz9UNw
+	 EChYwy8SwVs+nTy/1QM9MmmHNzIIASPcTepYKfBkGR2b09x4qAB0qRlSs0161cXt4iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="qgB/qonq";
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=I8CGqIlE;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E38606A333
-	for <printk@lists.linux.dev>; Mon, 21 Dec 2026 15:16:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E38606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 788E0606A334
+	for <printk@lists.linux.dev>; Mon, 21 Dec 2026 15:16:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 788E0606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=qgB/qonq
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bdbc3dd062so9937525e9.0
-        for <printk@lists.linux.dev>; Mon, 21 Dec 2026 07:16:01 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=I8CGqIlE
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso2754235e9.0
+        for <printk@lists.linux.dev>; Mon, 21 Dec 2026 07:16:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797866160; x=1798470960; darn=lists.linux.dev;
+        d=chrisdown.name; s=google; t=1797866163; x=1798470963; darn=lists.linux.dev;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=QEjibs0w54k6Ks+yyJMdKUQV+/krx3F9ekOpXNs2zuU=;
-        b=qgB/qonq1d2gi0nLqURZnXJ+KpV5GLHA6pDJ2AFUlU9O2frKe30VR3eSgfP+T518IH
-         4V0UPXMyC7J914UuP8QPx2ajcAni7tz/9mEJlhR8pm1Wh7nAqedtEmgg5NIpHNPkBXXQ
-         n1WEIyTlUi0pTukLiLo36j/JI7XBbdtBWfm0Y=
+        bh=4OzXBE1sajNKlpubf2mBrokrBURoQHbZa6un5YO6V94=;
+        b=I8CGqIlETmR4uf59czcRidyIJJnmk0aQDlOQqZCuuckvbTYdz+PKpp8vDB534On6/7
+         dqEn5srIOGf1uvHgyXT7JivTUI8yOopFUMhFrp95aXSX2VjL6QwugFOd0XM9Ihc3jpnK
+         RZbTU4HmA48h95GtIr3OdJuBKtti7VoTBkQFs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797866160; x=1798470960;
+        d=1e100.net; s=20260707; t=1797866163; x=1798470963;
         h=user-agent:in-reply-to:content-disposition:content-type
          :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QEjibs0w54k6Ks+yyJMdKUQV+/krx3F9ekOpXNs2zuU=;
-        b=wEqPY/CefvEF8jgvXJS1XbpPy9UQwPTixk1DnS/r3PIN30R2+6BZVB8BWqreln3foP
-         +ETCtBDlhzgjh6y/tm/x3L0w+H4nkSXJSnChbG0h4yq9sN11lGTD6aBMKNt45dngJjWz
-         k8dUua5/rzC3qHKRK7TVGMSrHOFnTRFCvTCCEyLqOdQtvWOJdxbf01Gt8WSwI9Xpbz0H
-         1PR69kPyYcSndCHTLfmCUyNiAj1JBcbU3ESdAL5hVMNQd3XN5lhPFWKbpbwakneZsiO3
-         getuQE5/E8DUIzfGNNLlIB+liA4XrYE/lSrUfZjEiWQuVCDY6vdrrr89OyzwxnsFqHUr
-         f80Q==
-X-Forwarded-Encrypted: i=1; AL+hErFoVCdX7ksbiGV6sS3WPtchEU0fSj1V28Pa6yCDBlWb9NtCmwYLtUAqZVvCXXBLlDViVTrxqVA=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG+Wy1CR7OOjnAJtlByePyHbnVPnKAWGmTDmz/GfETcV0miwgZt
-	Dri7hZoPeNZ21chrM71z9/CEBKoiYe1FrSXscECqIG6EH4y40782+wD6MP5miSPAA6I=
-X-Gm-Gg: AZFdTZeyGq3amoGRqOjvEAUUCsmwXXSSnyIdFFUMWLGV6CyVbW45B2e5glIx1WdTik+
-	y7fQ2u1bHwqnaAnAITh4AOhj0D+23Tfy61zMISDPn/SqkJgVSceO8ezeF3OP+VVRYD2xGHeZn8I
-	RLw3EJtnOEfppJkQzP86kkilEqZ1vwqmcTASvYkFUcIx4FJDU4RkQ2sxC9yff9U0GAN8djM5kYh
-	GiDohfoLkLDrxayd0mmCA6BVQ6YLpVEpNWTcw/iYGlZZo5ENIC33/4xtmOlHvpTTuk9rrOsRaxs
-	/3DgsM8ZaNwKgdcjDWPDccpdASP7UERSzf/G3+rXAJcSREi/H9ujcZo3WKc2Osz3oPgz1UYi+Su
-	gY3Xdi96aM7PqIM+oam5tqR794+MU2d4h3uX651lvOap25c9WK7CD8INHSv+tZYm24E8GuGrS4R
-	P3AlikicmDcBhl0tDkMT1WLk+deed6Cewl/rZil+ubqMEYCvzk7duu1PMPYdkBZT8dbHolIh7Wj
-	9WOVJskM35SJ/NucYIOd8vUuw4RRruov4yise3hBGlq+OmdwCs5QssOr51LtzHkIkJvtGAgyn0u
-	3I6dk/tsthCl/SEhBTLzUADlchl0avELxUcYcSraps0Etr69ihkLGLhYjqSJHD25yFFtyV85QGB
-	5id7xHRW794ki/qHCZq0Na+8Yuj5CFYxsQf6pkuGeg+bmKa/6YaWfdwcbfW/Myc+46oPoHm1pwe
-	FzOYdX8kQtGVp4DtSXDy0nwavzqMQjbEUx+PUdWS3Un2vXDJ9va390ydYyLstKDCWVOuKng86Ub
-	c1NH1Nb93I=
-X-Received: by 2002:a05:600c:1394:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bdb25700d7mr133803215e9.25.1797866159590;
-        Mon, 21 Dec 2026 07:15:59 -0800 (PST)
+        bh=4OzXBE1sajNKlpubf2mBrokrBURoQHbZa6un5YO6V94=;
+        b=IShgzc/7UBO5MwJoXki0GKAaqP6nzUZFzo/yUOq3u/aslJxZZwD+b526IbuwhA4Xul
+         rE5WCY0EYezcYrbkQ17NgCNJGaNa7NMiXs06Ls6RxIsdYaqD+iMX2kxJTOw9gq2+230e
+         aAYVW0xi2wuGM4SoVe7QsZQfCn3DeSdjeK/LNCO/JCeMjlwzNeMgK5tyuHMQw9tXkCGE
+         N+L2NY5N9T+PH4gbDmEABZRAc1nvFjfFIaEAsZfxPnXptAb/VaWF/0I3XSH3RAJ9ThIE
+         4huuKh2EzlNczEMrHg+vW0d0G0NAG/DKpi8E+q6tsS1hCCqNvLFVUxwJVWJqUAtr66Cs
+         g2cQ==
+X-Forwarded-Encrypted: i=1; AL+hErEq/y69mwNfMyKGKZnDpXFgvqDdIZqwcBzGxjbNU1IwLHXR88dS6krhY2tafK8i3paToAr8gYY=@lists.linux.dev
+X-Gm-Message-State: AB4q+uGd9eFApKAtEqwUPlCURdMunz8HZeHZqWJWhUx6Z1NAnJaBcXcK
+	tbRzD7SN3fKrGRU3JF7x8ajNmBBikivK9uwGFqyfZapOaPnzjX59MW2ttfjTR5SFg6A=
+X-Gm-Gg: AZFdTZdCEJ7EiHzugkAXTFMKqKhYUyM4Ca2+rfFCqQktMgUWBset/ElMEtm48SFlEE4
+	cOWXS6jb37QWVm1qjn8QcoOxGxsjkkmdgOd9NSWLZ+W9RTW3PgaodRmz0Jp8RzxGHadLELXmbXt
+	z6FEmKtgQ5jYrkEU8GxlAk7MMYrfYduSDzLcIFogjUkvJMGQFzfmTjQVBSSSHRBpiBMgchHQtKw
+	I6qdAZHJnTEQt39TQv6bTTBiFgDfB24wunnX0DW0dHXAovreAppAMtVQzWQ7R1ERwBfYVhVQHOu
+	9RSrxFPl2kp7DzRXZbg+nk/G0RyaJ2Zy/PaewWFacfVGsmQWfr0wo6/bq/wH/6WZC6Rnu+ygMQj
+	jxwoTWA2CpQaOUxyDJWCQjfU3Uba3xzbwswkHdgL5YgX20W6T0DyHMDE7OUCd9I2tDHX70nHd3F
+	mrq8hwNv3reyMqlS+Bxtb9o8MZjEE0CIYkv0fbUUA7xAJEpchwW3RvAS8YXtqu6M4HfB3UOUyMV
+	tN2cIAz6AA0o5hvgXhJ1Cuy2HoZiVRBryUi9MZ32vorqefM3ZCD+qdU/bki/xb7oc8QekKs4YV4
+	q/NIhSwDwCdcoZAc0j1tNqQCBf6THKWudGswUoS0PlRByoVGSgBb4TafU3TFKROeY6XsHm39DKj
+	BoPP+KNuMNyfTYMWTMSWxI7QaRDs4dr1wKFevffVnu3rf60HncrKGTQyQX7bPkVP+JZWsr0HBSw
+	/UywkLy1Q32k3TJKl0w5flSKYLeJ7R05U0+X1LzEuqul5krS3qg8On0ySDYCGs7mdvvoCagXOdE
+	Gxo2TPOdw==
+X-Received: by 2002:a05:600c:b85:b0:4bd:bf05:dc7e with SMTP id 5b1f17b1804b1-4bdcce21780mr6955775e9.2.1797866162852;
+        Mon, 21 Dec 2026 07:16:02 -0800 (PST)
 Received: from chrisdown.name ([2600:1900:0:4a05::1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4ed232sm201617655e9.10.2026.12.21.07.15.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm262084345e9.2.2026.12.21.07.16.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 07:15:57 -0800 (PST)
-Date: Mon, 21 Dec 2026 15:15:55 +0000
+        Mon, 21 Dec 2026 07:16:01 -0800 (PST)
+Date: Mon, 21 Dec 2026 15:15:59 +0000
 From: Chris Down <chris@chrisdown.name>
 To: Petr Mladek <pmladek@suse.com>
 Cc: sashiko-reviews@lists.linux.dev,
@@ -92,15 +92,14 @@ Cc: sashiko-reviews@lists.linux.dev,
 	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
 	Breno Leitao <leitao@debian.org>,
 	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 01/18] printk: console: Add a sysfs class device for
- each console
-Message-ID: <aylCqyo5cLfE7rKl@chrisdown.name>
+Subject: Re: [PATCH v9 03/18] printk: Prioritise user-specified configuration
+ over platform defaults
+Message-ID: <aylCr4rfgJAhAae2@chrisdown.name>
 References: <cover.1796617059.git.chris@chrisdown.name>
- <51e3446f4d697c455d311aecf3aebd456db621fe.1796617059.git.chris@chrisdown.name>
- <sashiko-outbox-253291@kernel.org>
- <axrdlRWteFEe_aDw@pathway>
- <axtvqROYYdIx1fvQ@chrisdown.name>
- <axv_ccy3S-cfTG8K@pathway>
+ <835855888d2a418433150ff3776cc70567f4b241.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253285@kernel.org>
+ <axtvqwtVUCr2bBxf@chrisdown.name>
+ <axwXWV7-9o0Jxhge@pathway>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -112,31 +111,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axv_ccy3S-cfTG8K@pathway>
+In-Reply-To: <axwXWV7-9o0Jxhge@pathway>
 User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
 Hi Petr,
 
 Petr Mladek writes:
->A better solution might be to unregister the boot console when
->a real console with the same "name" gets registered.
->
->It should be rather easy. And it looks like the right think
->to do.
+>I am a bit confused. What do you mean with "leave this as it is"? ;-)
+>Do you want to remove this patch?
+>Or do you want to keep this patch as is?
 
-That sounds good to me, thanks!
+Sorry, that wasn't clear at all :-) I meant keeping this patch as is,
+without a special case for the braille entry.
 
-One thought is with the call below the loop the boot console is already
-gone by then in the usual case, so this would be for keep_bootcon and for a
-real console which isn't the preferred one. Should it happen with
-keep_bootcon as well? There a new preferred console starts at the next
-record without flushing the boot consoles first, so we'd also have to make
-sure that it picks up where the boot console got to.
+>Anyway, there is a risk that this change might break some particular setup
+>when the options on the command line are wrong. But the new behavior
+>makes sense. And we should try this change in linux-next and some -rc phase, ...
 
-(This also changes which consoles stay registered, so I'd rather send it as
-its own patch than fold it into patch 1, if that's ok with you. The warning
-can cover what is left in the meantime.)
-
-Thanks!
+Makes sense, thanks.
 
 Chris
