@@ -1,61 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797908606;
-	b=pjpCHR1GXTOm7cTivc8ciIZ+Hyzh4Ppz7a02EIAoM9vFUKZxPCjR0ZU+Ee08QfOxhNu9
-	 kSW7mXZCKwy9J8l0KwOpg1odKtVzAz9uLsPq6uU/vEKzhVDLdx3uhP0Yxdw2yJWERhyAW
-	 h0N3Q59p7VSsy8wMtiYipOxAriuFSrDMbmTpKVnw6b3SHG9IZca8ycFQtiRnvvKZ71q54
-	 T03T4OmaRKzyxhczhx0xf359IsKKj88twEMILgDl9ulQnRAleWD/C95T3L/CTXnVuip+x
-	 f/1km2Mn00H7oPs4taioH4s2l6KfmHta9Y0INQ/OXyAAcrNyiJYnf/sWki0v3NFC4mw==
+	t=1797952365;
+	b=Bc5Dxte5U7e+0JmvRtCuSTZYJD3m3R1PE1Yhxt/QS4Rii9sd3k6CRL9YY3Vzi+ko/v7S
+	 A4EU7Ipdn6hHqcgStpUIVS36QTSXjvJx31w7EfulmHcQ0jYymuHj0NRQbe+frRXNwYXQu
+	 IF2kyn3tG4UcrGlkKsdFxXDHWNjX4KjbgIiIeN8mPc8CuSMSzTGeZk8lZemaSgF2T52l1
+	 YLU9cFzgOyg2B+Xl0NFK62fj10Urfv/jqbf6jC43F593vw9roOLkJnDSvNrBNUrtKDS0i
+	 B9OPBm19rOqrOnoyRCSQV9Rtw8tM0EiZ3CXt0BQhb8OZ4MAYkib52+fv3eQvHHIwM8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797908606;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=p/qr3zauQZAQ2zREDK3jHeIy/Sy8y1ui583DDW2wR4g=;
-	b=GYETkbeyzix/RuFbUqWeyJUU93pI0CGAgLzjYS1F8tUeQAgOGmT7AGv1OruwfeiumY/W
-	 2ltaanmfrScx0h0ikcvaqbnzKVH0zy5oJRXvHrPceicdvmgHRYky1NOmfOw9QdM1wdrSX
-	 7msJl7mvUVNRjftRtT8uKUlAwbCuZbmZnr/yteRwOQ6JleXH3GMgU7H/OUxUo+JvSOnKN
-	 pcCzfoD9yIleKDMMduX37llO4jGCcvH1A+lyBrGLH1vvXEe7bkRSDQsTcvq5W8ubpOVwI
-	 MyCEgKj+JkKkJcXYXVYdaGpOIdNMUF58wakB3yiNrfvOnmHxmv8L/W5bKRjX2LBKI0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797952365;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=oUjPUL9jUMOpnfB6tPa8ILlaEVFvE+cFA/U/yGOU/P8=;
+	b=cmknth6sSjkqp9O0bqnx77GvwKOTRU6QXS932SxPdajlpn6z+1zDziQU1uZI7UUJLvFE
+	 aPvAoHxw4n/dF2Odlu83dPRtqPXeFJ/1m5y8KVQyQr4NFgwDjs4bCuQU1qZ1HHMlnt7Ay
+	 PFIn9whAJCZKEw7HX2NUrOgTnjBCpOWdQdfZve7IsTXUsPX0N8EOEy8cND8OkbovvGtOW
+	 YmZ4IkrQvUvJnqgfDg9QA6lBogF9oVvp+zuOuKyD0DWGELd28rI30deBTF+Oo/tcBLFZy
+	 Cl8+bSSUIzstIgizbr8nV25DNUZQ8B7MqaoW8mzxYN2D13rkJxpw2mecm1ubDgiqRtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUhUFGnd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gWqTW+E3;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27851606A31A;
-	Tue, 22 Dec 2026 03:03:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565C2606A31A
+	for <printk@lists.linux.dev>; Tue, 22 Dec 2026 15:12:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 565C2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iUhUFGnd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F9351F000D9;
-	Tue, 22 Dec 2026 03:03:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797908605;
-	bh=p/qr3zauQZAQ2zREDK3jHeIy/Sy8y1ui583DDW2wR4g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iUhUFGndTyZOFmYAUTE9ZO9XeXQBK9occFQ4EvVBJcoktFusEA7d1ZJP0fHRWa7HW
-	 JPASERbvjW2QtpT6FEi9UTdI2DmRpJooaIbnu5y4gCEiAJJ1tTZMgfZWx0tydFDPny
-	 bfZReZz347pbTVHBDVmUAYNe9GrNbZp0LTG3jrqQvHcxQrklVzoEgJji2kXvpL7QC6
-	 9f5hiFGaZlFLc51dR0KXqggVRDBCrcXO5qLp1+yLfwm409xiKx5mvGcINNXdHbdEA0
-	 k26TGh56lt7Pnxp77Ikbi377VtuBGybWIqIBxjLQ9UK3sdrzkwODGWEnIwiYPTEPga
-	 uvvHcBvoNG9oQ==
-Message-ID: <sashiko-outbox-283659@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] printk: replace saved_console_loglevel with
- force_minimum_loglevel
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Xuanqiang Luo" <xuanqiang.luo@linux.dev>, printk@lists.linux.dev, "Petr
- Mladek" <pmladek@suse.com>
-Cc: "John Ogness" <john.ogness@linutronix.de>, "Steven Rostedt" <rostedt@goodmis.org>, "Sergey
- Senozhatsky" <senozhatsky@chromium.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Jiri
- Slaby" <jirislaby@kernel.org>, "Joel Granados" <joel.granados@kernel.org>, "Chris
- Down" <chris@chrisdown.name>, linux-serial@vger.kernel.org, "Xuanqiang Luo" <luoxuanqiang@kylinos.cn>
-In-Reply-To: <20261222025117.1129131-2-xuanqiang.luo@linux.dev>
-References: <20261222025117.1129131-1-xuanqiang.luo@linux.dev>
- <20261222025117.1129131-2-xuanqiang.luo@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=gWqTW+E3
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ec2f1f8ebcso460730f8f.1
+        for <printk@lists.linux.dev>; Tue, 22 Dec 2026 07:12:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797952364; x=1798557164; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=oUjPUL9jUMOpnfB6tPa8ILlaEVFvE+cFA/U/yGOU/P8=;
+        b=gWqTW+E3uwtAzmkaoGdI7XtGOW6GkSUiD6IVQGcW1VlqAyTURUHSDQdmZGAySR3f1o
+         A7y8kpsaSP2seZyP/0bofYBtXcFYS7Df1H6m/+0CgX2EM2ZXnECrV82m4A4Tj+D0uS3r
+         ejtuc5/f2dE17PSHCOFYLUnCCL0QUBivhDKAbbFjbtbyvOrj+lkluQoD8XTiLJ5LymrO
+         jOJoTnoO5wbZQ183jBfqxr1jjNNjWE0dsJSM+RprTdFLjr4Fb3XMtGpvlsjZZq17AZXa
+         bNVzYmsrHqiqBf3F3wYwgzljMFEI7YVgRWIc0FAXYOGDqOPPBdRRYfa60nGl4A+fxG++
+         rYZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797952364; x=1798557164;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=oUjPUL9jUMOpnfB6tPa8ILlaEVFvE+cFA/U/yGOU/P8=;
+        b=T0SYLtWGpd/frFHE30ti4Cp1tHdGotHFWdsFsRkCkuiRuDWBKuUVLhJblxEdvSQg+W
+         4JhScjRWMsxUmyumqMsht6V/FxUNffVBsB10iE2EXYLejbTE8n5dvxhrwacE6MvXxGEq
+         GEql+0dfXR4IFeeONXheX0nlBXBzCNq57lQVstRdU6UfcFY3ApfbVZgi2s5FWqcbdW6S
+         Kd7nlhsJIdAJEY2s6KP1XpKFKsyTNElVhIJMcMJspdH5K8KT2N+8ne6LSI596/O/6t+l
+         wHEHKqkkPpftHQCyJa+X1nTSTwJTI4mcvlfvRA40zmAcIXgquQZ1rOhD5O1V8y/6JAxF
+         DrwA==
+X-Forwarded-Encrypted: i=1; AL+hErFM+dztSXf/N7Um56HYjyl2cwTKllwPrYhxHmHTBbiLwXZvQ/FLioSNpN1hRMIO2t4XxAP3dXc=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHmQTwUxjKAtm2XvdaWj3u4Oa0RHOpnEHBkkamROHKc5zqf0rck
+	AO2G375qj5hglZ7RoZ2l8YSjTyhgqhGxZiQt+yTbhnbxbpB/n1Gq7Cox0oQ6V55amzs=
+X-Gm-Gg: AZFdTZdFko3U5XuKJaBuXPGX9MJ8y5GVFPTjIjsYiFPnnfvibSccjDOTvAeafyljL7q
+	dQ9tousFrR+p7f108vHaAspvbwBNbqQvg2+vWcfPG3uDPJ8fsjF/WzfiMfu6A7ot4iAoosVxbGi
+	9ZMItLetn1zAlESSfIl8fTwtYFobSeuvs5Rf1OLgfJTWtyrlnhVBlT4y3rR9yWp+c19hrXsmp6r
+	6/TW/YQuGF1htsy9R2NTE+F/ONC516/wv1ZUtogBUHFv/BIbKM12xuAFfK+ArY62SY09RL0xb8o
+	zAV9HJeoyTyjkWOJyo9iLKqVqVVBrQjaqGyEotatNbfsawHpNjRyku4AWSu0ceZMzucWXzi5PgI
+	z0UnvFrFI6601YC6DwN790IKmXBBM1JS8BC9T9GA7bhUSh9KbmstVwiln0S3ZzTvtccDEithH6N
+	/aoDeenKbqkPWXWREjbOzVjrbYWY/c2atkh0ZX+2etHZoONl98hhC8cVERlg5uIa+N1Qt0iP8+l
+	4bRLuWiK1w6YgBu4JETznfG4qYvyYBTBKSBkzVC5sCM7dv83d3rcs8vC60kCw4U2t/YN8J3iFSB
+	2JZosk+DIhiAyl/xHvHtF8r6qvtZYoYesAHU/bWaXF7x3mUscv2S3rF8s7bdqke7/rfNgKAbrQ=
+	=
+X-Received: by 2002:a05:6000:178a:b0:4f1:3630:f725 with SMTP id ffacd0b85a97d-4f13630f810mr3667688f8f.47.1797952363713;
+        Tue, 22 Dec 2026 07:12:43 -0800 (PST)
+Received: from pathway.suse.cz ([176.114.240.130])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eff9af26cfsm6588286f8f.14.2026.12.22.07.12.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 07:12:43 -0800 (PST)
+Date: Tue, 22 Dec 2026 16:12:41 +0100
+From: Petr Mladek <pmladek@suse.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: sashiko-reviews@lists.linux.dev,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
+	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
+	Breno Leitao <leitao@debian.org>,
+	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
+Subject: Re: [PATCH v9 10/18] printk: Don't filter sysrq output below the
+ global loglevel
+Message-ID: <ayqTaZGb7-2PDnak@pathway.suse.cz>
+References: <cover.1796617059.git.chris@chrisdown.name>
+ <2a96c255bb6d8f7faf326e03f4c258dc829bde45.1796617059.git.chris@chrisdown.name>
+ <sashiko-outbox-253289@kernel.org>
+ <axtvtO-0BtVRlwSM@chrisdown.name>
+ <ayFl_q1Qxtd0Kpni@pathway.suse.cz>
+ <aylCxmcIEoGDbpRw@chrisdown.name>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -65,127 +111,37 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 03:03:24 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aylCxmcIEoGDbpRw@chrisdown.name>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] printk: force_minimum_loglevel breaks direct console_loglevel
-  overrides
-- [Low] printk: missing acquire/release ordering for
-  force_minimum_loglevel
---
+On Mon 2026-12-21 15:16:22, Chris Down wrote:
+> Hi Petr,
+> 
+> Petr Mladek writes:
+> >Feel free to ignore this for now. It is an existing problem and we
+> >could handle it separately.
+> 
+> Ok, I'll leave that out of v10 and send it separately.
+> 
+> >It would be nice to do have one function which will give the answer
+> >whether the message will be emitted or not so that we could all it
+> >in both printk_get_next_message() and printk_delay().
+> >
+> >suppress_message_printing() is a good candidate
+> 
+> Sounds good, and passing the console for patch 4 gets us most of the way
+> there.
+> 
+> >By other words, I do not resist on this. Feel free to ignore
+> >r.info->flags in printk_delay() in this patchset. printk_delay()
+> >is rarely used. We could fix it later.
+> 
+> With the above it's only a few lines for printk_delay() to pass
+> LOG_IGNORE_PER_CON while a sysrq handler runs, so I'll keep that much if
+> that sounds ok with you.
 
-commit b44ed61ca3d942083cbaa1ce5ba15b564976b244
-Author: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Yup, it sounds ok to me :-)
 
-printk: replace saved_console_loglevel with force_minimum_loglevel
-
-This commit replaces saved_console_loglevel with a force_minimum_loglevel
-flag so SYSLOG_ACTION_CONSOLE_OFF/ON no longer overwrites console_loglevel
-updates made via /proc/sys/kernel/printk, console_verbose(), or SysRq.
-
-> diff --git a/kernel/printk/printk.c b/kernel/printk/printk.c
-> index 5dbcf8a9909bb..23e3ab1cd98f1 100644
-> --- a/kernel/printk/printk.c
-> +++ b/kernel/printk/printk.c
-> @@ -1284,9 +1284,27 @@ module_param(ignore_loglevel, bool, S_IRUGO | S_IW=
-USR);
->  MODULE_PARM_DESC(ignore_loglevel,
->  		 "ignore loglevel setting (prints all kernel messages to the console)"=
-);
-> =20
-> +static bool __read_mostly force_minimum_loglevel;
-> +
-> +static void clear_force_minimum_loglevel(void)
-> +{
-> +	force_minimum_loglevel =3D false;
-> +}
-> +
->  static bool suppress_message_printing(int level)
->  {
-> -	return (level >=3D console_loglevel && !ignore_loglevel);
-> +	int check_console_loglevel;
-> +
-> +	/* ignore_loglevel has historically the highest priority */
-> +	if (unlikely(ignore_loglevel))
-> +		return false;
-> +
-> +	if (unlikely(force_minimum_loglevel))
-> +		check_console_loglevel =3D minimum_console_loglevel;
-> +	else
-> +		check_console_loglevel =3D console_loglevel;
-> +
-> +	return level >=3D check_console_loglevel;
->  }
-
-[Severity: Medium]
-Does unconditionally substituting minimum_console_loglevel when
-force_minimum_loglevel is set break kernel callers that temporarily override
-console_loglevel directly?
-
-In kernel/debug/kdb/kdb_io.c, vkdb_printf() writes kdb_buffer to consoles
-via kdb_msg_write() and then temporarily sets console_loglevel to
-CONSOLE_LOGLEVEL_SILENT before calling printk() so the message is logged
-without being printed a second time.  While SYSLOG_ACTION_CONSOLE_OFF is
-active (with default minimum_console_loglevel of 1),
-suppress_message_printing() ignores CONSOLE_LOGLEVEL_SILENT, so KERN_EMERG
-messages such as kdb_show_stack() calling show_stack() with KERN_EMERG are
-printed to consoles twice.
-
-Similarly, uv_nmi_dump_state() in arch/x86/platform/uv/uv_nmi.c temporarily
-raises console_loglevel to uv_nmi_loglevel to dump CPU state, which is now
-silently suppressed on consoles while force_minimum_loglevel is true.
-Because set_console_loglevel_force() permanently clears
-force_minimum_loglevel, save/override/restore callers cannot switch to it
-without canceling SYSLOG_ACTION_CONSOLE_OFF.
-
-[ ... ]
-
-> @@ -2769,10 +2818,24 @@ MODULE_PARM_DESC(console_suspend, "suspend consol=
-e during suspend"
-> =20
->  static bool printk_console_no_auto_verbose;
-> =20
-> +/**
-> + * set_console_loglevel_force - update console_loglevel and clear overri=
-des
-> + * @level: new console_loglevel value
-> + *
-> + * Update console_loglevel and clear any temporary loglevel override
-> + * (such as SYSLOG_ACTION_CONSOLE_OFF) so @level takes effect immediatel=
-y.
-> + * Note that ignore_loglevel still takes precedence.
-> + */
-> +void set_console_loglevel_force(int level)
-> +{
-> +	console_loglevel =3D level;
-> +	clear_force_minimum_loglevel();
-> +}
-
-[Severity: Low]
-Does clearing force_minimum_loglevel without release/acquire ordering allow
-suppress_message_printing() to read a stale console_loglevel on
-weakly-ordered architectures?
-
-CPU0                                    CPU1
-set_console_loglevel_force(2)
-  console_loglevel =3D 2
-  force_minimum_loglevel =3D false
-                                        suppress_message_printing(level)
-                                          reads force_minimum_loglevel (fal=
-se)
-                                          reads console_loglevel (stale 7)
-                                            <-- emits level 2..6 messages
-
-Both set_console_loglevel_force() and printk_sysctl_set_loglvl() write
-console_loglevel before clearing force_minimum_loglevel.  Even with the
-READ_ONCE()/WRITE_ONCE() conversions in commit "printk: use
-READ_ONCE()/WRITE_ONCE() for console loglevel", CPU store/load reordering
-can expose force_minimum_loglevel =3D=3D false alongside the pre-update
-console_loglevel and misfilter a concurrent message.  Pairing
-smp_store_release() in clear_force_minimum_loglevel() with
-smp_load_acquire() in suppress_message_printing() would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222025117.1129=
-131-1-xuanqiang.luo@linux.dev?part=3D1
+Best Regards,
+Petr
