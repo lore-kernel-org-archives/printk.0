@@ -1,96 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797960579;
-	b=eY9AoDLnvEpNGvtro7QvxD7pLEHbz13QcmBh6ZgJy0yfBMFq3lAm5LBgg1543GHxg/JV
-	 pACPIRlLX04GSTvVt8AbJi2LO24/FWIKSedbzba4VSyB18P1hL/B9OlWNcfkCPCSZekCe
-	 aWvbaygzHGlnKxglvmixShTIuUby2P3NBXhLFcHTNS6Jq+kqXTVhK0yvHycxMfWBaYfJc
-	 iGZ5aRmieexYn2vjYGDVHjdS5SrZ+TWj1xDFzlplG6WFe5wIRNYtoQJEQGlmr8kEa58AH
-	 NZZScgTfp+bcf3CvtSltbCYyMrvkCfVFCvy4v8efLcRwdJRMWq2suNwoOvXW1eqwpEg==
+	t=1797963697;
+	b=g9jKFWpm/RhcVVLSIati1+9vdJ1GH96xZMCYwlySlQapPZEmMx24R8mIOArmpAbmiPcc
+	 krr7O5fJDwkjLjd+wKWeoinoSJ0EPCsTOCKdH9ou5+74zQKYgPifBoNz3rIyH/OvEw9EO
+	 pFMYr7t9h0poN+Sp2QtLtqYX9OTKDOAmQsOjnZryhb2HYN762nP5hv+mt8uOYx523tVGv
+	 2czNx2zQfSdhSVhtxJ3X0usWXQqodgJwvmB8/RazARW5idD8VDDZwGxV1KXZYL753Yr/z
+	 Z5dWspQjzE9aVFwR4n6sCIQ4nsuHbQCCuXq+R4MesOw3jWL7XA2wirRRfXajNkKa+mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797960579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797963697;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=FVmSbPhe05hDY4Z6n8De2unPlOQSG9DfNi/WlM9Ragg=;
-	b=Q8NRetYQkgMIlw7qGpWX2QRD3+wiodaoS7Re2SDhQafFckPv+xqM8TvyMVZMKiVLNpk0
-	 l0GOHnVxTIf0et+3pV2vaQ09Yfy6qLF8gYohRBcbj8NTr0dJf26Nyti1M+basiuqV6WFL
-	 VbZVoMzX0QAJ+Ti5aWpWt6hg9hfH2+FHMj5aIebq2XX7ngdRJQk0jalIvgGY+ZrV3Ny1D
-	 k2Zw6n1kIRcM7eONzu4SZg46/jrwk0c14s2MDNqJPUBXV7ibk0AoQTETK86dIKQjR00hJ
-	 DQk+gMLDVcln74g1aFaKgaV49jxfmsCM9zL5dtSaeobCcAu0XD6BHr8bgdKokFZ+Sbw==
+	 Received:X-Forwarded-Encrypted:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=0tH5PtVwi5YhWcXA9xG8uLYpBxJeqLBM/Pvs2v75MKI=;
+	b=G7eQTW1BUC+yG05D+6/yaheyzM/KXJsWw2x+ZqyexQzv8jp7GoMs77tIc3opJf93ulVo
+	 IKUjAMbQXYCmJw9Wks3ggInSGYDFTB0Hb5fs7nF+cRYDrGY0VPAW/YRY7JZR00/0DWDZe
+	 uAMpURBHEKMU06IQABTt2d5wYvRGtShNZOq1UMYdiv3OLNXE0CQ9q20ZoAusdqwnPfBXJ
+	 9EYaWcN8oxqF0VEWDK9LbDhR7ujNVygnzM05tIyp0TBvled+3IK46jKFBixrEw3BQE5O6
+	 1u6WqiVNLzy2oziewI7xTWhoXxS495UkBNF0cUIabaNv/Dg/uQs4GSQNbMm7Vqwe37A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EkvPJdlM;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=none header.from=linux-foundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=XJHToCas;
+	arc=none smtp.remote-ip=209.85.218.54
+Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15370606A31A
-	for <printk@lists.linux.dev>; Tue, 22 Dec 2026 17:29:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15370606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AC50606A333
+	for <printk@lists.linux.dev>; Tue, 22 Dec 2026 18:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AC50606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux-foundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=EkvPJdlM
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4efb90d8790so667080f8f.0
-        for <printk@lists.linux.dev>; Tue, 22 Dec 2026 09:29:38 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=google header.b=XJHToCas
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5588e01920so235260466b.0
+        for <printk@lists.linux.dev>; Tue, 22 Dec 2026 10:21:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797960577; x=1798565377; darn=lists.linux.dev;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+        d=linux-foundation.org; s=google; t=1797963695; x=1798568495; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FVmSbPhe05hDY4Z6n8De2unPlOQSG9DfNi/WlM9Ragg=;
-        b=EkvPJdlMd8MVZh4oPIVKbbEPnKIstN0qQ0ZI+kNEuTtCZY0DXtLyIqNSYP6oyB1YU5
-         ERsbuSyRq3pZc1/nn8TkCfwl3nry/QfEcEPD2UIZXlLMdd0iqWOdAHSnnqcKf9yXkExR
-         5IrucR+VA3bXbYGHx6pgqebVrw09P7jED/PrA/2po3RED6gUZ9JLWMrKZZznSJBk8OLJ
-         hm5HP11GCMF6SVQuwJgxPUw4G/L6xSWWvADQR/DZlT5Tp9UKAqgKbLskhEgWP+faawyj
-         9cxJLxgh+dAsHMHQsZlaClOZw18Hwwqiv4IRecSh7SSF/mbqFrI9960R57VIKlPvqfL1
-         vKog==
+        bh=0tH5PtVwi5YhWcXA9xG8uLYpBxJeqLBM/Pvs2v75MKI=;
+        b=XJHToCasI4x8je6Wj+KlGL7r1nezNo6nOhALvqBC2mc84OstKGYH5bFdYtp1kYGjwa
+         TZweHyv58RseLrV1iLWRQp67fgqwNuWobx2ctryrksssKqnTZaX31QlSY7qJO38+qei5
+         nnYUANTZvtyCeaqp/ZeUVfUoFCZPJDRJfVimc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960577; x=1798565377;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FVmSbPhe05hDY4Z6n8De2unPlOQSG9DfNi/WlM9Ragg=;
-        b=jRChwUn2Mh0G3Z1OgkM9UmrrgOmb7FaKEGLlvPyIQ9VtMyeG7FaCy+VMQrIxNmuiqH
-         Tv6I+2LjUFodiMjnc2u6111UFth1TABe4F3swnw+gPG/Ghq7BDY5RsUlgoagZkl3TT/Z
-         4co3I/UcxxC41e2Ea+tdzku6zK+VIVmJg1eM+dtNGg0nowuwag8bKhg1JXVQSJjtT5ln
-         b7J2cj5+ubipsaWuTohtckBTQyeH3Kc1veXURFWg5LtbNgO84ur9kxB1G0a4gHL/BfZa
-         e/N999puJjG68CEDl5KwhtRmhqcEklLuJsfHAByKzGJ31cTPlyAeHFMUIhc3+gC76dmn
-         h7tQ==
-X-Forwarded-Encrypted: i=1; AL+hErG98UOy8PRK46C1HU+swHqZuS3thfoRHU6x2CFum9BqANXq0DH0T2JL9T4p32YD4gRKw3MFNho=@lists.linux.dev
-X-Gm-Message-State: AB4q+uG5EHiEmslr6M7s77ry+WDbAS5Fhb+fGPO/ZJ1XcIUI6VAGQHCE
-	K18dERztTukwjTnMFgoKLPy6WJFMhoTTBgS5hUZuJoqR8PHLqb0OLnME+UdfW3liaYk=
-X-Gm-Gg: AZFdTZcDYdHtwClk2Vq/rgNlIdTAs/5UlmR1MY7Q+y8Cwj/mXOVWbNXcqbWl96RsyV4
-	2Dgs05/JZo9rdeImqT10BntQJnIR+AmWOxrgo+XgbgNLermig+ZcQ6Y0CK68LD1TRAhCWaTGMN5
-	sAvmkL+q+WeW39vvaAUp9BKgP15bazaypkga2NuArWCAC8L01vNUd3iJEj9SzhPURXpv3r5s1aC
-	ih9fWuO+1d4hXL3mihA+B6KIRqxTOzWlKQMEyLv3jmfgXInts7SjC5gGj6+OllAjfCr7Gdtlpau
-	FWMFml8tFk9Gu3LRw2fR2xmosGV+z6fEfPVrRoE/Wjhk2oES1/s/IbH1nT7qCPZvzwu5JbqFMiz
-	pSewl6Lbe7nba9WmqUZfNgIzO8g53L+7ydxUBRCtFoCkykr2bJTCdnYVJAg1ltuJxHicqyasmfA
-	W7tAoz4HEZTVydK1aM/IPpiI+nmJ1YcCaoN4UKihlsKaBAmYHspo0YHFToiyZJ5J0t1EKMph2dV
-	SJcNOE6lMipTGKVJ/Ri+Ti/Wj4s5Boep2RftlTq9KTTbAblrqRQcW2H6QZOENeWPIiTgU1isLDK
-	6DmfKSkidoGdSgzGBoEDPvwvwEZCDTPNMchQs1aW0SLXlYQF+2n3
-X-Received: by 2002:a05:6000:288b:b0:4f1:382e:8708 with SMTP id ffacd0b85a97d-4f1382e8a30mr3268121f8f.51.1797960577426;
-        Tue, 22 Dec 2026 09:29:37 -0800 (PST)
-Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa57fd65sm5884777f8f.45.2026.12.22.09.29.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:29:37 -0800 (PST)
-Date: Tue, 22 Dec 2026 18:29:34 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: John Ogness <john.ogness@linutronix.de>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Petr Mladek <pmladek@suse.com>, printk@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [GIT PULL] printk for 7.5
-Message-ID: <ayqzfj2Z0jcme4Y4@pathway.suse.cz>
+        d=1e100.net; s=20260707; t=1797963695; x=1798568495;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=0tH5PtVwi5YhWcXA9xG8uLYpBxJeqLBM/Pvs2v75MKI=;
+        b=uv7GevjxD9Q3TIIg8VUMGJvJUINsLrOI4/oKsoCFKEiBzYouJ/9NwLFUiq3L9NuX+g
+         LMdXUvI7VGdAL6H+aObcTtYb1ObvtO5d4/Sr4e93vsvEIgwdEHCnWyU5hkg319rVmo3Y
+         gSjoJivO23xz5RDJHH0eGASbEC/vyZeCUsa7n2o8ITUl3qa/cttetSSW2/20CCRK21Eg
+         bSPeSILmzjSjI2BqjWj7rW08Sb2BGoZJLb2KPW4kAVDuVtyU+uPpnD8v/XygxENbTeCl
+         xo6ZA1yXimmxM6H0WY4zyC1LCTsjHu6HdA5AhqUpytrMVJ3Tu3uduBEJ1xcAZmZ31rZD
+         4CMA==
+X-Forwarded-Encrypted: i=1; AL+hErFWkMkmIEk+/upMGb1g1fYZa8LHsFj0OY6hrn/lNplc0kK5z1l/+eNHiA8BOGIoN9bS8oywxYA=@lists.linux.dev
+X-Gm-Message-State: AB4q+uEd97i7ZtajGWCeTRU4vW7EzP0T9pVMKlALPZbQW5KIjuIB/sWk
+	q6cg/8iifY+67AcjF8xnGsEQJ9/xy5EhLyyyMXTQhQrE4tkcBBBDH/5uWZFZKfgk9m7dNheI72V
+	dwUjvGZk=
+X-Gm-Gg: AZFdTZd0+g46bdosmtgpXP38jXJgWbF0CF6rFC3sZQcwZ8CFgLHO9nLCx7yq2anbYKe
+	0jfwlpezfbBkgYBo5aHEqjPPGpqbzu2A4I1q3yVYOGm9+vUpWg8EnK5LL6+D9Laa+oJVkiWOClP
+	wlyqZbWYjnIiEBRQhHXCb1uKp/CJrnjnrcDJ9uMeZwbuQpzJibmkquwQ8BR/92x00kpcuQmODvp
+	KoZ0ib1H2GjhxUFkz4LmHSHpZ5ZtMbZbtbOuNCdQ/YUzXXoA4TE251nj2FymE1fa7FvhBOycas/
+	+ahA/LfnKQSe5z57xZs1pYftM3MAs5KxdYIbypAwC4iz0LtKdmfyBGOtPtd5jnm4Di/vzRC2Cb1
+	40IOdiW15sBP82A12pA0g1oWJj6E5FTEf0rg1QvT+H4KmQKp53FW0wEIEVsiOUcztLNmmV5znsT
+	rp3M+r9z9/0DDEO9Wzrm4Asu1l507rUH7FAsjgHVhhTNygZ3iYyvTTHUmS1mZnwx1+E9PZfSnQM
+	8gR23g4GOG/HxPZXo96ibImRexYzjg77Z2qhj1gcPmCQTNyXGYheq/Zr3tq4Bt5N4fCerUyq7Sf
+	IuFZ9OKT7fU08+PeiT9LMRZRA+kuL2lXr3xGgWg2pllVZXDj4ml25WR8FYCcQYBUZgsHja8nmA/
+	Ie/QWRi6h6nJOYwSrE/udd+OV
+X-Received: by 2002:a17:907:968f:b0:c59:a384:f0cc with SMTP id a640c23a62f3a-c59e13544e2mr301295766b.22.1797963694831;
+        Tue, 22 Dec 2026 10:21:34 -0800 (PST)
+Received: from mail-ej1-f52.google.com (mail-ej1-f52.google.com. [209.85.218.52])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d15ff4d300sm1656600a12.32.2026.12.22.10.21.33
+        for <printk@lists.linux.dev>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 10:21:34 -0800 (PST)
+Received: by mail-ej1-f52.google.com with SMTP id a640c23a62f3a-c56bf0629c1so235897266b.1
+        for <printk@lists.linux.dev>; Tue, 22 Dec 2026 10:21:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHHXw5ShmUg0ayIS1Nqlg1TNL9SyORVYyRP4irx3kwW95n7CBdu/Sq/DLRryq8njlIydx9uVKg=@lists.linux.dev
+X-Received: by 2002:a17:907:7d11:b0:c55:96c1:b1ec with SMTP id
+ a640c23a62f3a-c59e12c22b5mr287653166b.16.1797963693341; Tue, 22 Dec 2026
+ 10:21:33 -0800 (PST)
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -100,70 +94,34 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <ayqzfj2Z0jcme4Y4@pathway.suse.cz>
+In-Reply-To: <ayqzfj2Z0jcme4Y4@pathway.suse.cz>
+From: Linus Torvalds <torvalds@linux-foundation.org>
+Date: Tue, 22 Dec 2026 10:21:16 -0800
+X-Gmail-Original-Message-ID: <CAHk-=wgOs=mO_zSA3PH9sgFwh1jmw=Xn=wkjOpd=R3o0=d6jtA@mail.gmail.com>
+X-Gm-Features: Aa3M54otkJm7iQX2jhverUYGj84-UteTAZ_DhJ3sbvITdk7CA-UWwwClQ0KlEw4
+Message-ID: <CAHk-=wgOs=mO_zSA3PH9sgFwh1jmw=Xn=wkjOpd=R3o0=d6jtA@mail.gmail.com>
+Subject: Re: [GIT PULL] printk for 7.5
+To: Petr Mladek <pmladek@suse.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: John Ogness <john.ogness@linutronix.de>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Peter Zijlstra <peterz@infradead.org>, printk@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Linus,
+On Tue, 22 Dec 2026 at 09:29, Petr Mladek <pmladek@suse.com> wrote:
+>
+> - Print hashed pointers when symbol names can't be found
 
-please pull the latest printk changes from
+This seems broken.
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/printk/linux.git tags/printk-for-7.5
+There's a reason we print symbols as hex: not doing it breask oops reports.
 
-================================================================
+The whole - and pretty much only - point of '%pS' and friends is for
+debugging. No normal messages should have them. So trying to hash them
+looks like complete bogosity to me.
 
-- Print hashed pointers when symbol names can't be found
+I'm dropping this pull request as nonsense until further explanation.
 
-- Preserve the sign of seconds in %ptSp
-
-- Prevent infinite spinning for nbcon context under port lock
-
-- Print irqtrace events in emergency section only from lockdep
-
-- Do not skip entries on page border in printk index
-
-- Code and documentation cleanup
-
-----------------------------------------------------------------
-Avi Weiss (1):
-      printk: Fix skipped entries after index iterator restart
-
-Breno Leitao (1):
-      lockdep: Move the emergency section out of print_irqtrace_events()
-
-Chris Down (2):
-      docs: filesystems: proc: Document the nbcon flag in /proc/consoles
-      docs: filesystems: proc: Clarify the p flag in /proc/consoles
-
-Eliav Farber (1):
-      serial: core: Don't spin for nbcon ownership with the port lock held
-
-Hungyu Lin (1):
-      lib/vsprintf: Preserve the sign of seconds in %ptSp
-
-Nguyen Ngoc Thang (1):
-      printk: annotate the intentional data race on the data block id
-
-Petr Mladek (2):
-      Merge branch 'for-7.5-vsprintf-kallsyms' into for-linus
-      Merge branch 'for-7.5-uart-lock-fix' into for-linus
-
-Safocl Stollmannovic (1):
-      printk: fix duplicate extern declarations
-
-Sebastian Andrzej Siewior (2):
-      vsprintf: Don't leak pointers for %ps without KALLSYMS enabled
-      kallsyms: Don't leak pointers for unresolved symbols
-
-Zhu Jun (1):
-      printk: ringbuffer: Annotate speculative record reads
-
- Documentation/filesystems/proc.rst |  7 ++++---
- include/linux/printk.h             |  6 +++---
- include/linux/serial_core.h        | 38 ++++++++++++++++++++++++--------------
- kernel/kallsyms.c                  |  2 +-
- kernel/locking/lockdep.c           |  9 ++++-----
- kernel/printk/index.c              |  2 +-
- kernel/printk/printk_ringbuffer.c  | 28 ++++++++++++++++++----------
- lib/tests/printf_kunit.c           | 15 +++++++++++++++
- lib/vsprintf.c                     | 11 +++++++++--
- 9 files changed, 79 insertions(+), 39 deletions(-)
+             Linus
