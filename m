@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798047644;
-	b=2t6mmOatU+vzmjEptj3+t06aWsYuIbbf1LCcZ/7KahWjkD8l7wF9+jd1CKuop8rr+b1b
-	 LA7HjwOOU91Bsa7+ooLxh3oYWO592IUaJdTBhq/XeL+hKIARVrz/byELgyUCp5hEVvkmI
-	 uN6TvqJTtHpJBe5MpF2exmEp/ojlrA4Dqx7Om+hUvPHlEeSaJp6BbzYTIa3Od2cWx7nVh
-	 hj1PdRMNhatIJ6t7TzhuV+C6KHdf/qsv6zOZHUk9ev7dY0z9MqWGiRCP3XAph5dmIzI9N
-	 rxbU+DSepo+1QjAYEgvUZokAwswLICgHWZnjmVnwZA6aMn9EDKnRaZlthrT9WI54AUA==
+	t=1798048351;
+	b=Gx/LxqSaY+uXIgYmc52aBXX3O11i1+HmBPEPfj/YNRPAUm9Nl1edWE5FGUExEyzZLPS3
+	 ZIRBkP4oRpIePTqpVUQ/AhqaFn6xlet5z+URmztiA5sob3e7Lw83gSBSwyHvO/tSe+FDk
+	 SiEwhJ9c7KWLZDNSiLelUNNpzd4o6/eW6nwNXvdYCj4aAwZUrSl+jLlPDHapZEKeQFVvP
+	 h3bOz3SrcNizOyNZvIT63KUOWuchPqr18DkfuqlTwRuQKYEn7BlbIA0d68R0QIp5eir/k
+	 XntlsHdGMWWPcVA0CrRiMsms6mmYI+wCfesTT03bYP1NxBpCua4p7GLrthmhp0wnzJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798047644;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798048351;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=HQXXFrThmZxliD8IOsaPNsWif7D6E1vBWEpWpZOdIC4=;
-	b=HxNJiXWFtokdyBW8Ru4dWD21qPx42TIxeFlj0kvZ/Ru5Z4Ji0AKpfrD4o2l8dx+lLic0
-	 Njbc1fPhk/XoVZfXJXDkr/dzgaWFtj4BmTPn/d0WW7VUdlk4Egdw3kyW7xwAWk/j/npKU
-	 30dME2bV14I36fVCJRL8uku2yiPbfITo2Gsx4ovNu1BRJQxA8YUmXt0gdkUUuGZ6BuR8C
-	 I5ricraGIm7ASQHT97KOyHp6feK7IGSnJz1ET2jxszavB+ytc9gFp5hKz9jSXVdG4G848
-	 Bn2rzjkKMrxVsvHtn0KLJOaD1mrPss8ZpoPejokDfybtwhXoTOvHd+9aOa7ZSJzeiiA==
+	bh=e49fu7t0ObDlO530Hxk6C7J6rtwuvU2/lbaHMpAw78U=;
+	b=DDcgP8zxZ76GYsFmyXjZMMjWg+QpmKQOw0JYCPK54XL1j+3beyvLYvIzwAryJs7UsfFR
+	 nbfbmov8InEKMC1XszTu12Aeqxxzo7Q8OyZYQtIXJv0Z5CGV2qC1MvHMwLspvzmA0lGLv
+	 skzFYfZZMrQHJf/pvhyLG80CvuDB+yoXr0/kXQwQ0JQd6qvfaem45gCd4zu+jFVuyVixX
+	 NwZZArt+jtW8CsnAG4sp3zG2fIckYgyNzIIcFwzOID6pEX1AqgG5KflvGuIGZKHYa4Cg8
+	 HKN4/PV8u1KkTgZ+OHYi3Fusub0/XiPrd7NSd7bMok5OqOH2KqIPoA+wglbfPDxjnFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IdvEjx8A;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=b45EanYd;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4332E606A31A
-	for <printk@lists.linux.dev>; Wed, 23 Dec 2026 17:40:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4332E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 836E7606A31A
+	for <printk@lists.linux.dev>; Wed, 23 Dec 2026 17:52:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 836E7606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IdvEjx8A
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4eb2bb4c578so1596445f8f.0
-        for <printk@lists.linux.dev>; Wed, 23 Dec 2026 09:40:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=b45EanYd
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so16745645e9.2
+        for <printk@lists.linux.dev>; Wed, 23 Dec 2026 09:52:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1798047642; x=1798652442; darn=lists.linux.dev;
+        d=suse.com; s=google; t=1798048350; x=1798653150; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HQXXFrThmZxliD8IOsaPNsWif7D6E1vBWEpWpZOdIC4=;
-        b=IdvEjx8ADFFtBBnzCsdB3G0wCz6rTHjB4UeLQ3AQOPmh9HXiIEJ0Kf//CDAJENCW7Y
-         VOpig4UaapBjX0tJVXqUq1HDQE0NvOvSH4ZazufhNxKvWhlAsS7SkldjMP28faeeOIEo
-         vhQoI1twC/uvmNR7bZnE+V1Sj9fZU006uCSEfYDFqcDAhkiQdZwHR8fQqgLotE9h5ygx
-         wZbXkxWnCG46GBlNNSmOVrGl4ONncNJ4PM6C08s9S4Gs/7OZZtKldWGtaTFL2jRwbXjA
-         TDBe+NCcAe7e3qQajy2y9hcjf+yuMkDQF36yDU4B9GEi+/0NIWuSpKpPHH4B+JKlr65H
-         BCLA==
+        bh=e49fu7t0ObDlO530Hxk6C7J6rtwuvU2/lbaHMpAw78U=;
+        b=b45EanYdx0N31KHO0RR4n6SK7VExDPUhsQ/D77d7Vtt6ez1joeo4WgbCS9aIR7wKFW
+         R4UUDID1IACKbh+s54WQ4JkQUjpK6tJzFT/woNDX9bnClU6Ez2Tva7kwkolE2h+3WHlg
+         W+oQkfGZ1svj71EUQCBt/mrajbZ6Q9KAeF361kOLRJAxbxtvakRFyTEF8iSC+MfsBzNY
+         ttqUwVeWVo0QnYqvXMCTs8yL5dZZOeCTdgE9LnlaUP6oEGp+4NCXb2iJelOsJg340o/K
+         vXkZPVzHKykV0E4nPT1FZ3fZ4lo1YTCz+2foHGfPRl0kjEQvGOf9DurqgMA8CvJ0InHw
+         42xw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798047642; x=1798652442;
+        d=1e100.net; s=20260707; t=1798048350; x=1798653150;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HQXXFrThmZxliD8IOsaPNsWif7D6E1vBWEpWpZOdIC4=;
-        b=KfYkdHRAAtHt8qdamgDlfef4Sf0UnpV++C1csuuaoPQj1FwZ6Lr0JdZfNGK8dxEbh+
-         v11JmpKSmtphwL/tF0E150GanVx7/e77c5ZXuua+NtqLGdU5ESCWgSySlfE5D35tJaJW
-         1iBwVbeEHjcPIuZx0ghflwYsPNI1T3iN0pNOoEl2bzoxz6hilgNpsMY1lZptJa7K44FD
-         lwj2LAtXbNCgfjO64YxWLcnB8e1k0vA5OecsTHtorMk0SK+L+8ReaWT9QWwuRSR6JKmO
-         BivHLubmKCENz5WzDndsiq9jHT0sYCTO5mdDj8e3e4Mp+JbnOvT17hu602OcMDxuSITA
-         vU/A==
-X-Forwarded-Encrypted: i=1; AL+hErEmNR+eJAQwLAxZeUBxAVGUQ8s87NJRx9L1l+h6pXeVgd7KXt6KvnBlPCiXWrG4rpB1Tm4viv4=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHK45JFXNp0QYM36egqYvhQExFJgfsyZezEfLKYbc23CK5TfWHn
-	mgzAOlANNMhYK5S98B6x5d4rPIPOlhwQu+rQCf5m3GH0ZiWeYh3UX0HkHERxz33IHjE=
-X-Gm-Gg: AZFdTZdmoZPZWRBDIG/y/gx/ONa421Jw4CQUapDCdvTBVJW2ETi0TVPxwDru2C8BPeZ
-	CgQKnlHFFwdQrhwop06crlEUMLhQpj6IjEfvyAk2aiaY0rMpe4zvW0gwXZfy7KKw63tGS5i4gGZ
-	Joj/IBSV/z6Py/K7mdU7bDFNQTIlDQk+AoZ3nDLCSRQd2N9xU8hNrKZ+mfJz+Bh+didcfIHsu22
-	xYQX0WVq+c5Xd+G+zNzSQmAcezcexHzwdmtFnWUmtXw2Zd17SKuliIfFcz0x+E4d5v8ICLDImil
-	BVjQBbttMWGEjozmDmaPQ1lvN+urLmHG7G+IYMgWjgTqj+vj2WKCeKiuzuIMnnC/bmU+OgnUJhn
-	D7+yisAToPufavCl/o0KDl58EItXr0lCYJXNlIXDnUw+33KuoK1G6Kybr7rS73wQYeWVq/QayrT
-	E0m7c6mHEQMuxWz3+7UlZvJBA0YGD7loO6DwtxLp29N+78N98aNUdF2YIKDZ2e3FHImLE8dFVj/
-	6BfSSF0CNpcrzHtJYVycDeS6gtCCQdzN8CM+CxFh9yJdW55PdObR8Dbmj0ZmidqA/Wzjf+qKClG
-	CSFZ1/7CNU24gR03cRmv0LUN9SDU5pPtAUzejvHKDV8solMrAYu7IENVzAhX9fRAqseJte2EJw=
+        bh=e49fu7t0ObDlO530Hxk6C7J6rtwuvU2/lbaHMpAw78U=;
+        b=Ab6cTRvzHuicdVBmepMyR9qhk8GSi6HSrBl2IXhcrm+dIXoEytpJm8Uk1cqHIdckfG
+         vYgWpEU80NgQ/nGyjnrMSGhO+n7GQ4Q2pnJe6+rHnuE0sAVK4krCPsEhFL6bgRbWkT6K
+         7ETi0cGBMg4rtPduo1v8u2JwM+SZAk/labu7OFsmJTJe6kNUn5r0317Ua+VbL68QAw4r
+         db7iQwUtvzOSsBOm0Mt+9MOl07hqTBgpZBORkOb+PezbfMKJyv2TMtQ87GQVdVKlfvys
+         yZemX0AvEi03wtFss7wHhExhPSHPKoYk/Yv7AcuHexj61xPhCAX4RrSr/mSvf8vTaAgw
+         GV5Q==
+X-Forwarded-Encrypted: i=1; AL+hErGSBzo45/7/RoKfxAb1ysk5wS0l0vreZRikEaosZ7kMuwUiiBNuHeBBS7fx24bFWkAvwjHNqYw=@lists.linux.dev
+X-Gm-Message-State: AB4q+uHDxqimarShwaaxziXIvKAMZo5RMG+6u045BamnrkihsV/QYuZO
+	7Spnm/7bmBOzVAokKhq+Pgn4xvXgOfpnH+jCREX4g1YFCrLGGb/HjKKhuvZDriduWME=
+X-Gm-Gg: AZFdTZf8vEAIk2jqnivZVoGifpTnn7cTmPbsXVe5mYGG67ma3zl0Fpwt/UHP/X+FCea
+	yE+vp3Z3MPdIlIif8+j7QnOEDFO3PvuRh6FeXckyDlJa8+0Aqsr8lZW96QzhrbQ5HAgLyCAIkv4
+	W9mdD71lVKK4UvqWfyx0AjC03Sce4R9EBE+w04HjxTcn1uLdgAWHzE6jiL+TAC/s/w7yrnUIDUn
+	l2HOPgFAjSFVpapiVdGsRZqYkpHtsSJM6mruoiK9VGtofR298rPRAasNbKTabvi9LArbOZ1+ERb
+	zwuYh+72347DpFRp1p3T8GVEdk5a+C+NspWhpVhwbEdiqbads2O7UnQDm54iglIohliYIM6p1Pt
+	IhDssW9KM51/0oRWBH+rt5XXM/ZyWtguOJx4iXHkTdKnjBfA+DK8rjl05gC33wDMgOynXoC2uMA
+	whKWs21I4tBcJSPwzabbs5j3VsqsfSUBNfBiB/dZBlkQxod2PklSeqbLeFw6p8HDohRvJ1VoDGc
+	p5G5G3TnDoI7I6v4vskfatuNiuOHm91a3o+bUaBH+DMGOC5e7p14B74Y2Y+OqAqmlBZKAnDOtRX
+	1CfozzznqpVWelOXyDB6ALPGGASaqISY1GGukR7FDFdBYIISL7/XiNAG6Q5vLdaR6VRZULyxCw=
 	=
-X-Received: by 2002:a05:6000:4203:b0:4c9:3c6e:1a0e with SMTP id ffacd0b85a97d-4f00e1d8551mr10850851f8f.50.1798047642502;
-        Wed, 23 Dec 2026 09:40:42 -0800 (PST)
+X-Received: by 2002:a05:600c:5246:b0:4bd:c0ee:2050 with SMTP id 5b1f17b1804b1-4bdcf8e35ffmr111010495e9.28.1798048349946;
+        Wed, 23 Dec 2026 09:52:29 -0800 (PST)
 Received: from pathway.suse.cz ([176.114.240.130])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm27672497f8f.58.2026.12.23.09.40.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm391245755e9.7.2026.12.23.09.52.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:40:42 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:40:39 +0100
+        Wed, 23 Dec 2026 09:52:29 -0800 (PST)
+Date: Wed, 23 Dec 2026 18:52:27 +0100
 From: Petr Mladek <pmladek@suse.com>
 To: Linus Torvalds <torvalds@linux-foundation.org>
 Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
@@ -91,12 +91,13 @@ Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
 	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
 	Peter Zijlstra <peterz@infradead.org>, printk@lists.linux.dev,
 	linux-kernel@vger.kernel.org, Kees Cook <kees@kernel.org>
-Subject: Re: [GIT PULL] printk for 7.5
-Message-ID: <aywHlyeD69f-XJBt@pathway.suse.cz>
+Subject: [GIT PULL] printk for 7.5 without the controversial changes
+Message-ID: <aywKW2RlP7DJ-Sdu@pathway.suse.cz>
 References: <ayqzfj2Z0jcme4Y4@pathway.suse.cz>
  <CAHk-=wgOs=mO_zSA3PH9sgFwh1jmw=Xn=wkjOpd=R3o0=d6jtA@mail.gmail.com>
  <ayvkYvMHUaXayMX8@pathway.suse.cz>
  <CAHk-=wji=o8Sbx+JgFa+yjBAT+9uPttJFYE3OE9zvUW7hzrmnw@mail.gmail.com>
+ <aywHlyeD69f-XJBt@pathway.suse.cz>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -108,53 +109,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAHk-=wji=o8Sbx+JgFa+yjBAT+9uPttJFYE3OE9zvUW7hzrmnw@mail.gmail.com>
+In-Reply-To: <aywHlyeD69f-XJBt@pathway.suse.cz>
 
-On Wed 2026-12-23 08:15:22, Linus Torvalds wrote:
-> On Wed, 23 Dec 2026 at 07:13, Petr Mladek <pmladek@suse.com> wrote:
-> >
-> > In reality, I see '%pS' and frieds used at nearly 800 locations, see
-> 
-> That may be the case, but I am *not* willing to complketely break
-> basic debugging infrastructure. No way.
-> 
-> > Note that the hashing still can be disabled by
-> > "no_hash_pointers" or "hash_pointers=never" parameters.
-> 
-> Totally irrelevant.  By the time the oops happens, it's too late.
-> 
-> This is non-negotiable. Oops output DOES NOT GET HASHED.
-> 
-> Distros already limit visibility into dmesg etc and doing other stupid
-> things, we're not making this even worse for some bogus reason that
-> isn't even relevant.
-> 
-> KASLR is purely to make  remote attacks harder. Anybody who thinks
-> KASLR is relevant on a local system is very mistaken.
-> 
-> This "hash pointers in error output" is pure security theater and it
-> makes problems harder to debug.
+Hi Linus,
 
-I am going to create a pull request without these controversial
-changes. Let's sort them separately the next year.
+please pull the latest printk changes, without the controversial
+vsprintf-kallsyms topic branch, from
 
-As I already wrote, I am not familiar with the various attack vectors.
-I just think that it is not that black a white. We introduced the
-hashed pointers for a reason and I think that the kernel logging
-was one of them. I know that the read access is limited but
-there might be ways around it, for example, sniffing a netconsole
-commes to my mind.
+  git://git.kernel.org/pub/scm/linux/kernel/git/printk/linux.git tags/printk-for-7.5-without-vsprintf-kallsyms
 
-IMHO, systems without CONFIG_KALLSYMS are a special category.
-They might want to prevent printing addresses in non-critical
-situations where "normal" systems show symbol names. At least
-in some situations, e.g. via procfs or sysfs.
+================================================================
 
-The other situation when an address does not point to a symbol is
-questionable. The address is likely broken anyway so it need not
-harm when it gets printed.
+- Preserve the sign of seconds in %ptSp
 
-Let's revisit the idea the next year.
+- Prevent infinite spinning for nbcon context under port lock
 
-Best Regards,
-Petr
+- Print irqtrace events in emergency section only from lockdep
+
+- Do not skip entries on page border in printk index
+
+- Code and documentation cleanup
+
+----------------------------------------------------------------
+Avi Weiss (1):
+      printk: Fix skipped entries after index iterator restart
+
+Breno Leitao (1):
+      lockdep: Move the emergency section out of print_irqtrace_events()
+
+Chris Down (2):
+      docs: filesystems: proc: Document the nbcon flag in /proc/consoles
+      docs: filesystems: proc: Clarify the p flag in /proc/consoles
+
+Eliav Farber (1):
+      serial: core: Don't spin for nbcon ownership with the port lock held
+
+Hungyu Lin (1):
+      lib/vsprintf: Preserve the sign of seconds in %ptSp
+
+Nguyen Ngoc Thang (1):
+      printk: annotate the intentional data race on the data block id
+
+Petr Mladek (1):
+      Merge branch 'for-7.5-uart-lock-fix' into for-linus
+
+Safocl Stollmannovic (1):
+      printk: fix duplicate extern declarations
+
+Zhu Jun (1):
+      printk: ringbuffer: Annotate speculative record reads
+
+ Documentation/filesystems/proc.rst |  7 ++++---
+ include/linux/printk.h             |  6 +++---
+ include/linux/serial_core.h        | 38 ++++++++++++++++++++++++--------------
+ kernel/locking/lockdep.c           |  9 ++++-----
+ kernel/printk/index.c              |  2 +-
+ kernel/printk/printk_ringbuffer.c  | 28 ++++++++++++++++++----------
+ lib/tests/printf_kunit.c           | 15 +++++++++++++++
+ lib/vsprintf.c                     |  9 ++++++++-
+ 8 files changed, 77 insertions(+), 37 deletions(-)
