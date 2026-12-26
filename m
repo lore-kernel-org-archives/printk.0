@@ -1,103 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798287790;
-	b=uitQd5Lh0D6EhY28HFrkklschPcqELG57HZkwP8m5ZpoyhkkymkA/JuWn0YI+m8qyUDB
-	 rPqalbek8pV1MJCgln3rwEYUNu9Bd5mUAbRiZgw5U5834WhF29g/3wYgpeI8bS2z7RiZ+
-	 quDd850G8xtekXGu81NG8prGSZH+wpt+lAtwMHR6kjmzCIQxSGJVXzki9bv03N6IP8n1m
-	 t8xbZ6crO1HGCigWSsiSPHiGx9zRrbH35ite5QLqa97j0uMOYZqJWg/Ps3vQzeejWBHkN
-	 LtLnbFJum3kBCokYRSPj+trkxKArf0QqDnVZDw8o3veL9IuYmARdp28U1BP5g9L7fxQ==
+	t=1798313410;
+	b=4TKTfCotlfJ1pRuqQj/9Q456mzHLwhh2s6hZyO1ZA0IFYZOI7I3JRufcjpe7X7wgT6pJ
+	 Beq1nlwWss3SQDoVK39GNFcN1Mkj/RaiSH2pukPNEiqhZ/Z02Ncc6TAqfAuL4Yr0kWOPN
+	 Txhu4qN9KRW5TwTMWLbG0sYYrxw+eLCsI0cD9yrcD2WfPkFdQ0OmO0c4nvMG8UShf9V2I
+	 03mplocdbIu1uTI0WTFqJOLwcw9xXLwGBGqfsB2Iz8khTS0qCFdDxPPmto8mk6rqeUrZm
+	 AtKp5rGwsMkweL9GR2PC58Jv2nuZWPD/gOmgfV6Rhefh8mzyQ7Ca6YVhs+faUWupCcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798287790;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=+JZg7cQovzz6qSnKESps+deQNhhlylBen62HTL5M2/A=;
-	b=dAJjE68knLDGX/WsSCJlYSIBoyc9hSUyD8ooAOEe0DL/z0Hj3T2EN8Xhbq6dpl7bEebv
-	 e7lWZejGB0y710Q3HbwAJVReAx/ztadbmsLlBJwWzLjbXgdYTRW/At6Ob5398QytZRuG3
-	 94iOnqeLvVt12uBTI5t8MAAbaTNPkjLTGW/LF4md58gvYIJg8iGPeGHH2yxwFCDJOL/Wz
-	 5DkB9vpr+Ft0qPL+T4QTmRBo5dZIgbRcj1zSkRmy9AytU1r3YXDPqRU/69BruSsBNWkR8
-	 gSkUGnKz1G16uOd2dGrOwqsyfabyK9kEZbJCfxwnyVP6QaJMR9JjpuhnKfkAUQxz1nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798313410;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=1x5kdjNlE2OvvnVw2nik32kEbIvUAwwW0UrgwVJ0wEw=;
+	b=i5xRky4NiXg549mDEe7NKQs3ioVL4zmvDCAs6KAg3OKOBgGOSh17eo/qOfdd4mi4dDan
+	 eR9BfYnEsNQHSJKpgbnT2DsxHtrt7xoi1zl434Sju6CgNH2KlgjpsFhkCVfyC9N52u5jv
+	 44CEf1MKwrkdwnDf3557DLbvpcGIG0K2YfaEzQAhdkqBT2qJyKVO7h6lfFEEDmrlxiUn1
+	 tzp21Cm5zyyfWa8LGQH74y8DPhtFrCD88RCz5l/lMK0EzF31oapRNAWQfJ+ocefuf25oB
+	 v1aKzbis2slfK0EYVJLVGk38S+89DjrlnTCY8mPUFvu3gxDYv9LLSdBFowgalCxiz3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hPmvZkdS;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=blEwoiq2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=CAsLx+FN;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F398606A31F
-	for <printk@lists.linux.dev>; Sat, 26 Dec 2026 12:23:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F398606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE7D606A322
+	for <printk@lists.linux.dev>; Sat, 26 Dec 2026 19:30:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE7D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=hPmvZkdS
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so422255f8f.0
-        for <printk@lists.linux.dev>; Sat, 26 Dec 2026 04:23:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1798287789; x=1798892589; darn=lists.linux.dev;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=+JZg7cQovzz6qSnKESps+deQNhhlylBen62HTL5M2/A=;
-        b=hPmvZkdSDhRdCqe8llY5yq+Vfuk2ftm5jMP8IZotcIFKR+KrsXUochB6kDkKPG7PI5
-         wVE4U0WJSI8KB2Rf1O7eafb3qXUpx8vtb8eBXEYo4LrIymmLHU/80ZRg/FEkKqA+xZdp
-         kDEui62hr4Su0GPcWvP8sHUoOsObfblTHgNSE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798287789; x=1798892589;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+JZg7cQovzz6qSnKESps+deQNhhlylBen62HTL5M2/A=;
-        b=T1FNmj9FSFPsVBvStX3MSFw/y4tc42le9lKlvDXIOC0P8KzB4lS9xXYncFcvx6QW1Q
-         VxBpGJzWVD5H55i2cae0iobFYQE1icIE6LlzQFG73zsH2VAukTIAwOEe1SyDzp0zHGCB
-         5oikw9i8XUg7IX+DxyGtL/XVtvjpBj6XTwkNYrZIT7LFT2zg5J2tlmvq1VzKkH+LKlMO
-         7WXkaGLi/oVxzQUee/36v3TXkrfFbcGpegtiDYKrf3RYCdfVSIx0o56J6y1BfZYYaZ41
-         twpRQugzVhMW2dAx5ZHySTCD6JbziI5aU73lF3jHwz2+kfpclygMwJIJ1CI4b4v8xB8m
-         a2Rg==
-X-Forwarded-Encrypted: i=1; AL+hErEHZ1lhGfTipUVpDjk5e33tJGe8GkQR5/APPAHWUSy95zBwnkTuuud+wdRcRA9AfXXu6tJimZs=@lists.linux.dev
-X-Gm-Message-State: AB4q+uHU9GlWcmDo29e0sMohzx6BNrTBOJSs8fSZZl9PnB+dJBKVY+7t
-	AapiOIlpfr3sQt73tJ+aNwIa+POq2ZDozzb+H7fv+sCpik5xc7wjDeY0vr7RAsJKgrQ=
-X-Gm-Gg: AZFdTZdm5sNOLvvogieOOQ8Ti8YjxIHeJr7Q6S8U02isS5TUvJofRCFbrkOuzsG3Dxq
-	yzg8efIoH7To16yLECne3DfyzRGZ4neftkOLpiuZeWkFBmK9SIgA2/2IZhWNksA8IV+PACnflIs
-	l8Hx1HOlnQvkNitBPTSLOtNdrNrvf6Coq7NYkseD+Krv0rdMocrL5bs6w7Pib/QXmbLxbpod7Mf
-	LwV8UZs9oa2NuLhGXCorGYsdtXYkt9FBJ7FLCq4rLTFbqQL9I/nx55SVdZtErBxvEdXEFEEKD6o
-	CNWwPYrw1A/oiCu5n3o6XtYvrTVnVdfoiFTCt4u9MgWJqHlmRFETU923wOXK4ZlfaLHV3TUQk0P
-	IFFiQY52uP/d3Caa18kk7hLF14IeuBlveF2e4rWUZLJn4ZOOY45kNUVaKRIAT0eHWKjQPWyFAn9
-	dNCMSs+suj6viRp/6jH8ln6bcxXnhszwkFz+KYwRoxoF3BHBa0Er1vNpajFWql4/ToX2JVnoiiH
-	NBshzJ+1YjfkZdCPpzszlZYxaqFtqtS/vi+uMk8mXJxZEAVm0OdyQz8FPpQlqTi0uR3GgZq7Eh0
-	OcXyI033WnmDwuaJZ2zsBt4aSvu04nxqrDCeFC0uWrxWCHWDdiZD2C8QHB2STgMc56AMAZE21cI
-	EpFj++R1oddSsdyrfLBbshS50OxONt7+lk8RmeLRvb4wZ8gwibcOg7ha0xzpucWkZrhekoth6+J
-	+DEUChe/+rEABeVnssrCXkoa9J1F4RVwd3l75UXgnze2zzaWL3kRqhI4EDtj+MSjXtNQ26i5Ey7
-	X9VaQ5j
-X-Received: by 2002:a05:6000:2301:b0:4f1:502c:cf73 with SMTP id ffacd0b85a97d-4f1502cd1a1mr10522982f8f.0.1798287788833;
-        Sat, 26 Dec 2026 04:23:08 -0800 (PST)
-Received: from chrisdown.name ([2600:1900:0:4a04::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134463fdesm25402082f8f.18.2026.12.26.04.23.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 04:23:08 -0800 (PST)
-Date: Sat, 26 Dec 2026 12:23:03 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Petr Mladek <pmladek@suse.com>
-Cc: linux-kernel@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
-	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 00/18] printk: console: Per-console loglevels
-Message-ID: <ay-xpzxGZIHxrYce@chrisdown.name>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <ayKUJxABGgdCBE_8@pathway.suse.cz>
- <aylC1ISoM7C5ECnq@chrisdown.name>
- <ayqhaP_JnQ0W08Bs@pathway.suse.cz>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=blEwoiq2;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=CAsLx+FN
+From: John Ogness <john.ogness@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1798313408;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1x5kdjNlE2OvvnVw2nik32kEbIvUAwwW0UrgwVJ0wEw=;
+	b=blEwoiq2F8Va2TmnO2Vg41r5fVtR04nTJ3n+DhsWZXZkG8nRz3PvQX+0llRz0G0hH8BNa5
+	PfJCb25aIjHS1vLV4x1lDqj5vNu69NmmHJ42jN5yRnq0zosjRJalVBXPnpJwBl7mZ2bBkq
+	vSSX05MTqgWv5bZ93+1vIg4vaD9WrKbfcezalwb8TepvwNi47XQrWO1fkfoeQiNi2R1YNX
+	fDx9+IFiaIXqV2pxS56/Pc5gLNdwKqJpKqQ6HSA+EygYFkqW3b84bTZk2QtfGW5vc9zRp/
+	NzRYio1IJ/p7Xr4aST3mGVssqO+yIkl/bwkjRygr4qFKLhksmO78Q18dgolHnA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1798313408;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=1x5kdjNlE2OvvnVw2nik32kEbIvUAwwW0UrgwVJ0wEw=;
+	b=CAsLx+FNUcK61oJ6VJuuOlmStplPVFgOqKqLahXxO3dLpUvXZoX99iRLE74CXzS8c06nDg
+	qgGSY1sygDrVO8AQ==
+To: Josua Mayer <josua@solid-run.com>, Petr Mladek <pmladek@suse.com>,
+ Steven Rostedt <rostedt@goodmis.org>, Sergey Senozhatsky
+ <senozhatsky@chromium.org>
+Cc: Eliav Farber <farbere@amazon.com>, printk@lists.linux.dev, Josua Mayer
+ <josua@solid-run.com>
+Subject: Re: [PATCH RFC] printk: nbcon: Do not write the device context
+ while the console is owned
+In-Reply-To: <20261225-nbcon-device-ctxt-write-v1-1-557e404b65f5@solid-run.com>
+References: <20261225-nbcon-device-ctxt-write-v1-1-557e404b65f5@solid-run.com>
+Date: Sat, 26 Dec 2026 20:36:07 +0106
+Message-ID: <87mrpr7scg.fsf@jogness.linutronix.de>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -107,31 +74,127 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayqhaP_JnQ0W08Bs@pathway.suse.cz>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+Content-Type: text/plain
 
-Hi Petr,
+On 2026-12-25, Josua Mayer <josua@solid-run.com> wrote:
+> uart_port_lock() calls nbcon_device_try_acquire() in a loop until it owns
+> the console. Whether an attempt can succeed depends only on the ownership
+> state, and the context in con->nbcon_device_ctxt is used only when it
+> can. Yet each attempt starts by clearing that context, so a CPU waiting
+> for an owned console keeps storing to shared memory for nothing.
+>
+> On arm64 the context shares a cache line with con->nbcon_state (offsets
+> 176 and 160 of struct console), so these stores hit the line that the
+> owner needs for its atomic updates of the ownership state.
+>
+> On v7.4-rc7 this made console output crawl and ended in hard lockups on
+> LX2160A (16x Cortex-A72, no LSE atomics, PL011 at 921600 baud) booted
+> with keep_bootcon. In that setup printk callers emit records with
+> write_atomic() without taking the port lock, while systemd opens and
+> closes the console tty and spins in uart_port_lock().
+>
+> Instrumenting pl011_console_write_atomic() showed a write of 184
+> characters taking 973 ms, of which all 186 waits for the UART added up
+> to 2 ms. The write completed 1 us after the waiting CPU left the loop
+> to print a debug message. The remaining work in that function is
+> nbcon_enter_unsafe() and nbcon_exit_unsafe(), so the time is assumed to
+> be lost in their retry loops around nbcon_state_try_cmpxchg(). Without
+> LSE atomics that compare-and-exchange is an LL/SC sequence, which fails
+> whenever another CPU writes to the cache line in between.
+>
+> Read the ownership state first and write the context only when the
+> acquire can succeed. Return early when the console is owned or
+> requested, which are the cases in which nbcon_context_try_acquire()
+> fails for a context of NBCON_PRIO_NORMAL, so the outcome of an attempt
+> does not change.
+>
+> With this change alone the slow writes were gone, with the loop in
+> uart_port_lock() unchanged.
+>
+> Commit 41d49668ac99 ("serial: core: Don't spin for nbcon ownership with
+> the port lock held") fixes a different problem in the same loop, the
+> endless spin during a panic on another CPU, by dropping the port lock
+> between attempts. It still writes the context on every attempt, but at a
+> lower rate, and with it alone the slow writes did not show either.
+>
+> The analysis and this change were made with the help of an AI coding
+> assistant.
+>
+> Fixes: adf6f37d142e ("nbcon: Add API to acquire context for non-printing operations")
+> Signed-off-by: Josua Mayer <josua@solid-run.com>
+> ---
+> RFC because the problem no longer reproduces since commit 41d49668ac99
+> landed: 12 of 12 boots were clean with that commit and without this
+> patch, on a kernel with lockdep enabled, compared to 3 of 3 boots with
+> slow writes before. The attempts still write next to the ownership
+> state, and I expect the margin to be smaller without lock debugging,
+> which I have not tested.
+>
+> Based on v7.4, which does not contain commit 41d49668ac99 yet; the
+> patch applies unchanged on top of it.
+> ---
+>  kernel/printk/nbcon.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+>
+> diff --git a/kernel/printk/nbcon.c b/kernel/printk/nbcon.c
+> index 5f8afaca88665..4e35f125aee55 100644
+> --- a/kernel/printk/nbcon.c
+> +++ b/kernel/printk/nbcon.c
+> @@ -1882,9 +1882,19 @@ void nbcon_free(struct console *con)
+>  bool nbcon_device_try_acquire(struct console *con)
+>  {
+>  	struct nbcon_context *ctxt = &ACCESS_PRIVATE(con, nbcon_device_ctxt);
+> +	struct nbcon_state cur;
+>  
+>  	cant_migrate();
+>  
+> +	/*
+> +	 * Callers retry in a loop. Do not write to the cache line of the
+> +	 * ownership state while the console is owned, that can starve the
+> +	 * atomic state updates of the owner.
+> +	 */
+> +	nbcon_state_read(con, &cur);
+> +	if (cur.prio != NBCON_PRIO_NONE || cur.req_prio != NBCON_PRIO_NONE)
+> +		return false;
 
-Petr Mladek writes:
->Another solution might be setting the "ignore_loglevel" value. It
->should have the same effect. And it is just one setting so it would
->be easier to revert.
+I think this is a nice optimization, even if the issue has become less
+visible.
 
-The problem with ignore_loglevel is that it wins over everything else, so
-after an oops one can end up with dmesg -n and dmesg -D doing nothing until
-someone clears it as well. That would also hit people who don't use
-per-console loglevels at all, while ignore_per_console_loglevel doesn't
-change anything for them. So I'd prefer that one, if it's ok with you? Or
-maybe you have a different way in mind?
+I would recommend creating a helper function that covers both -EPERM
+cases of nbcon_context_try_acquire_direct(). The helper could be used by
+nbcon_context_try_acquire_direct() as well as this optimization. The
+optimization can be used by nbcon_kdb_try_acquire() and
+nbcon_braille_try_acquire() as well.
 
->But feel free to leave it for a later patchset. It will take
->some time until people start using the feature, ... And this
->probably won't be the only remaining problem.
+I am not sure how such a helper should named. Maybe:
 
-I'll send it separately on top of v10 then.
+bool nbcon_acquire_possible(struct nbcon_state *cur, enum nbcon_prio prio, bool is_reacquire)
+{
+	/*
+	 * Panic does not imply that the console is owned. However,
+	 * since all non-panic CPUs are stopped during panic(), it
+	 * is safer to have them avoid gaining console ownership.
+	 *
+	 * One exception is when kdb has locked for printing on this CPU.
+	 *
+	 * Second exception is a reacquire (and an unsafe takeover
+	 * has not previously occurred) then it is allowed to attempt
+	 * a direct acquire in panic. This gives console drivers an
+	 * opportunity to perform any necessary cleanup if they were
+	 * interrupted by the panic CPU while printing.
+	 */
+	if (panic_on_other_cpu() &&
+	    !kdb_printf_on_this_cpu() &&
+	    (!is_reacquire || cur->unsafe_takeover)) {
+		return false;
+	}
 
-Merry Christmas and Happy New Year to you too!
+	if (prio <= cur->prio || prio <= cur->req_prio)
+		return false;
 
-Chris
+	return true;
+}
+
+Thoughts?
+
+John Ogness
