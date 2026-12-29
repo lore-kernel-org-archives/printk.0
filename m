@@ -1,56 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548433;
-	b=b0KXFhd/nKiWtVjzQNU5xCaWD86YAGpULsECGOB4DAVVAWZTAcbU4+0bO+SSCvjff2wn
-	 oVLA5gZ5zdHc9SrGyr0NvJsG+5B5E6NyWDGduzYkdKqY8/bjjwVFGH43Na93XyR/gmBUx
-	 c+MS/1WW61GuCNJNaKPGtVsfHuhOneNPzBA9RfHpUSI4bjsURCliXWGXVbKTRXjnBB7fP
-	 AdmcQppQb07vQLbE3iw41JIOeQHSITWzVVe43ADZ6hYQZjbvbao/aA3+/BLYhxKQ7t4tn
-	 XtMZHw83o4/gtUQEpI+rkpq0qy9+nrVgZ/U+SgbW0cIZENQGhuITJUziElG0zY+qsgQ==
+	t=1798548752;
+	b=XO2wCpLlwsGF3MgXJ69vvqDb7vlSNmytO2YmLv3IWYDGSZLY9VkM5J1thJw4p5zE0INw
+	 P/0bItw3fLFKcLHbksOX5Rp9e2pceMX9Ue6Rtt3v40LjflRuy7UQ+ObRwHRQXLVEiMa2I
+	 qieMTQSBguWTVJRy4DQTGCVY3GD3RjQoF/ar1f3ak7Q2xkgoXT9ujLQaJ7rK25QL9e1dk
+	 q1s1OMuT/h201Ygwros7J+SdzFR1TCjR/Npqz+B1/DkOM8E/K4l0NEGvLjutDiX0sX//P
+	 YpTtKsGUL+/WktvDICP65+jL1tZ6r6H3WfAHcMB5Dy5TT7JoBZb+ounwSSGLzY9J0pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548433;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=RixpE+Wlo37wsnMqGsXr304lQs9YSt0Lcv2NfYkFtvI=;
-	b=y8unz0IvBKXnAuJ7OR99rKzndcMrEy2pEMSEctPiRJ+hkwUC4WLsAE9JBWgt32HhmCNw
-	 bjbh8EbY85RJfaNkwPzVrN5Sb1eyFTZ8eSaGjH1YUuoE5Aq5EeG3GMlveYz4k9Ee42pmI
-	 hyzr6Cejd88b/6kaon+lMn5aYtPJzMj/WU2WSMAjAwXHUEAaE2Gb+owm4mFN1efgJK7Hr
-	 TV5Cz8ghTl1gIrknTdclsKkX9X+x1a29LcbiuV2J99bOBF2gum6bywma2VXwrZ/g2Y1PD
-	 0rmJPIofdTEAj6HE3haDS278KyoHkKMSS2s/JWnVd6gkaTtSyd5FB6Yc/PbyLLZDg5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548752;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=j4kGNjS/nM3ty4X1ZE9L5SkW2IqDA/E2GCprjhl/E1w=;
+	b=MOmJ2tUlPn8hZgFIi11hS8qnlkzz98g9IqGWa9zf/xzqqXXwrh7cPmMy8XfNzL0z5mUg
+	 5ok6KmRfW/kya7VTJ7b4WxtA7Be1hGbnkVbFm6VDjxhvlN0m8TO1EptywA9m2zzq2fN2v
+	 3niEMOsdq+bD5zXsaMFalH9HMMUDEBXiiweWAGh/pnMk9rEF9JEQ4pGtsAyygYKE9BXBz
+	 4xyCD1ADSs4YKobxUV9dd39/U4wSi4tR9R+nlx7TJSNCjFw4sQs0bR9Btu6TSEl0zLxrV
+	 y5ei93uDIy+IgdBM1pSGs9kUbaP3v1ha3ub+LQBHNPmLhqV2tlgnvrUeF+4kTPi5hkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6a8BXHn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfmTM6Sg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB34606A31F;
-	Tue, 29 Dec 2026 12:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC269606A31F;
+	Tue, 29 Dec 2026 12:52:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6a8BXHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC191F000D9;
-	Tue, 29 Dec 2026 12:47:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VfmTM6Sg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2306C1F000D9;
+	Tue, 29 Dec 2026 12:52:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548433;
-	bh=RixpE+Wlo37wsnMqGsXr304lQs9YSt0Lcv2NfYkFtvI=;
-	h=From:To:Cc:Subject:Date;
-	b=d6a8BXHnpyLmBnU56JssYvtAIesaGxcrsCJraSY1jsXr8AO1/EV5jZuRJG8D3RgOC
-	 zHKY4FMhD9hEw54e1dBm1tQVMYkYRXRuGovVoFfjuJaCHvR6Ms8iICeAxPDBwNjlE7
-	 dmJAq2+zWDfz7teUOgg4enHyhIfrQScaEpDJmyyq6GjWWDdQgUOamqNoBAe53buJyt
-	 JCnrqGc1MFCXMkp6r3p4PD1yTL2dRZIkwyOOHY75/zoAgjdQxO7x77h4S3+gt6gqVo
-	 qRASLOaTZZCJYI+t3o+AZ/LpsW+C2uMzBnhpkn2WSP1q/r4FQvUBvhBEggJkwqobif
-	 ooyTpFcMMu+qw==
-From: Imre Kaloz <kaloz@kernel.org>
-To: Petr Mladek <pmladek@suse.com>,
-	John Ogness <john.ogness@linutronix.de>
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	printk@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] printk: Don't warn about the flush type on !PRINTK
-Date: Tue, 29 Dec 2026 13:47:09 +0100
-Message-ID: <20261229124709.22503-1-kaloz@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1798548752;
+	bh=j4kGNjS/nM3ty4X1ZE9L5SkW2IqDA/E2GCprjhl/E1w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VfmTM6Sg0lsJhnZRdgyAQy7Kg46iXA/8ZSozp9HlhWL1S8lTvfQBnE4X0x+uBWMmV
+	 qAlS3t3RbKT57LGiNxJvyQbKDwe38mLaPDyvB6ooOWDZ6SFX0QBLgo0ST6zoLy/3Xp
+	 aQKvXedNZvOJ7V7YZBsjdX1mnopwaU1D2ZZR8BBqtr+ZJeX+OgROGxAIKQ7j0FRmNZ
+	 HbyYqt7htRIRGDysFDb/LCyShmkeucPhR58uKjPpzBZ579QeyJl9qMT/Iknmn0YlID
+	 bHCzhUdT/U70a7j0Sgo/491mqa68kqq5b4SBDMANI5oY8qu6x2CFPx5zQ3RQp6DYD4
+	 VvzjRQHQow3gA==
+Message-ID: <sashiko-outbox-291542@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] printk: make the braille write path work without
+ CONFIG_PRINTK
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Imre Kaloz" <kaloz@kernel.org>, "Petr Mladek" <pmladek@suse.com>, "John
+ Ogness" <john.ogness@linutronix.de>
+Cc: "Steven Rostedt" <rostedt@goodmis.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Esben Haabendal" <esben@geanix.com>, "Samuel
+ Thibault" <samuel.thibault@ens-lyon.org>, printk@lists.linux.dev, linux-serial@vger.kernel.org
+In-Reply-To: <20261229124402.30726-2-kaloz@kernel.org>
+References: <20261229124402.30726-1-kaloz@kernel.org>
+ <20261229124402.30726-2-kaloz@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -60,43 +64,64 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 12:52:31 +0000
 
-With CONFIG_PRINTK=n, nbcon_get_default_prio() always returns
-NBCON_PRIO_NONE, so every console_unlock() ends up in the WARN_ON_ONCE()
-of the default case in printk_get_console_flush_type(). With CONFIG_BUG=y
-the kernel is then tainted after boot, or panics with panic_on_warn=1,
-without any text in either case.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] printk: nbcon_can_proceed() !CONFIG_PRINTK stub still returns
+  false
+--
 
-Return early from the helper and leave all flush methods unset, as the
-default case does. Returning NBCON_PRIO_NORMAL from the stub would
-silence the warning too, but would send console_unlock() through a flush
-loop which has nothing to print.
+commit b44cd00d6e234b065ca2c37bd2d5868738867699
+Author: Imre Kaloz <kaloz@kernel.org>
 
-Fixes: 6690d6b52726 ("printk: Add helper for flush type logic")
-Cc: stable@vger.kernel.org
-Signed-off-by: Imre Kaloz <kaloz@kernel.org>
----
- kernel/printk/internal.h | 4 ++++
- 1 file changed, 4 insertions(+)
+printk: make the braille write path work without CONFIG_PRINTK
 
-diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
-index 85fbf1801cbe..93790428e30c 100644
---- a/kernel/printk/internal.h
-+++ b/kernel/printk/internal.h
-@@ -195,6 +195,10 @@ static inline void printk_get_console_flush_type(struct console_flush_type *ft)
- {
- 	memset(ft, 0, sizeof(*ft));
- 
-+	/* Nothing to flush without printk. */
-+	if (!IS_ENABLED(CONFIG_PRINTK))
-+		return;
-+
- 	switch (nbcon_get_default_prio()) {
- 	case NBCON_PRIO_NORMAL:
- 		if (have_nbcon_console && !have_boot_console) {
+This commit updates the !CONFIG_PRINTK nbcon stubs in include/linux/console=
+.h
+so that braille_write() can acquire an nbcon console, populate the write
+context, and enter or exit unsafe sections.
 
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
--- 
-2.47.3
+> diff --git a/include/linux/console.h b/include/linux/console.h
+> index b5f42844f1a43..db69fdec28b3c 100644
+> --- a/include/linux/console.h
+> +++ b/include/linux/console.h
 
+[ ... ]
+
+> @@ -690,21 +690,33 @@ static inline void nbcon_cpu_emergency_enter(void) =
+{ }
+>  static inline void nbcon_cpu_emergency_exit(void) { }
+>  static inline bool nbcon_can_proceed(struct nbcon_write_context *wctxt) =
+{ return false; }
+>  static inline void nbcon_write_context_set_buf(struct nbcon_write_contex=
+t *wctxt,
+> -					       char *buf, unsigned int len) { }
+> -static inline bool nbcon_enter_unsafe(struct nbcon_write_context *wctxt)=
+ { return false; }
+> -static inline bool nbcon_exit_unsafe(struct nbcon_write_context *wctxt) =
+{ return false; }
+> +					       char *buf, unsigned int len)
+> +{
+> +	wctxt->outbuf =3D buf;
+> +	wctxt->len =3D len;
+> +}
+> +
+> +/* Without printk there is no console ownership to lose. */
+> +static inline bool nbcon_enter_unsafe(struct nbcon_write_context *wctxt)=
+ { return true; }
+> +static inline bool nbcon_exit_unsafe(struct nbcon_write_context *wctxt) =
+{ return true; }
+
+[Severity: Low]
+Should nbcon_can_proceed() also return true without CONFIG_PRINTK?
+
+Under CONFIG_PRINTK, nbcon_can_proceed() is an exported driver-facing
+ownership check with the same semantics as nbcon_enter_unsafe() and
+nbcon_exit_unsafe().  Leaving it returning false means any nbcon console
+driver calling it from write_atomic() or write_thread() would treat
+ownership as lost and abort braille output when CONFIG_PRINTK is disabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229124402.3072=
+6-1-kaloz@kernel.org?part=3D1
