@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798548255;
-	b=0AsnYJHj9p9yGVQmDkYJryocsSjEoDco1cA1nra1yVjId+RJoO61wO1IOC8dPCQ9EwFW
-	 IrgoIjiOxiHF2XBD/cnI4jvp11JSBoei163+wekYIxmpDjMOYUMVm+wYL5vR9HmGzyWKg
-	 A2dSoEJxqAtcyzYseNlshRkm/LpcT3mDPAxL71t7UiHJVGEHiHNZgLccmHg9/2cY4R4Fo
-	 FeKEIyMM0l4Dj6PlET0kfVZs9/ybD2rrNFh4wibod1CutQnp6mGab60+7szy9HrqmmCG8
-	 gMSPTdnSeSLPJJ3JiCxJAfTAE4OmfZP6gztkREy99MWB3DhXkoOi/wgWgxlAJ0QWBlw==
+	t=1798548433;
+	b=b0KXFhd/nKiWtVjzQNU5xCaWD86YAGpULsECGOB4DAVVAWZTAcbU4+0bO+SSCvjff2wn
+	 oVLA5gZ5zdHc9SrGyr0NvJsG+5B5E6NyWDGduzYkdKqY8/bjjwVFGH43Na93XyR/gmBUx
+	 c+MS/1WW61GuCNJNaKPGtVsfHuhOneNPzBA9RfHpUSI4bjsURCliXWGXVbKTRXjnBB7fP
+	 AdmcQppQb07vQLbE3iw41JIOeQHSITWzVVe43ADZ6hYQZjbvbao/aA3+/BLYhxKQ7t4tn
+	 XtMZHw83o4/gtUQEpI+rkpq0qy9+nrVgZ/U+SgbW0cIZENQGhuITJUziElG0zY+qsgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798548255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798548433;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=myUedsYglbTgai8i7lSFjdfSQ6q8AyF01ejIyIYJuxg=;
-	b=amrAL3qq10iKlxWuMwjDR59koEraYc08mzpA2UbFvxte4gAQa6g+T+wg8Yfg/++kXaJl
-	 zx9jFdbilAEP3boaAlA73OMmFNpF0H1ywi3mn9Elibcphvfub+05eCn59YJUBhx8O33qw
-	 dts7vN3/2e/QJGmTzdXrNcrkaD3Jx+7gxotlpLdgz5nwQBx2HD/JJxwMuvEFZaquZT8TV
-	 4luHdfgKS85c/NWnTorB+l639o2Htg6a7BBBIbQ9ewb9gCYQaCevxzZH57jhwqEQeILfP
-	 2LIBPgFI9VMLD8xpsHxUoI+WFh3iyxpl+csqibGYPobMOg79IbKyiXKuCTEUCHK6O6w==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=RixpE+Wlo37wsnMqGsXr304lQs9YSt0Lcv2NfYkFtvI=;
+	b=y8unz0IvBKXnAuJ7OR99rKzndcMrEy2pEMSEctPiRJ+hkwUC4WLsAE9JBWgt32HhmCNw
+	 bjbh8EbY85RJfaNkwPzVrN5Sb1eyFTZ8eSaGjH1YUuoE5Aq5EeG3GMlveYz4k9Ee42pmI
+	 hyzr6Cejd88b/6kaon+lMn5aYtPJzMj/WU2WSMAjAwXHUEAaE2Gb+owm4mFN1efgJK7Hr
+	 TV5Cz8ghTl1gIrknTdclsKkX9X+x1a29LcbiuV2J99bOBF2gum6bywma2VXwrZ/g2Y1PD
+	 0rmJPIofdTEAj6HE3haDS278KyoHkKMSS2s/JWnVd6gkaTtSyd5FB6Yc/PbyLLZDg5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izunhvea;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6a8BXHn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 851E4606A330;
-	Tue, 29 Dec 2026 12:44:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB34606A31F;
+	Tue, 29 Dec 2026 12:47:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izunhvea
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7D4241F000D9;
-	Tue, 29 Dec 2026 12:44:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d6a8BXHn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EC191F000D9;
+	Tue, 29 Dec 2026 12:47:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798548255;
-	bh=myUedsYglbTgai8i7lSFjdfSQ6q8AyF01ejIyIYJuxg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=izunhvealdWehaYpFmpvQoM8eSIeh6joFJc5+Ik03Kl9M6qRXUhfVOQvW3+k0/bML
-	 ABkaVah9P9PwoxEso3lE81Nih0zxTfBFjifR1y2NTfNNDbm/5gpCzsYQRL+Nz8Zjhp
-	 E/HpBxytq4CDTGfxGMt2HlGMpCkmzXXJcFfFyENyw/uXkfMB0AyPW/eHEYJytQ2zkB
-	 NWH93tJ/fhqo/hQS4uvQnKRVurXN8gQe+Ta8dzLgK9R5raAmhF/Bxuowi1fc684rzm
-	 8JEmUKC5FjsVJxNrEXLaeTzrSRe9uMW9X330wJqW8sAD0rTEd118YYoweKvVii1oMD
-	 ievJaUL4D4Drg==
+	s=k20260515; t=1798548433;
+	bh=RixpE+Wlo37wsnMqGsXr304lQs9YSt0Lcv2NfYkFtvI=;
+	h=From:To:Cc:Subject:Date;
+	b=d6a8BXHnpyLmBnU56JssYvtAIesaGxcrsCJraSY1jsXr8AO1/EV5jZuRJG8D3RgOC
+	 zHKY4FMhD9hEw54e1dBm1tQVMYkYRXRuGovVoFfjuJaCHvR6Ms8iICeAxPDBwNjlE7
+	 dmJAq2+zWDfz7teUOgg4enHyhIfrQScaEpDJmyyq6GjWWDdQgUOamqNoBAe53buJyt
+	 JCnrqGc1MFCXMkp6r3p4PD1yTL2dRZIkwyOOHY75/zoAgjdQxO7x77h4S3+gt6gqVo
+	 qRASLOaTZZCJYI+t3o+AZ/LpsW+C2uMzBnhpkn2WSP1q/r4FQvUBvhBEggJkwqobif
+	 ooyTpFcMMu+qw==
 From: Imre Kaloz <kaloz@kernel.org>
 To: Petr Mladek <pmladek@suse.com>,
 	John Ogness <john.ogness@linutronix.de>
 Cc: Steven Rostedt <rostedt@goodmis.org>,
 	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Esben Haabendal <esben@geanix.com>,
-	Samuel Thibault <samuel.thibault@ens-lyon.org>,
 	printk@lists.linux.dev,
-	linux-serial@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/2] printk: register nbcon consoles without CONFIG_PRINTK
-Date: Tue, 29 Dec 2026 13:44:02 +0100
-Message-ID: <20261229124402.30726-3-kaloz@kernel.org>
+Subject: [PATCH] printk: Don't warn about the flush type on !PRINTK
+Date: Tue, 29 Dec 2026 13:47:09 +0100
+Message-ID: <20261229124709.22503-1-kaloz@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261229124402.30726-1-kaloz@kernel.org>
-References: <20261229124402.30726-1-kaloz@kernel.org>
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -68,56 +62,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Without CONFIG_PRINTK the nbcon_alloc() stub fails, so register_console()
-drops nbcon consoles, serial ones such as i.MX and 8250 included.
-/dev/console gives -ENODEV if there is no other console.
+With CONFIG_PRINTK=n, nbcon_get_default_prio() always returns
+NBCON_PRIO_NONE, so every console_unlock() ends up in the WARN_ON_ONCE()
+of the default case in printk_get_console_flush_type(). With CONFIG_BUG=y
+the kernel is then tainted after boot, or panics with panic_on_warn=1,
+without any text in either case.
 
-Such a console is still needed for its tty and for braille output. Let it
-register, and let nbcon_device_try_acquire() succeed because the uart port
-lock wrappers spin on it. drm_log now registers as well, but printk never
-writes to it.
+Return early from the helper and leave all flush methods unset, as the
+default case does. Returning NBCON_PRIO_NORMAL from the stub would
+silence the warning too, but would send console_unlock() through a flush
+loop which has nothing to print.
 
-Before v7.3 a braille console on an nbcon driver then crashes, as it
-already does with CONFIG_PRINTK.
-
-Fixes: 70acca67bdd3 ("serial: imx: Switch to nbcon console")
+Fixes: 6690d6b52726 ("printk: Add helper for flush type logic")
 Cc: stable@vger.kernel.org
 Signed-off-by: Imre Kaloz <kaloz@kernel.org>
 ---
- include/linux/printk.h   | 3 ++-
- kernel/printk/internal.h | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ kernel/printk/internal.h | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/include/linux/printk.h b/include/linux/printk.h
-index cf461b7261df..11314d0c079f 100644
---- a/include/linux/printk.h
-+++ b/include/linux/printk.h
-@@ -309,9 +309,10 @@ static inline void printk_legacy_allow_panic_sync(void)
- {
- }
- 
-+/* Without printk there is no nbcon ownership, the port lock is enough. */
- static inline bool nbcon_device_try_acquire(struct console *con)
- {
--	return false;
-+	return true;
- }
- 
- static inline void nbcon_device_release(struct console *con)
 diff --git a/kernel/printk/internal.h b/kernel/printk/internal.h
-index 85fbf1801cbe..65043f0939d5 100644
+index 85fbf1801cbe..93790428e30c 100644
 --- a/kernel/printk/internal.h
 +++ b/kernel/printk/internal.h
-@@ -153,7 +153,8 @@ static inline void defer_console_output(void) { }
- static inline bool is_printk_legacy_deferred(void) { return false; }
- static inline u64 nbcon_seq_read(struct console *con) { return 0; }
- static inline void nbcon_seq_force(struct console *con, u64 seq) { }
--static inline bool nbcon_alloc(struct console *con) { return false; }
-+/* Nothing to allocate, but the console still has to register for its tty. */
-+static inline bool nbcon_alloc(struct console *con) { return true; }
- static inline void nbcon_free(struct console *con) { }
- static inline enum nbcon_prio nbcon_get_default_prio(void) { return NBCON_PRIO_NONE; }
- static inline void nbcon_atomic_flush_pending(void) { }
+@@ -195,6 +195,10 @@ static inline void printk_get_console_flush_type(struct console_flush_type *ft)
+ {
+ 	memset(ft, 0, sizeof(*ft));
+ 
++	/* Nothing to flush without printk. */
++	if (!IS_ENABLED(CONFIG_PRINTK))
++		return;
++
+ 	switch (nbcon_get_default_prio()) {
+ 	case NBCON_PRIO_NORMAL:
+ 		if (have_nbcon_console && !have_boot_console) {
+
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
 -- 
 2.47.3
 
