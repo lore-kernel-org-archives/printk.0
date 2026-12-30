@@ -1,95 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636998;
-	b=Fx2B625+nys4zLBt8SYulExVReENbqWhtkLDyF9B8IfURth7gx5DbsHqrKutiZKoXx/j
-	 DwgSxrN3X1cyHolHfzr8q4fHy2DQQGVDnfnOlydu8qZDTR1844Z48lejKQnI5U/T+vVoL
-	 ZKXrUWey7qbrcqm/4XEq4O9XovXKe8oTG/6ToVil1eazq/h/QuZEsw6vh9JGpq8fOu62N
-	 LnB4nBZZg9J8IRVZuRx67cKrwcPKVRq27Pse4ty5Z9JVk2Fy8dyBdEqV1TOSLTK53UD5C
-	 pWfU/A/84X0qxhIcbP7lsSUS3PnU1nAzP1UUBHWJnj+dOoKJPbEUL6+G4jnPevEZs9w==
+	t=1798637785;
+	b=s0cvPMz3vvbwe7dkNQ8GvrEj7YTFR1edinXho462u5pdCa3yVI4YmxVMsepo5mq2tM8c
+	 k+RG0n6katlCeK3E/ZLH+hP5kFVZ0ezzjGel0R8xuUj1dofVvPshnkAa8KlxhGZZjbZk6
+	 w0a6pRbYeMsdPBQDeVwySSxoDHw/kNtnt5TjCsj3/o7TK1FtRl+YUU1b6C9lfz5ODUYjE
+	 RebYNPaPZy87N6g8ldEBNE98dCzra40C7Nm4tb+ppZyAQUO2L2XIvtMCYRKeV8GEY3kru
+	 8vxpSdIRzBvesufCVVxz/4eDjc3ybd11BI/JUg5/Pqa91diPwymRb8EXkzdfvgeDcnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636998;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Z4lYK28aB/komltj8Jdr2/SZA4Rs/HiunLXYMO7IaCs=;
-	b=vnoz3XldWk/JlrGwleFpw4RQyYw8rMcl9hwPuU/8MN7te4EnwyKj5MDzh9gGgXC6/3fs
-	 nh0A1ncCd1OcrpEpNtJbhXnZHYg4nchEKhGZzorilSmxbqU29CyQYO/Zvy8Z7wGpBBef6
-	 MdYra7UsANWQp3++bgKYJkCh9s+NhWG152jYYMpTlcjaprhRI+JJPXpFiX3eerVUsIsZw
-	 mrS9p8fFQ33CbNXfhgbGwguC200Z9qrMetgINBaMd3T3vsYf75d7P2kPuGdtVDMZRmNj8
-	 n/wjlZyf6XhKkv6AmJOSetEE1L4QgPxfIGtyBozXGE84JQcUmpz7CJhflP3xaKObThA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637785;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=NqSTIklmhxbj98LQ+i4tBT3r7VhyVZJJCQyCqaALtEA=;
+	b=qTbuLW44A9PQlTXxpr577jJLL0zKmbM4WMcMXX1+E8+NrctZFlLn62cN7c9bDQehL3kR
+	 BNhGUs8xfqfcAeNdJHFGMEyGll2wJK2c+RkT+VEs6iz/7Kcb1t95Nb89uOZKpEg52YhDy
+	 /xc3NNUJ59cpAfCEv0pDpviKKGfzBdQpngtIWavFxEe0BWLaXxN2Mld05ouZJICL6aiNK
+	 IQrwAx7jsJe4H3IHWliP+z1x2F3Vi3FzxFUN53CJdDoKutCWSl0wms5TTCtD7oN1h2ONu
+	 gZrX6r/7+tzrJ+niyIVhpcnIW2B9A74+Mg7Wy+j/Z/WtZ1u8eWmylpJ4Bfczu7X2gNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=glFXsmrM;
-	arc=none smtp.remote-ip=209.85.214.175
-Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5V79V97;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA686606A335
-	for <printk@lists.linux.dev>; Wed, 30 Dec 2026 13:23:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA686606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C544606A31F
+	for <printk@lists.linux.dev>; Wed, 30 Dec 2026 13:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=glFXsmrM
-Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f71330bc20so61721695ad.0
-        for <printk@lists.linux.dev>; Wed, 30 Dec 2026 05:23:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798636997; x=1799241797; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Z4lYK28aB/komltj8Jdr2/SZA4Rs/HiunLXYMO7IaCs=;
-        b=glFXsmrMz2J7KgJ0Me+WDppNl8hjVOvlUh9blIEm16GRKRQsVVKNUC9D6rFuuIZcpm
-         fSDQPUlTsfF4y/eFVdHl86n1SFQAclWt+qweQMvcyDZOb7sOxeSYlAAi76vPWF9ghzPQ
-         vqahY7MaRg/5H9c41+aAX4LSLQ3h9dsFnb3C5jD1OI0uElcNOflditb13pq8NinBfwfC
-         hQ7t89XczGnpLkCpJKkZMNl3NOr+Yl5zRO7HDEEuvlUmexsVcJ4nG/UgY03o8fcsfC9B
-         2suhbd8m+juiiEL0Vw6XZRjEggKF5547He3tU0RvSvekj6TK9w9rcwHswiKFAFg/gPPb
-         FcEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636997; x=1799241797;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Z4lYK28aB/komltj8Jdr2/SZA4Rs/HiunLXYMO7IaCs=;
-        b=srbKlVj1QUdGOxc7X4LLU1kZ/y85AabLxuCMeGPG2lqL+Vr2NgUCrOU0eifrpkI+B4
-         Yy83LIExN6MbGWaUviAaQZRzCbRJnyxSxVSksmfjDYJM9/6W0I3fksjI9TgTDXAvA9y8
-         /oy3yRUmtCJ7lY77X0UThhOLl7dhDH/qd8HsujO74F4i5dKJ7nwqZwCmPqQ9jBYhBO+X
-         sXjM37YOo10jyKgQWZ9iJ3uuBDCMUN2nz16sV93ecker0ZBjsT+1lQEGqSUQv738nvfq
-         VDzvMN4PTeLCFYIbIYLhFLkKLn2rx7CMyYdxODuKA7Ph3b2dCD/uhEy6XtL1MRyuOeNj
-         jozQ==
-X-Forwarded-Encrypted: i=1; AL+hErFTmy2V0VJ03HA3oVlpRXiNI1NVak9+1OPMw4gzWmGgxDKw25gXUBnq57B5VGbpj9dK4HEQ2k8=@lists.linux.dev
-X-Gm-Message-State: AB4q+uEHBcyKw2RUww8L5RcCZsToIihAIDd17tvvDOyEZXXfacc7LPpk
-	hi97FGH48J5yDb+bkkxrIIiTKyYe713Nkvf+3F2Iq+xjrezlT9OC4BeC
-X-Gm-Gg: AZFdTZfnFAcDoWVJoWYDpIjrecMUxWazt212wZs3vEpiZrxoB3Jx82F7gXDcxFAt8Kv
-	FdnrI6oSiSc3OMUsiuowvcunSaNjFxNz2pbqjo7okg5cTGXlNGJpfCz7mLsvHFG5nZqcsF69we3
-	Uf7VWjsDD/eQLTPTf+HaRNFd521eZ8Ff02o8tTLglrATXP4UY34zrEWZLKVJ7YXxNeVurj3hn5Y
-	buaToEJBIDdIh5tlTGGIsoLKGz2ikE6rMzYedv6/A/hl7KaG2SS4JIm+IDGLQAT96pzPyxFQICq
-	XOGCHOBgZRR/0prEulDqD/X3nROK/4LamOWImQEk/MmZbtdkfp47ETDd/WhD85sA/6CXeZOQILC
-	3QrhnyRwujMiOTAyQalS90l7zgFzJcrVuNrm+oehNVpxB4s3F0KmjXhEhe+fngk8m3/3gyWCmyJ
-	10CngEutrQ2P2cgFojVvH/E1jq9HLvt1GlD0XGrIiXGmMPUka31VTR6vswoiLWOv1Cj70LZx2aD
-	z0ggQXuw68BM+ALY2tModNkOwq3CRM2K0eX2JDnZcYz7LW6AOiGVdFwaZ3Y6brIgu4x+ZtMqaI4
-	VTlR8cgsnQdTraKsoOd0tTD7qsmrNn8ScoubtaM9nqJehK1mp4nvpAtWw3LI0r45jtveWWKyd/x
-	IexqQK4QIww==
-X-Received: by 2002:a17:902:db05:b0:2f5:96ef:d4c with SMTP id d9443c01a7336-2f77239dbeamr239314115ad.56.1798636997026;
-        Wed, 30 Dec 2026 05:23:17 -0800 (PST)
-Received: from ustb520lab-MS-7E07.. ([123.124.147.27])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a4ff7bfsm227092485ad.37.2026.12.30.05.23.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:23:16 -0800 (PST)
-From: Jiaming Zhang <r772577952@gmail.com>
-To: Petr Mladek <pmladek@suse.com>,
-	John Ogness <john.ogness@linutronix.de>,
-	printk@lists.linux.dev
-Cc: Steven Rostedt <rostedt@goodmis.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	linux-kernel@vger.kernel.org,
-	Jiaming Zhang <r772577952@gmail.com>
-Subject: [PATCH] printk: ringbuffer: annotate speculative reads in desc_read()
-Date: Wed, 30 Dec 2026 21:23:10 +0800
-Message-ID: <20261230132311.3226013-1-r772577952@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I5V79V97
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BAC601F000D9;
+	Wed, 30 Dec 2026 13:36:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798637785;
+	bh=NqSTIklmhxbj98LQ+i4tBT3r7VhyVZJJCQyCqaALtEA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=I5V79V97mu+NYc3i+jkUBzeZVUpMHxE/tN+8JtCXWi47iGx9kQf6kFjx9RfIMTCas
+	 MxzVBwYRxd01nJkZO3s1qK0KH+0CgD/zy4X5e7n5YSY1RmNYhYGy2nRx4vFihpUB9A
+	 qbkCsxOfVfVCwG9hQ+atmdLDZWGSWjz6Ai377uPtd5sdVbPuJIGDw2IIaweWQGGK3I
+	 LY105qy2e5/jnlmCH2sHGGdgx9Q523Cl0lhLrakXoMzS8BpuSRtaC6nosJj59rtL/e
+	 sm1rt1rxJo4owusptnj3+CrDpPtwG7+hKatm+F/xOAzKpCKdA4cox1Ba46iWMuXEZH
+	 PbI5GRFkxsUTQ==
+Message-ID: <sashiko-outbox-292887@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] printk: ringbuffer: annotate speculative reads in
+ desc_read()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiaming Zhang" <r772577952@gmail.com>, "Petr Mladek" <pmladek@suse.com>, "John
+ Ogness" <john.ogness@linutronix.de>, printk@lists.linux.dev
+Cc: "Steven Rostedt" <rostedt@goodmis.org>, "Sergey Senozhatsky" <senozhatsky@chromium.org>
+In-Reply-To: <20261230132311.3226013-1-r772577952@gmail.com>
+References: <20261230132311.3226013-1-r772577952@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: printk@lists.linux.dev
 List-Id: <printk.lists.linux.dev>
 List-Post: <mailto:printk@lists.linux.dev>
@@ -99,57 +61,77 @@ List-Unsubscribe: <mailto:printk+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:printk+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Wed, 30 Dec 2026 13:36:24 +0000
 
-The lockless printk ringbuffer lets readers inspect a descriptor while
-writers recycle ring slots concurrently.  After checking desc->state_var
-and issuing smp_rmb(), desc_read() copies the descriptor fields and
-associated info fields before re-checking state_var.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] printk: data_race() in desc_read() masks reopened descriptor
+  ABA race
+--
 
-If a reader overlaps with a concurrent writer, desc_read() re-reads
-state_var after smp_rmb(), sees the new descriptor ID, returns
-desc_miss, and its callers discard the copied values.  The race is safe
-by design, but the plain reads still trigger KCSAN data-race reports.
+commit 1356d403c213c9ca810d78ffcff87714da3a1592
+Author: Jiaming Zhang <r772577952@gmail.com>
 
-Annotate the reads of desc->text_blk_lpos, info->seq, and
-info->caller_id in desc_read() with data_race().  Keep the writer-side
-stores unmarked so KCSAN can still detect unintended writer-vs-writer
-races.
+printk: ringbuffer: annotate speculative reads in desc_read()
 
-Fixes: b6cf8b3f3312 ("printk: add lockless ringbuffer")
-Signed-off-by: Jiaming Zhang <r772577952@gmail.com>
----
-This patch fixes "KCSAN: data-race in data_alloc / desc_read", which
-was found by our modified syzkaller. The reproducer, kernel console
-output, and kernel config file are available at Google Drive:
-https://drive.google.com/drive/folders/15nNSmFPHwIJvzDMO74GWF-oQJjx4ghcH?usp=sharing
+This commit wraps the reads of desc->text_blk_lpos, info->seq, and
+info->caller_id in desc_read() with data_race() to silence KCSAN data-race
+reports.
 
- kernel/printk/printk_ringbuffer.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/kernel/printk/printk_ringbuffer.c b/kernel/printk/printk_rin=
+gbuffer.c
+> index 46a79ec0940a7..8f109b7b271ac 100644
+> --- a/kernel/printk/printk_ringbuffer.c
+> +++ b/kernel/printk/printk_ringbuffer.c
+> @@ -492,13 +492,13 @@ static enum desc_state desc_read(struct prb_desc_ri=
+ng *desc_ring,
+>  	 * cannot be used because of the atomic_t @state_var field.
+>  	 */
+>  	if (desc_out) {
+> -		memcpy(&desc_out->text_blk_lpos, &desc->text_blk_lpos,
+> -		       sizeof(desc_out->text_blk_lpos)); /* LMM(desc_read:C) */
+> +		data_race(memcpy(&desc_out->text_blk_lpos, &desc->text_blk_lpos,
+> +				 sizeof(desc_out->text_blk_lpos))); /* LMM(desc_read:C) */
+>  	}
 
-diff --git a/kernel/printk/printk_ringbuffer.c b/kernel/printk/printk_ringbuffer.c
-index 46a79ec0940a..8f109b7b271a 100644
---- a/kernel/printk/printk_ringbuffer.c
-+++ b/kernel/printk/printk_ringbuffer.c
-@@ -492,13 +492,13 @@ static enum desc_state desc_read(struct prb_desc_ring *desc_ring,
- 	 * cannot be used because of the atomic_t @state_var field.
- 	 */
- 	if (desc_out) {
--		memcpy(&desc_out->text_blk_lpos, &desc->text_blk_lpos,
--		       sizeof(desc_out->text_blk_lpos)); /* LMM(desc_read:C) */
-+		data_race(memcpy(&desc_out->text_blk_lpos, &desc->text_blk_lpos,
-+				 sizeof(desc_out->text_blk_lpos))); /* LMM(desc_read:C) */
- 	}
- 	if (seq_out)
--		*seq_out = info->seq; /* also part of desc_read:C */
-+		*seq_out = data_race(info->seq); /* also part of desc_read:C */
- 	if (caller_id_out)
--		*caller_id_out = info->caller_id; /* also part of desc_read:C */
-+		*caller_id_out = data_race(info->caller_id); /* also part of desc_read:C */
- 
- 	/*
- 	 * 1. Guarantee the descriptor content is loaded before re-checking
+[Severity: Medium]
+Does wrapping the memcpy() of desc->text_blk_lpos in data_race() mask a real
+ABA and torn-read race on reopened descriptors rather than a benign KCSAN
+report?
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
--- 
-2.43.0
+The commit message assumes a concurrent writer always changes the descriptor
+ID so desc_read() will return desc_miss on the second state_var check.  That
+does not hold for desc_committed descriptors: desc_read() only exits early
+for desc_miss and desc_reserved, and does not remember that it started in
+desc_committed.
+
+CPU0 (reader)                     CPU1 (writer)
+prb_read() -> desc_read()
+  read state_var: desc_committed
+  smp_rmb()
+                                  vprintk_store() -> prb_reserve_in_last()
+                                    desc_reopen_last()
+                                      state_var =3D desc_reserved (same id)
+                                    data_alloc()
+  memcpy(..., &desc->text_blk_lpos,   writes d->text_blk_lpos  <-- torn read
+         ...)
+                                    prb_final_commit()
+                                      state_var =3D desc_finalized (same id)
+  smp_rmb()
+  read state_var: desc_finalized
+  return desc_finalized  <-- stale/torn lpos accepted
+
+When prb_read() passes that torn or stale desc.text_blk_lpos to copy_data()
+-> get_data(), get_data() can fire WARN_ON_ONCE() and return NULL (-ENOENT),
+causing _prb_read_valid() to permanently skip the valid finalized record.  =
+If
+data_realloc() wrapped the block, prb_read() can also return stale text.
+
+Rather than hiding this race with data_race(), should desc_read() bail out
+early on desc_committed when desc_out is non-NULL, since every caller passi=
+ng
+desc_out already rejects desc_committed?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230132311.3226=
+013-1-r772577952@gmail.com?part=3D1
